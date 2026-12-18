@@ -4,64 +4,69 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WASS SPEC ENGINE</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-  <main class="layout">
-    <section class="panel-principal">
-      <h1>WASS SPEC ENGINE</h1>
+  <div class="contenedor">
+    <main class="layout">
+      <section class="panel-principal">
+        <div class="fila-superior">
+          <div class="col-controles">
+            <h1>WASS SPEC ENGINE</h1>
+            <div class="bloque">
+              <p class="pregunta">1. ¿Para qué vas a usar el computador?</p>
+              <div class="opciones-uso">
+                <button type="button" class="uso" data-uso="Estudiar">Estudiar</button>
+                <button type="button" class="uso" data-uso="Oficina">Oficina</button>
+                <button type="button" class="uso" data-uso="Diseño">Diseño</button>
+                <button type="button" class="uso" data-uso="Juegos">Juegos</button>
+              </div>
+            </div>
+          </div>
 
-      <div class="bloque">
-        <p class="pregunta">1. ¿Para qué vas a usar el computador?</p>
-        <div class="opciones-uso">
-          <button type="button" class="uso" data-uso="Estudiar">Estudiar</button>
-          <button type="button" class="uso" data-uso="Oficina">Oficina</button>
-          <button type="button" class="uso" data-uso="Diseño">Diseño</button>
-          <button type="button" class="uso" data-uso="Juegos">Juegos</button>
+          <!-- Tip dinámico ubicado exactamente en el espacio señalado -->
+          <div id="tip-cuantitativo" class="tip-box"></div>
         </div>
-      </div>
 
-      <div class="bloque">
-        <p class="pregunta">2. ¿Cuánto quieres gastar?</p>
-        <input type="range" id="presupuesto" min="1200000" max="15000000" step="100000" value="3000000">
-        <p class="presupuesto-texto">Presupuesto: <span id="monto">$ 3.000.000</span></p>
-      </div>
+        <div class="bloque">
+          <p class="pregunta">2. ¿Cuánto quieres gastar?</p>
+          <input type="range" id="presupuesto" min="1200000" max="15000000" step="100000" value="3000000">
+          <p class="presupuesto-texto">Presupuesto: <span id="monto">$ 3.000.000</span></p>
+        </div>
 
-      <button type="button" id="btn-recomendar" class="btn-principal">Ver mi recomendación</button>
+        <button type="button" id="btn-recomendar" class="btn-principal">Ver mi recomendación</button>
 
-      <div id="resultado"></div>
+        <div id="resultado"></div>
+      </section>
 
-      <!-- Tip dinámico debajo del recomendador (ocupa el espacio libre de la izquierda) -->
-      <div id="tip-cuantitativo" class="tip-box"></div>
-    </section>
+      <aside class="panel-glosario">
+        <div class="glosario-header">
+          <span class="glosario-tag">GLOSARIO</span>
+          <p><strong>GB</strong> (gigabyte): unidad de tamaño. <strong>1 TB</strong> equivale a 1.000 GB.</p>
+        </div>
 
-    <aside class="panel-glosario">
-      <div class="glosario-header">
-        <span class="glosario-tag">GLOSARIO</span>
-        <p><strong>GB</strong> (gigabyte): unidad de tamaño. <strong>1 TB</strong> equivale a 1.000 GB.</p>
-      </div>
+        <div class="card-glosario">
+          <h3>RAM</h3>
+          <p>Memoria de trabajo: más RAM, más programas abiertos a la vez.</p>
+        </div>
 
-      <div class="card-glosario">
-        <h3>RAM</h3>
-        <p>Memoria de trabajo: más RAM, más programas abiertos a la vez.</p>
-      </div>
+        <div class="card-glosario">
+          <h3>SSD frente a HDD</h3>
+          <p>El SSD es más rápido; el HDD guarda más por menos dinero.</p>
+        </div>
 
-      <div class="card-glosario">
-        <h3>SSD frente a HDD</h3>
-        <p>El SSD es más rápido; el HDD guarda más por menos dinero.</p>
-      </div>
+        <div class="card-glosario">
+          <h3>Procesador</h3>
+          <p>El "cerebro" del equipo: define qué tan rápido hace las tareas.</p>
+        </div>
 
-      <div class="card-glosario">
-        <h3>Procesador</h3>
-        <p>El "cerebro" del equipo: define qué tan rápido hace las tareas.</p>
-      </div>
-
-      <div class="card-glosario">
-        <h3>Tarjeta gráfica</h3>
-        <p>Procesa juegos, diseño y video: integrada cumple lo básico; dedicada rinde mucho más.</p>
-      </div>
-    </aside>
-  </main>
+        <div class="card-glosario">
+          <h3>Tarjeta gráfica</h3>
+          <p>Procesa juegos, diseño y video: integrada cumple lo básico; dedicada rinde mucho más.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
 
   <script>
     const v = Date.now();
