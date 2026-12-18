@@ -2,36 +2,6 @@ const fechaCatalogo = "2026-12-18";
 
 const equipos = [
   {
-    "marca": "HP",
-    "modelo": "Portátil 14",
-    "procesadorNombre": "AMD Athlon Silver 7120U",
-    "ram": 8,
-    "disco": 512,
-    "tipo": "SSD",
-    "precio": 1249900,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/154548462/portatil-hp-14-amd-athlon-silver-7120u-8gb-lpddr5-ssd-512gb-pcie-copilot-color-dorado/154548463",
-    "usos": [
-      "Estudiar",
-      "Oficina"
-    ]
-  },
-  {
-    "marca": "ASUS",
-    "modelo": "Vivobook 15.6",
-    "procesadorNombre": "Intel Core 5 Serie 3",
-    "ram": 8,
-    "disco": 512,
-    "tipo": "SSD",
-    "precio": 1799050,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630",
-    "usos": [
-      "Estudiar",
-      "Oficina"
-    ]
-  },
-  {
     "marca": "ASUS",
     "modelo": "Vivobook 14",
     "procesadorNombre": "Intel Core 5 120U",
@@ -48,12 +18,12 @@ const equipos = [
   },
   {
     "marca": "HP",
-    "modelo": "Portátil 15",
+    "modelo": "15-fd1340la",
     "procesadorNombre": "Intel Core 3",
     "ram": 8,
     "disco": 512,
     "tipo": "SSD",
-    "precio": 1909900,
+    "precio": 1949000,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/73648662/laphp15-fd1340lac3-8g512gfhd15-6/73648662",
     "usos": [
@@ -62,54 +32,8 @@ const equipos = [
     ]
   },
   {
-    "marca": "LENOVO",
-    "modelo": "Ideapad Slim 3",
-    "procesadorNombre": "Intel Core 5",
-    "ram": 8,
-    "disco": 512,
-    "tipo": "SSD",
-    "precio": 2099070,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276486547",
-    "usos": [
-      "Estudiar",
-      "Oficina"
-    ]
-  },
-  {
     "marca": "HP",
-    "modelo": "Portátil 15",
-    "procesadorNombre": "Intel Core 5",
-    "ram": 8,
-    "disco": 512,
-    "tipo": "SSD",
-    "precio": 2099070,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fd1151la-tactil-intel/p/826581474418",
-    "usos": [
-      "Estudiar",
-      "Oficina"
-    ]
-  },
-  {
-    "marca": "HP",
-    "modelo": "Portátil 15",
-    "procesadorNombre": "AMD Ryzen 7",
-    "ram": 8,
-    "disco": 512,
-    "tipo": "SSD",
-    "precio": 2199070,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fc0287la-amd-ryzen-7/p/199642458734",
-    "usos": [
-      "Estudiar",
-      "Oficina",
-      "Diseño"
-    ]
-  },
-  {
-    "marca": "HP",
-    "modelo": "Portátil 15.6",
+    "modelo": "15-15.6” Full HD",
     "procesadorNombre": "AMD Ryzen 7 7730U",
     "ram": 16,
     "disco": 512,
@@ -124,24 +48,38 @@ const equipos = [
     ]
   },
   {
-    "marca": "LENOVO",
-    "modelo": "Ideapad Slim 3",
-    "procesadorNombre": "Intel Core Ultra 5",
-    "ram": 16,
+    "marca": "HP",
+    "modelo": "15-Fd1151La",
+    "procesadorNombre": "Intel Core 5 120U",
+    "ram": 8,
     "disco": 512,
     "tipo": "SSD",
-    "precio": 2418070,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276692870",
+    "precio": 2299000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/73729044/lapthp15-fd1151lac5-8g512fhdtou/73729044",
     "usos": [
       "Estudiar",
-      "Oficina",
-      "Diseño"
+      "Oficina"
     ]
   },
   {
-    "marca": "LENOVO",
-    "modelo": "Ideapad Slim 3",
+    "marca": "HP",
+    "modelo": "15-Fc0287La",
+    "procesadorNombre": "AMD Ryzen 7 7730U",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2399000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/73580860/hp-15-fc0287ryzen78gb-512gb/73580860",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "Lenovo",
+    "modelo": "IdeaPad Slim 3",
     "procesadorNombre": "Intel Core i5 13420H",
     "ram": 24,
     "disco": 512,
@@ -156,7 +94,7 @@ const equipos = [
     ]
   },
   {
-    "marca": "LENOVO",
+    "marca": "Lenovo",
     "modelo": "IdeaPad 3",
     "procesadorNombre": "AMD Ryzen 7 7735HS",
     "ram": 24,
@@ -188,7 +126,7 @@ const equipos = [
     ]
   },
   {
-    "marca": "GIGABYTE",
+    "marca": "Gigabyte",
     "modelo": "Gaming A16",
     "procesadorNombre": "Intel Core i7 13620H",
     "ram": 16,
@@ -200,21 +138,6 @@ const equipos = [
     "usos": [
       "Diseño",
       "Juegos"
-    ]
-  },
-  {
-    "marca": "ACER",
-    "modelo": "TravelMate 15.6",
-    "procesadorNombre": "Intel Core Ultra 7",
-    "ram": 16,
-    "disco": 512,
-    "tipo": "SSD",
-    "precio": 5299030,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-acer-travelmate-156-pulgadas-76z2/p/4711474972996",
-    "usos": [
-      "Oficina",
-      "Diseño"
     ]
   },
   {
@@ -233,7 +156,22 @@ const equipos = [
     ]
   },
   {
-    "marca": "GIGABYTE",
+    "marca": "Lenovo",
+    "modelo": "ThinkPad P16 G3",
+    "procesadorNombre": "Intel Core Ultra 9",
+    "ram": 64,
+    "disco": 2000,
+    "tipo": "SSD",
+    "precio": 21729900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/153421956/portatil-lenovo-thinkpad-p16-g3-ultra-9-nvidia-rtx-pro-4000/153421957",
+    "usos": [
+      "Oficina",
+      "Diseño"
+    ]
+  },
+  {
+    "marca": "Gigabyte",
     "modelo": "Aourus Master 16",
     "procesadorNombre": "Intel Core Ultra 9 275HX",
     "ram": 64,
@@ -256,14 +194,29 @@ const equipos = [
     "tipo": "SSD",
     "precio": 22990000,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/159074117/portatil-gamer-hp-omen-max-16-ultra-9-290HX-ram-ddr5-64gb-ssd-2tb-rtx-5090-24gb-16-2-5k/159074118",
+    "url": "https://www.falabella.com.co/falabella-co/product/159074117/portatil-gamer-hp-omen-max-16-ultra-9-290hx-ram-ddr5-64gb-ssd-2tb-rtx-5090-24gb-16-2-5k/159074118",
     "usos": [
       "Diseño",
       "Juegos"
     ]
   },
   {
-    "marca": "ACER",
+    "marca": "Lenovo",
+    "modelo": "ThinkPad P16s Gen 5",
+    "procesadorNombre": "Intel Core Ultra 7",
+    "ram": 64,
+    "disco": 1000,
+    "tipo": "SSD",
+    "precio": 23246900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/160306422/lenovo-thinkpad-p16s-gen-5-laptop-16-intel-core-ultra-7-64gb-ram-1tb-ssd/160306423",
+    "usos": [
+      "Oficina",
+      "Diseño"
+    ]
+  },
+  {
+    "marca": "Acer",
     "modelo": "Predator Helios 18 AI",
     "procesadorNombre": "Intel Core Ultra 9 290HX",
     "ram": 32,
@@ -275,6 +228,22 @@ const equipos = [
     "usos": [
       "Diseño",
       "Juegos"
+    ]
+  },
+  {
+    "marca": "Microsoft",
+    "modelo": "Surface Laptop Ultra",
+    "procesadorNombre": "Intel Core Ultra",
+    "ram": 64,
+    "disco": 2000,
+    "tipo": "SSD",
+    "precio": 24819900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/160257230/microsoft-15-surface-laptop-ultra-para-negocios-64gb-2tb-nightfall/160257231",
+    "usos": [
+      "Estudiar",
+      "Oficina",
+      "Diseño"
     ]
   }
 ];
