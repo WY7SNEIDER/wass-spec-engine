@@ -97,7 +97,7 @@ async function actualizarCatalogo() {
     // Opcional: comprueba que el sitio no devuelva 404
     const ok = await enlaceFunciona(pc.url);
     if (!ok) {
-      pc.url = `[https://www.google.com/search?tbm=shop&q=$](https://www.google.com/search?tbm=shop&q=$){encodeURIComponent(`${pc.marca} ${pc.modelo} colombia`)}`;
+      pc.url = "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(pc.marca + " " + pc.modelo + " colombia");
     }
     equiposVerificados.push(pc);
   }
