@@ -87,34 +87,42 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
   const basico = lista[0];
   const alcanzan = lista.filter(function (pc) { return pc.precio <= presupuesto; });
 
+  // Equipos que cumplen TODO en verde (mínimo 16 GB RAM y 512 GB SSD)
+  const cumplenVerde = lista.filter(function (pc) {
+    return pc.ram >= 16 && pc.disco >= 512;
+  });
+  const alcanzanVerde = cumplenVerde.filter(function (pc) {
+    return pc.precio <= presupuesto;
+  });
+
   let recomendado;
   let aviso;
 
-  if (alcanzan.length >= 2) {
-    // Alcanza para algo mejor que el básico: el más caro que alcance dentro del presupuesto
+  if (alcanzanVerde.length > 0) {
+    // El mejor (más potente/caro) dentro del presupuesto que SÍ cumple en verde
+    recomendado = alcanzanVerde[alcanzanVerde.length - 1];
+    aviso =
+      "Con " + formatearPesos(presupuesto) + " te recomiendo el " +
+      recomendado.marca + " " + recomendado.modelo +
+      " (" + formatearPesos(recomendado.precio) + "). Te sobran " +
+      formatearPesos(presupuesto - recomendado.precio) + ".";
+  } else if (cumplenVerde.length > 0) {
+    // Ninguno en verde alcanza con el presupuesto actual: sugerir el en verde más económico
+    recomendado = cumplenVerde[0];
+    aviso =
+      "Con " + formatearPesos(presupuesto) + " no alcanza para un equipo que cumpla todo en verde (16 GB RAM / 512 GB SSD). " +
+      "Invierte " + formatearPesos(recomendado.precio - presupuesto) + " adicionales para el " +
+      recomendado.marca + " " + recomendado.modelo + " (" + formatearPesos(recomendado.precio) + ").";
+  } else if (alcanzan.length >= 2) {
     recomendado = alcanzan[alcanzan.length - 1];
     aviso =
       "Con " + formatearPesos(presupuesto) + " te recomiendo el " +
       recomendado.marca + " " + recomendado.modelo +
       " (" + formatearPesos(recomendado.precio) + "). Te sobran " +
       formatearPesos(presupuesto - recomendado.precio) + ".";
-  } else if (alcanzan.length === 1 && lista.length > 1) {
-    // Solo alcanza el básico: invertir un poco más
-    recomendado = lista[1];
-    aviso =
-      "Con " + formatearPesos(presupuesto) + " alcanza para el básico, pero te conviene invertir un poco más: " +
-      "con " + formatearPesos(recomendado.precio - presupuesto) + " adicionales te recomiendo el " +
-      recomendado.marca + " " + recomendado.modelo + " (" + formatearPesos(recomendado.precio) + ").";
-  } else if (lista.length > 1) {
-    // No alcanza ni el básico
-    recomendado = lista[1];
-    aviso =
-      "Con " + formatearPesos(presupuesto) + " no alcanza ni para el básico. Invierte un poco más: " +
-      "el básico cuesta " + formatearPesos(basico.precio) + " (te faltan " + formatearPesos(basico.precio - presupuesto) + ") " +
-      "y te recomiendo el " + recomendado.marca + " " + recomendado.modelo + " (" + formatearPesos(recomendado.precio) + ").";
   } else {
     recomendado = basico;
-    aviso = "Para este uso solo tengo el " + basico.marca + " " + basico.modelo + " (" + formatearPesos(basico.precio) + ").";
+    aviso = "Para este uso el equipo disponible es el " + basico.marca + " " + basico.modelo + " (" + formatearPesos(basico.precio) + ").";
   }
 
   const columnas = [
