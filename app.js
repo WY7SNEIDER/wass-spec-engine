@@ -185,33 +185,29 @@ function cerrarModalGlosario() {
   modal.setAttribute("aria-hidden", "true");
 }
 
-document.querySelectorAll(".glosario-item").forEach(function (item) {
-  item.addEventListener("click", function () {
-    abrirModalGlosario(item.dataset.tema);
-  });
-  item.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      abrirModalGlosario(item.dataset.tema);
-    }
-  });
+// Delegación de eventos: cualquier clic dentro de una tarjeta del glosario la abre
+document.addEventListener("click", function (e) {
+  const tarjeta = e.target.closest(".glosario-item");
+  if (tarjeta && tarjeta.dataset.tema) {
+    abrirModalGlosario(tarjeta.dataset.tema);
+    return;
+  }
+  if (e.target === modal || e.target === modalCerrar) {
+    cerrarModalGlosario();
+  }
 });
-
-if (modalCerrar) {
-  modalCerrar.addEventListener("click", cerrarModalGlosario);
-}
-
-if (modal) {
-  modal.addEventListener("click", function (e) {
-    if (e.target === modal) {
-      cerrarModalGlosario();
-    }
-  });
-}
 
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
     cerrarModalGlosario();
+    return;
+  }
+  if (e.key === "Enter" || e.key === " ") {
+    const tarjeta = e.target.closest(".glosario-item");
+    if (tarjeta && tarjeta.dataset.tema) {
+      e.preventDefault();
+      abrirModalGlosario(tarjeta.dataset.tema);
+    }
   }
 });
 
