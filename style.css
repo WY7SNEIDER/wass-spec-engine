@@ -285,6 +285,7 @@ td.rojo {
   font-size: 0.88rem;
   letter-spacing: 0.8px;
   margin-bottom: 5px;
+  padding-right: 26px;
 }
 
 .card-glosario {
@@ -301,6 +302,7 @@ td.rojo {
   color: #18b895;
   letter-spacing: 0.3px;
   margin-bottom: 4px;
+  padding-right: 26px;
 }
 
 .card-glosario p {
@@ -310,7 +312,9 @@ td.rojo {
 }
 
 .glosario-item {
+  position: relative;
   cursor: pointer;
+  user-select: none;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
@@ -322,13 +326,22 @@ td.rojo {
   outline: none;
 }
 
-.ver-mas {
-  display: inline-block;
-  margin-top: 8px;
-  font-size: 0.78rem;
-  font-weight: 600;
+/* Ícono sutil de ampliación en la esquina superior derecha */
+.icono-expandir {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 1rem;
   color: #2ce0b8;
-  opacity: 0.85;
+  opacity: 0.7;
+  line-height: 1;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+  pointer-events: none;
+}
+
+.glosario-item:hover .icono-expandir {
+  opacity: 1;
+  transform: scale(1.18);
 }
 
 /* Modal ampliado del Glosario */
