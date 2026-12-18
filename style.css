@@ -50,7 +50,6 @@ table {
   text-transform: uppercase;
 }
 
-/* Franja fina horizontal superior con borde marcado */
 .tip-banner {
   display: flex;
   flex-wrap: wrap;
@@ -262,7 +261,6 @@ td.rojo {
   text-decoration: underline;
 }
 
-/* Columna derecha: Glosario clicable */
 .panel-glosario {
   display: flex;
   flex-direction: column;
@@ -326,7 +324,6 @@ td.rojo {
   outline: none;
 }
 
-/* Ícono sutil de ampliación en la esquina superior derecha */
 .icono-expandir {
   position: absolute;
   top: 12px;
@@ -344,7 +341,6 @@ td.rojo {
   transform: scale(1.18);
 }
 
-/* Modal ampliado del Glosario */
 .modal-fondo {
   position: fixed;
   inset: 0;
@@ -440,7 +436,6 @@ td.rojo {
   line-height: 1.45;
 }
 
-/* Modo OSCURO */
 @media (prefers-color-scheme: dark) {
   body {
     background-color: #0b1420;
