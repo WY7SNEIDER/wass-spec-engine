@@ -3,22 +3,38 @@ import fs from "fs";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-// Genera un enlace de búsqueda real y seguro según la tienda (nunca da Error 404)
+// Genera un enlace de búsqueda real y seguro según la tienda (evita errores 404)
 function generarUrlSegura(tienda, marca, modelo) {
   const q = encodeURIComponent(`${marca} ${modelo}`);
-  const t = tienda.toLowerCase();
+  const t = (tienda || "").toLowerCase();
 
-  if (t.includes("exito") || t.includes("éxito")) return `https://www.exito.com/s?q=${q}`;
-  if (t.includes("falabella")) return `https://www.falabella.com.co/falabella-co/search?Ntt=${q}`;
-  if (t.includes("alkosto")) return `https://www.alkosto.com/search?text=${q}`;
-  if (t.includes("ktronix")) return `https://www.ktronix.com/search?text=${q}`;
-  if (t.includes("jumbo")) return `https://www.jumbocolombia.com/search?_q=${q}`;
-  if (t.includes("carulla")) return `https://www.carulla.com/s?q=${q}`;
-  if (t.includes("olimpica") || t.includes("olímpica")) return `https://www.olimpica.com/${q}?_q=${q}`;
-  if (t.includes("mercadolibre")) return `https://listado.mercadolibre.com.co/${encodeURIComponent(`${marca}${modelo}`.replace(/\s+/g, "-"))}`;
+  if (t.includes("exito") || t.includes("éxito")) {
+    return "https://www.exito.com/" + q + "?_q=" + q + "&map=ft";
+  }
+  if (t.includes("falabella")) {
+    return "https://www.falabella.com.co/falabella-co/search?Ntt=" + q;
+  }
+  if (t.includes("alkosto")) {
+    return "https://www.alkosto.com/search/?text=" + q;
+  }
+  if (t.includes("ktronix")) {
+    return "https://www.ktronix.com/search/?text=" + q;
+  }
+  if (t.includes("jumbo")) {
+    return "https://www.jumbocolombia.com/search?_q=" + q;
+  }
+  if (t.includes("carulla")) {
+    return "https://www.carulla.com/" + q + "?_q=" + q + "&map=ft";
+  }
+  if (t.includes("olimpica") || t.includes("olímpica")) {
+    return "https://www.olimpica.com/" + q + "?_q=" + q + "&map=ft";
+  }
+  if (t.includes("mercadolibre")) {
+    const slug = (marca + "-" + modelo).toLowerCase().replace(/\s+/g, "-");
+    return "https://listado.mercadolibre.com.co/" + encodeURIComponent(slug);
+  }
 
-  // Respaldo: buscar directamente en Google Shopping Colombia
-  return `https://www.google.com/search?tbm=shop&q=${q}+colombia`;
+  return "https://www.google.com/search?tbm=shop&q=" + q + "+colombia";
 }
 
 // Verifica si el enlace responde correctamente (sin 404)
@@ -91,13 +107,11 @@ async function actualizarCatalogo() {
 
   const equiposVerificados = [];
   for (const pc of datos.equipos) {
-    // Reemplaza cualquier URL inventada por el buscador real de la tienda
     pc.url = generarUrlSegura(pc.tienda, pc.marca, pc.modelo);
 
-    // Opcional: comprueba que el sitio no devuelva 404
     const ok = await enlaceFunciona(pc.url);
     if (!ok) {
-      pc.url = "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(pc.marca + " " + pc.modelo + " colombia");
+      pc.url = "[https://www.google.com/search?tbm=shop&q=](https://www.google.com/search?tbm=shop&q=)" + encodeURIComponent(pc.marca + " " + pc.modelo + " colombia");
     }
     equiposVerificados.push(pc);
   }
