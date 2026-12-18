@@ -21,135 +21,95 @@ const DETALLE_GLOSARIO = {
   gb: {
     etiqueta: "GLOSARIO · UNIDADES DE TAMAÑO",
     titulo: "GB y TB (Gigabyte y Terabyte)",
-    resumen: "Son la forma de medir cuánto espacio ocupan tus fotos, videos y programas, de manera similar a como usamos kilogramos para el peso o litros para el volumen. 1 TB equivale a 1.000 GB.",
+    resumen: "Miden cuánto espacio ocupan tus fotos, videos y programas, igual que los kilos o los litros. 1 TB es lo mismo que 1.000 GB.",
     materias: [
       {
-        nombre: "¿Cómo es por dentro?",
-        texto: "Todo lo que guardas o abres en el computador necesita un espacio real en su interior. Entre más GB o TB tenga el equipo, más archivos podrás conservar sin tener que borrar información."
+        nombre: "En la práctica",
+        texto: "Con 512 GB guardas miles de fotos, tareas y programas. Si manejas muchos videos o juegos, te sirve más 1 TB."
       },
       {
-        nombre: "¿Cómo te ayuda en el día a día?",
-        texto: "Así como una cocina ordenada aprovecha mejor cada espacio, un programa bien diseñado utiliza únicamente la capacidad necesaria para no saturar tu computador."
+        nombre: "Hoy en día (Industria 4.0)",
+        texto: "Celulares, cámaras y máquinas conectadas crean mucha información que se mide en GB y TB para guardarla en internet y verla rápido."
       },
       {
-        nombre: "¿Por qué se nota al usar tus aplicaciones?",
-        texto: "Cada foto, canción o documento ocupa un pequeño espacio; al sumar miles de ellos, el total que necesitas se mide en GB y TB."
-      },
-      {
-        nombre: "¿Qué tiene que ver con la tecnología de hoy (Industria 4.0)?",
-        texto: "Celulares, relojes, cámaras y fábricas inteligentes generan grandes cantidades de información que se miden en GB y TB para poder almacenarse en internet y consultarse al instante."
-      },
-      {
-        nombre: "¿Cómo aprovechar mejor tu dinero?",
-        texto: "Si divides el precio del portátil entre sus GB, sabrás cuánto cuesta cada unidad de espacio y podrás identificar qué equipo te ofrece un mayor beneficio por tu inversión."
+        nombre: "Para cuidar tu dinero",
+        texto: "Divide el precio del equipo entre sus GB: así ves cuál portátil te da más espacio por cada peso."
       }
     ]
   },
   ram: {
     etiqueta: "GLOSARIO · MEMORIA DE TRABAJO",
     titulo: "Memoria RAM",
-    resumen: "Imagina que es tu escritorio de trabajo: entre más amplio sea, más cuadernos, libros y hojas podrás tener abiertos al mismo tiempo sin que se desordene ni se vuelva lento el proceso.",
+    resumen: "Es como tu escritorio: entre más grande sea, más cosas puedes tener abiertas a la vez sin que el equipo se vuelva lento.",
     materias: [
       {
-        nombre: "¿Cómo es por dentro?",
-        texto: "Es una memoria muy rápida que solo funciona mientras el computador está encendido. Cuando lo apagas, ese espacio se libera y queda listo para la próxima sesión."
+        nombre: "¿Cuánta necesitas?",
+        texto: "8 GB alcanzan para tareas sencillas; 16 GB es lo cómodo para estudiar, trabajar y abrir varias aplicaciones sin esperas."
       },
       {
-        nombre: "¿Cómo te ayuda en el día a día?",
-        texto: "Mientras el computador realiza una tarea larga, mantiene los datos a la mano en este escritorio para no tener que buscarlos repetidamente en el almacenamiento."
+        nombre: "¿Qué pasa al apagar el PC?",
+        texto: "Se limpia por completo cada vez que lo apagas, para que al prenderlo esté listo de nuevo."
       },
       {
-        nombre: "¿Por qué se nota al usar tus aplicaciones?",
-        texto: "Cada aplicación que abres (el navegador, Word, música o mensajería) utiliza una parte de este espacio. Si se llena, el equipo comienza a responder con lentitud."
-      },
-      {
-        nombre: "¿Qué tiene que ver con la tecnología de hoy (Industria 4.0)?",
-        texto: "Hoy utilizamos varias herramientas conectadas a internet al mismo tiempo. Por eso 16 GB de RAM es la capacidad recomendada para trabajar con comodidad y sin interrupciones."
-      },
-      {
-        nombre: "¿Cómo aprovechar mejor tu dinero?",
-        texto: "Con una regla de tres sencilla puedes evaluar la compra: pasar de 8 GB a 16 GB duplica tu capacidad de trabajo, pero casi nunca duplica el precio del equipo."
+        nombre: "Para cuidar tu dinero",
+        texto: "Pasar de 8 GB a 16 GB te da el doble de espacio de trabajo, pero casi nunca te cuesta el doble."
       }
     ]
   },
   ssd: {
     etiqueta: "GLOSARIO · ALMACENAMIENTO",
     titulo: "SSD frente a HDD",
-    resumen: "Ambos funcionan como el archivo o la bodega donde guardas tus documentos de forma permanente, incluso con el equipo apagado. La diferencia está en la rapidez con la que encuentran y entregan la información.",
+    resumen: "Los dos guardan tus archivos para siempre, incluso con el computador apagado. La diferencia es la rapidez.",
     materias: [
       {
-        nombre: "¿Cómo es por dentro?",
-        texto: "El HDD utiliza un disco que gira para buscar los archivos, por lo que es más lento y sensible a los golpes. El SSD funciona sin piezas móviles, es silencioso y responde casi al instante."
+        nombre: "La diferencia",
+        texto: "El HDD tiene un disco que gira (es más lento y sensible a golpes). El SSD no tiene piezas que giren, no hace ruido y abre todo en segundos."
       },
       {
-        nombre: "¿Cómo te ayuda en el día a día?",
-        texto: "Cuando un programa necesita abrir archivos grandes, un SSD reduce considerablemente el tiempo de espera: tareas que antes tomaban un minuto ahora se completan en pocos segundos."
+        nombre: "Hoy en día (Industria 4.0)",
+        texto: "Como todo se conecta rápido con internet y la nube, un SSD evita esperas largas y enciende el equipo casi al instante."
       },
       {
-        nombre: "¿Por qué se nota al usar tus aplicaciones?",
-        texto: "Todo lo que instalas y guardas pasa por este espacio. Con un SSD, tanto las aplicaciones cotidianas como los programas de estudio se abren de inmediato."
-      },
-      {
-        nombre: "¿Qué tiene que ver con la tecnología de hoy (Industria 4.0)?",
-        texto: "La rapidez es fundamental porque hoy todo se conecta con internet y la nube. Un SSD permite que tu equipo encienda en segundos y mantenga el ritmo actual."
-      },
-      {
-        nombre: "¿Cómo aprovechar mejor tu dinero?",
-        texto: "Aunque el HDD suele ofrecer más capacidad por menos dinero, el SSD te brinda agilidad todos los días. Aquí comparas el ahorro económico frente al tiempo que ganas."
+        nombre: "Qué conviene elegir",
+        texto: "El HDD da más espacio por menos dinero, pero el SSD te ahorra tiempo todos los días. En un equipo actual, conviene SSD."
       }
     ]
   },
   cpu: {
-    etiqueta: "GLOSARIO · UNIDAD DE PROCESO",
-    titulo: "Procesador (CPU)",
-    resumen: "Es el cerebro del computador: lee tus instrucciones, realiza los cálculos y coordina todas las funciones para que el equipo responda con rapidez.",
+    etiqueta: "GLOSARIO · CEREBRO DEL EQUIPO",
+    titulo: "Procesador",
+    resumen: "Es el cerebro del computador: recibe tus órdenes, hace las cuentas y coordina todo para que responda rápido.",
     materias: [
       {
-        nombre: "¿Cómo es por dentro?",
-        texto: "En su interior integra varios asistentes trabajando en conjunto. Entre más asistentes tenga, más actividades podrás realizar simultáneamente (como ver un video mientras redactas un trabajo) sin perder fluidez."
+        nombre: "Cómo trabaja",
+        texto: "Por dentro trae varios ayudantes trabajando en equipo: entre más tenga, mejor hace varias tareas al tiempo sin trabarse."
       },
       {
-        nombre: "¿Cómo te ayuda en el día a día?",
-        texto: "Funciona como un cocinero siguiendo una receta: si la receta es clara y el cocinero es ágil, el plato estará listo enseguida. Un buen procesador asegura respuestas rápidas."
+        nombre: "Hoy en día (Industria 4.0)",
+        texto: "Permite que los programas y equipos modernos trabajen de forma rápida y automática."
       },
       {
-        nombre: "¿Por qué se nota al usar tus aplicaciones?",
-        texto: "Cada clic, búsqueda y decisión que ocurre dentro de un programa pasa por aquí. Entre mejor sea, más fluida será tu experiencia diaria."
-      },
-      {
-        nombre: "¿Qué tiene que ver con la tecnología de hoy (Industria 4.0)?",
-        texto: "Es el director de orquesta del sistema. Los procesadores modernos permiten que las máquinas y aplicaciones actuales tomen decisiones rápidas y automáticas."
-      },
-      {
-        nombre: "¿Cómo aprovechar mejor tu dinero?",
-        texto: "Te ayuda a calcular la diferencia en porcentaje entre un equipo básico y uno más potente, para decidir si realmente vale la pena invertir ese dinero adicional según tu uso."
+        nombre: "Antes de pagar de más",
+        texto: "Si solo estudias o haces trabajos de oficina, uno intermedio rinde muy bien y no necesitas gastar de más."
       }
     ]
   },
   gpu: {
-    etiqueta: "GLOSARIO · GRÁFICOS E IMAGEN",
-    titulo: "Tarjeta gráfica (GPU)",
-    resumen: "Es la encargada de generar todo lo que ves en la pantalla. Si solo estudias o realizas tareas de oficina, con la básica que incluye el portátil es suficiente; si juegas o editas video, una más potente marca una gran diferencia.",
+    etiqueta: "GLOSARIO · IMAGEN Y PANTALLA",
+    titulo: "Tarjeta gráfica",
+    resumen: "Es la encargada de mostrar todo en tu pantalla: fotos, videos, animaciones y juegos.",
     materias: [
       {
-        nombre: "¿Cómo es por dentro?",
-        texto: "Algunos equipos la integran dentro del mismo procesador (lo cual ahorra batería) y otros incluyen una pieza independiente más potente, pensada para videojuegos y diseño."
+        nombre: "Básica o potente",
+        texto: "La básica ya viene dentro del equipo y ahorra batería. La potente es una pieza aparte pensada para juegos y edición pesada."
       },
       {
-        nombre: "¿Cómo te ayuda en el día a día?",
-        texto: "Mientras el procesador principal realiza tareas una tras otra, la tarjeta gráfica procesa miles de pequeños puntos de color al mismo tiempo para que los juegos y videos se vean fluidos."
+        nombre: "Hoy en día (Industria 4.0)",
+        texto: "Además de juegos y diseño, estas tarjetas hacen posible la inteligencia artificial y los videos o imágenes en 3D."
       },
       {
-        nombre: "¿Por qué se nota al usar tus aplicaciones?",
-        texto: "Cuando un programa trabaja con imágenes, videos o diseños en 3D, delega esa labor a esta pieza para terminar más rápido sin volver lento el resto del equipo."
-      },
-      {
-        nombre: "¿Qué tiene que ver con la tecnología de hoy (Industria 4.0)?",
-        texto: "Convierte los datos del computador en las imágenes que ves. Actualmente, estas tarjetas también impulsan la inteligencia artificial, la realidad virtual y los diseños en 3D."
-      },
-      {
-        nombre: "¿Cómo aprovechar mejor tu dinero?",
-        texto: "Con criterios claros evitas gastos innecesarios: si no vas a jugar ni editar video, ese dinero te rendirá mejor invirtiéndolo en más memoria RAM o en un SSD más rápido."
+        nombre: "Para cuidar tu dinero",
+        texto: "Si no vas a jugar ni editar video, quédate con la básica y usa ese dinero para tener más memoria RAM o un SSD más grande."
       }
     ]
   }
@@ -271,27 +231,27 @@ function obtenerTips() {
   return [
     {
       titulo: "Razón",
-      texto: "precio por GB = precio ÷ capacidad. Te indica cuánto cuesta cada unidad de espacio.",
+      texto: "precio por GB = precio ÷ capacidad. Te dice cuánto cuesta cada pedacito de espacio.",
       ejemplo: `Ejemplo: ${formatearPesos(pBasico)} ÷ ${capBasico} GB = ${formatearPesos(precioPorGB)} por cada GB.`
     },
     {
       titulo: "Regla de tres",
-      texto: "Te permite calcular cuánto costaría tener el doble de memoria RAM manteniendo la proporción.",
+      texto: "Te ayuda a calcular cuánto costaría tener el doble de memoria RAM.",
       ejemplo: `Ejemplo: ${ramBasico} GB ↔ ${formatearPesos(pBasico)} → ${ramBasico * 2} GB ↔ ${formatearPesos(reglaTres)}.`
     },
     {
       titulo: "Porcentaje",
-      texto: "Te muestra qué parte de tu dinero utilizas con este equipo.",
+      texto: "Te muestra qué parte de tu dinero usas con este equipo.",
       ejemplo: `Ejemplo: ${formatearPesos(pRec)} ÷ ${formatearPesos(pres)} × 100 = ${pctPresupuesto}% de tu presupuesto.`
     },
     {
       titulo: "Variación porcentual",
-      texto: "Mide cuánto más costoso (o económico) es el equipo recomendado frente al básico.",
+      texto: "Mide cuánto más costoso (o económico) es el recomendado frente al básico.",
       ejemplo: `Ejemplo: (${formatearPesos(pRec)} − ${formatearPesos(pBasico)}) ÷ ${formatearPesos(pBasico)} × 100 = ${signo}${varPct}%.`
     },
     {
       titulo: "Tablas y decisión",
-      texto: "Comparamos con reglas claras según el uso y el presupuesto disponible.",
+      texto: "Comparamos con reglas claras según para qué lo usas y cuánto quieres gastar.",
       ejemplo: "Ejemplo: prioridad a equipos en verde (≥ 16 GB RAM y ≥ 512 GB SSD) sin repetir el PC básico."
     }
   ];
