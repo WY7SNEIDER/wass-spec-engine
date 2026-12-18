@@ -209,9 +209,10 @@ async function actualizarCatalogo() {
 
     Reglas ESTRICTAS:
     1. NO inventes ni modifiques el campo "url", "precio" ni "tienda". Cópialos EXACTAMENTE de la lista.
-    2. Extrae "marca", "modelo", "procesadorNombre", "ram" (número entero en GB) y "disco" (número entero en GB: 256, 512, 1000 o 2000).
-    3. En "usos", asigna una o más de estas categorías exactas: "Estudiar", "Oficina", "Diseño", "Juegos".
-    4. Responde ÚNICAMENTE con un objeto JSON válido (sin texto extra ni bloques markdown):
+    2. DIVERSIDAD DE TIENDAS OBLIGATORIA: Debes incluir equipos de al menos 3 tiendas diferentes (Alkosto, Ktronix, Falabella, Éxito o MercadoLibre) si están disponibles en la lista. No pongas todos de una sola tienda.
+    3. Extrae "marca", "modelo", "procesadorNombre", "gpu" (ej. "RTX 4050", "RTX 5060", o "Integrada" si no especifica tarjeta dedicada), "ram" (número entero en GB) y "disco" (número entero en GB: 256, 512, 1000 o 2000).
+    4. En "usos", asigna una o más de estas categorías exactas: "Estudiar", "Oficina", "Diseño", "Juegos".
+    5. Responde ÚNICAMENTE con un objeto JSON válido (sin texto extra ni bloques markdown):
 
     {
       "equipos": [
@@ -219,6 +220,7 @@ async function actualizarCatalogo() {
           "marca": "Lenovo",
           "modelo": "IdeaPad Slim 3",
           "procesadorNombre": "AMD Ryzen 3 7320U",
+          "gpu": "Integrada",
           "ram": 8,
           "disco": 256,
           "tipo": "SSD",
