@@ -9,24 +9,40 @@ body {
   background-color: #f4f7fa;
   color: #0d1b2a;
   line-height: 1.5;
-  padding: 28px 20px;
+  padding: 24px 20px;
+}
+
+.contenedor {
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
 .layout {
-  max-width: 1120px;
-  margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 310px;
-  gap: 28px;
+  gap: 32px;
   align-items: start;
 }
 
-.panel-principal h1 {
+/* Fila superior: título + botones a la izquierda, tip dinámico a la derecha */
+.fila-superior {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.col-controles h1 {
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: 0.4px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
   color: #0d1b2a;
+}
+
+.col-controles .bloque {
+  margin-bottom: 0;
 }
 
 .bloque {
@@ -67,6 +83,36 @@ body {
   color: #ffffff;
   border-color: #0d1b2a;
   font-weight: 600;
+}
+
+/* Tip dinámico en el espacio superior derecho (modo claro: tarjeta oscura) */
+.tip-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #0f1c2e;
+  color: #e6eef8;
+  border-left: 4px solid #18b895;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  transition: opacity 0.4s ease, background 0.25s ease, color 0.25s ease;
+  box-shadow: 0 2px 6px rgba(13, 27, 42, 0.14);
+}
+
+.tip-box strong {
+  color: #18b895;
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tip-box .tip-ejemplo {
+  display: block;
+  margin-top: 6px;
+  color: #a9bed6;
+  font-size: 0.8rem;
 }
 
 #presupuesto {
@@ -194,28 +240,28 @@ td.rojo {
   text-decoration: underline;
 }
 
-/* Columna derecha: Glosario + Tip cuantitativo */
+/* Columna derecha: solo Glosario */
 .panel-glosario {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .glosario-header {
   background: #0f1c2e;
   color: #e6eef8;
-  padding: 18px;
+  padding: 16px;
   border-radius: 14px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .glosario-tag {
   display: block;
   color: #18b895;
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   letter-spacing: 0.6px;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 /* En modo CLARO las minitarjetas se ven OSCURAS */
@@ -223,59 +269,32 @@ td.rojo {
   background: #0f1c2e;
   border: 1px solid #1e3148;
   border-radius: 14px;
-  padding: 16px;
+  padding: 14px 16px;
   box-shadow: 0 2px 6px rgba(13, 27, 42, 0.14);
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .card-glosario h3 {
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: #18b895;
   margin-bottom: 4px;
 }
 
 .card-glosario p {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: #c9d8e8;
   line-height: 1.4;
 }
 
-.tip-box {
-  padding: 16px;
-  border-radius: 14px;
-  background: #0f1c2e;
-  color: #e6eef8;
-  border-left: 4px solid #18b895;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  transition: opacity 0.4s ease;
-}
-
-.tip-box strong {
-  color: #18b895;
-  display: block;
-  margin-bottom: 6px;
-  font-size: 0.83rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.tip-box .tip-ejemplo {
-  display: block;
-  margin-top: 8px;
-  color: #a9bed6;
-  font-size: 0.85rem;
-}
-
-/* Modo OSCURO: la página pasa a oscuro y las minitarjetas se ven CLARAS */
+/* Modo OSCURO: la página pasa a oscuro y las minitarjetas + tip se ven CLARAS */
 @media (prefers-color-scheme: dark) {
   body {
     background-color: #0b1420;
     color: #e6eef8;
   }
 
-  .panel-principal h1,
+  .col-controles h1,
   .pregunta,
   .aviso {
     color: #e6eef8;
@@ -328,14 +347,23 @@ td.rojo {
     color: #36d9b6;
   }
 
-  .glosario-header,
   .tip-box {
     background: #f4f7fa;
     color: #0d1b2a;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  .tip-box strong {
+    color: #18b895;
   }
 
   .tip-box .tip-ejemplo {
     color: #486581;
+  }
+
+  .glosario-header {
+    background: #f4f7fa;
+    color: #0d1b2a;
   }
 
   .card-glosario {
@@ -345,11 +373,17 @@ td.rojo {
   }
 
   .card-glosario h3 {
-    color: #0d1b2a;
+    color: #18b895;
   }
 
   .card-glosario p {
     color: #334e68;
+  }
+}
+
+@media (max-width: 900px) {
+  .fila-superior {
+    grid-template-columns: 1fr;
   }
 }
 
