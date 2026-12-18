@@ -218,24 +218,26 @@ td.rojo {
   margin-bottom: 6px;
 }
 
+/* En modo CLARO las minitarjetas se ven OSCURAS */
 .card-glosario {
-  background: #ffffff;
-  border: 1px solid #d4dde6;
+  background: #0f1c2e;
+  border: 1px solid #1e3148;
   border-radius: 14px;
   padding: 16px;
-  box-shadow: 0 2px 6px rgba(13, 27, 42, 0.04);
+  box-shadow: 0 2px 6px rgba(13, 27, 42, 0.14);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .card-glosario h3 {
   font-size: 1rem;
   font-weight: 700;
-  color: #0d1b2a;
+  color: #18b895;
   margin-bottom: 4px;
 }
 
 .card-glosario p {
   font-size: 0.88rem;
-  color: #5c7085;
+  color: #c9d8e8;
   line-height: 1.4;
 }
 
@@ -264,6 +266,91 @@ td.rojo {
   margin-top: 8px;
   color: #a9bed6;
   font-size: 0.85rem;
+}
+
+/* Modo OSCURO: la página pasa a oscuro y las minitarjetas se ven CLARAS */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #0b1420;
+    color: #e6eef8;
+  }
+
+  .panel-principal h1,
+  .pregunta,
+  .aviso {
+    color: #e6eef8;
+  }
+
+  .uso {
+    background: #132235;
+    border-color: #243b53;
+    color: #d9e6f2;
+  }
+
+  .uso:hover {
+    border-color: #18b895;
+  }
+
+  .uso.activo {
+    background: #18b895;
+    color: #0d1b2a;
+    border-color: #18b895;
+  }
+
+  .presupuesto-texto {
+    color: #9fb3c8;
+  }
+
+  .presupuesto-texto span {
+    color: #e6eef8;
+  }
+
+  table {
+    background: #132235;
+    border-color: #243b53;
+    color: #e6eef8;
+  }
+
+  th, td {
+    border-color: #243b53;
+  }
+
+  th {
+    background: #1d314a;
+    color: #e6eef8;
+  }
+
+  .nota {
+    color: #9fb3c8;
+  }
+
+  .nota a {
+    color: #36d9b6;
+  }
+
+  .glosario-header,
+  .tip-box {
+    background: #f4f7fa;
+    color: #0d1b2a;
+  }
+
+  .tip-box .tip-ejemplo {
+    color: #486581;
+  }
+
+  .card-glosario {
+    background: #f4f7fa;
+    border: 1px solid #d4dde6;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  .card-glosario h3 {
+    color: #0d1b2a;
+  }
+
+  .card-glosario p {
+    color: #334e68;
+  }
 }
 
 @media (max-width: 860px) {
