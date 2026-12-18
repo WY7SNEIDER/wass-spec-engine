@@ -4,24 +4,46 @@ import fs from "fs";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
+// Limpia URLs de seguimiento de Alkosto/Ktronix y Falabella para evitar errores al hacer clic
+function limpiarUrl(href) {
+  if (!href) return "";
+  try {
+    if (href.includes("url=")) {
+      const parsed = new URL(href);
+      const realUrl = parsed.searchParams.get("url");
+      if (realUrl) return realUrl.split("?")[0];
+    }
+    if (
+      href.includes("falabella.com.co") ||
+      href.includes("alkosto.com") ||
+      href.includes("ktronix.com")
+    ) {
+      return href.split("?")[0];
+    }
+    return href;
+  } catch {
+    return href;
+  }
+}
+
 // 1. MercadoLibre Colombia (API pública real, sin bloqueos)
 async function buscarMercadoLibre() {
   const queries = [
     "portatil ryzen 3 8gb ssd",
     "portatil ryzen 5 16gb ssd",
-    "portatil gamer rtx 3050 OR rtx 4050",
-    "macbook air m2 OR m3",
+    "portatil gamer rtx 4060 OR rtx 4070",
+    "macbook pro m3 OR m4",
   ];
   const resultados = [];
 
   for (const q of queries) {
     try {
-      const url = `https://api.mercadolibre.com/sites/MCO/search?q=${encodeURIComponent(q)}&category=MCO1652&condition=new&limit=8`;
+      const url = `https://api.mercadolibre.com/sites/MCO/search?q=${encodeURIComponent(q)}&category=MCO1652&condition=new&limit=6`;
       const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
       if (!res.ok) continue;
       const data = await res.json();
       for (const item of data.results || []) {
-        if (item.price > 1000000 && item.permalink) {
+        if (item.price > 1100000 && item.permalink) {
           resultados.push({
             titulo: item.title,
             precio: Math.round(item.price),
@@ -37,7 +59,7 @@ async function buscarMercadoLibre() {
   return resultados;
 }
 
-// 2. Playwright para leer tiendas reales (Alkosto, Ktronix, Falabella, Éxito)
+// 2. Playwright para leer gamas baja, media y GAMER ALTA en tiendas reales
 async function buscarConNavegador() {
   const resultados = [];
   let browser;
@@ -49,10 +71,14 @@ async function buscarConNavegador() {
     });
     const page = await context.newPage();
 
-    const tiendas = [
+    const fuentes = [
       {
         nombre: "Alkosto",
         url: "https://www.alkosto.com/computadores-tablet/computadores-portatiles/c/BI_104_ALKOS",
+      },
+      {
+        nombre: "Alkosto",
+        url: "https://www.alkosto.com/computadores-tablet/computadores-portatiles/portatiles-gaming/c/BI_104_GAMING_ALKOS",
       },
       {
         nombre: "Ktronix",
@@ -63,15 +89,23 @@ async function buscarConNavegador() {
         url: "https://www.falabella.com.co/falabella-co/category/cat1361001/Computadores-Portatiles",
       },
       {
+        nombre: "Falabella",
+        url: "https://www.falabella.com.co/falabella-co/category/cat1361001/Computadores-Portatiles?f.product.attribute.Tipo_de_computador=Gamer",
+      },
+      {
+        nombre: "Falabella",
+        url: "https://www.falabella.com.co/falabella-co/category/cat1361001/Computadores-Portatiles?sortBy=derived.price.search%2Cdesc",
+      },
+      {
         nombre: "Éxito",
         url: "https://www.exito.com/tecnologia/computadores/portatiles",
       },
     ];
 
-    for (const tienda of tiendas) {
+    for (const fuente of fuentes) {
       try {
-        console.log(`Revisando ${tienda.nombre}...`);
-        await page.goto(tienda.url, { waitUntil: "domcontentloaded", timeout: 25000 });
+        console.log(`Revisando ${fuente.nombre}...`);
+        await page.goto(fuente.url, { waitUntil: "domcontentloaded", timeout: 25000 });
         await page.waitForTimeout(4000);
 
         const items = await page.evaluate((nombreTienda) => {
@@ -81,30 +115,31 @@ async function buscarConNavegador() {
           for (const a of enlaces) {
             const href = a.href || "";
             const texto = (a.innerText || "").replace(/\s+/g, " ").trim();
-            // Filtrar solo enlaces que parezcan un portátil con precio
             if (
               texto.length > 20 &&
-              /portátil|portatil|laptop|macbook|ideapad|vivobook|pavilion|nitro|tuf|victus/i.test(texto) &&
+              /portátil|portatil|laptop|macbook|ideapad|vivobook|pavilion|nitro|tuf|victus|rog|legion|predator|omen|loq|katana|stealth/i.test(texto) &&
               /\$/.test(texto) &&
               !href.includes("/search") &&
               !href.includes("/category/")
             ) {
-              const matchPrecio = texto.match(/\$\s?([\d.]{6,11})/);
-              if (matchPrecio) {
-                const precioNum = parseInt(matchPrecio[1].replace(/\./g, ""), 10);
-                if (precioNum >= 1100000 && precioNum <= 25000000) {
-                  encontrados.push({
-                    titulo: texto.split("$")[0].trim().slice(0, 110),
-                    precio: precioNum,
-                    url: href,
-                    tienda: nombreTienda,
-                  });
-                }
+              const matchesPrecio = Array.from(texto.matchAll(/\$\s?([\d.]{6,11})/g));
+              const preciosValidos = matchesPrecio
+                .map((m) => parseInt(m[1].replace(/\./g, ""), 10))
+                .filter((p) => p >= 1100000 && p <= 25000000);
+
+              if (preciosValidos.length > 0) {
+                // Toma el precio MÁS BAJO válido (el precio de hoy en oferta, no el tachado)
+                const precioHoy = Math.min(...preciosValidos);
+                encontrados.push({
+                  titulo: texto.split("$")[0].trim().slice(0, 120),
+                  precio: precioHoy,
+                  url: href,
+                  tienda: nombreTienda,
+                });
               }
             }
           }
 
-          // Quitar duplicados por URL y limitar a 10 por tienda
           const unicos = [];
           const vistos = new Set();
           for (const it of encontrados) {
@@ -115,12 +150,16 @@ async function buscarConNavegador() {
             if (unicos.length >= 10) break;
           }
           return unicos;
-        }, tienda.nombre);
+        }, fuente.nombre);
 
-        console.log(`${tienda.nombre}: ${items.length} equipos reales encontrados.`);
+        for (const it of items) {
+          it.url = limpiarUrl(it.url);
+        }
+
+        console.log(`${fuente.nombre}: ${items.length} equipos reales encontrados.`);
         resultados.push(...items);
       } catch (err) {
-        console.log(`No se pudo leer ${tienda.nombre}:`, err.message);
+        console.log(`No se pudo leer ${fuente.nombre}:`, err.message);
       }
     }
   } finally {
@@ -130,15 +169,24 @@ async function buscarConNavegador() {
 }
 
 async function actualizarCatalogo() {
-  console.log("Iniciando búsqueda real en múltiples tiendas de Colombia...");
+  console.log("Iniciando búsqueda real en todas las gamas de Colombia...");
 
   const [mlItems, webItems] = await Promise.all([
     buscarMercadoLibre(),
     buscarConNavegador(),
   ]);
 
-  const todosReales = [...webItems, ...mlItems];
-  console.log(`Total de portátiles REALES recopilados hoy: ${todosReales.length}`);
+  // Quitar duplicados globales por URL limpia
+  const mapa = new Map();
+  for (const item of [...webItems, ...mlItems]) {
+    const clean = limpiarUrl(item.url);
+    if (clean && !mapa.has(clean)) {
+      mapa.set(clean, { ...item, url: clean });
+    }
+  }
+
+  const todosReales = Array.from(mapa.values());
+  console.log(`Total de portátiles REALES únicos recopilados hoy: ${todosReales.length}`);
 
   if (todosReales.length === 0) {
     throw new Error("No se encontraron productos disponibles en ninguna tienda hoy.");
@@ -146,13 +194,18 @@ async function actualizarCatalogo() {
 
   const prompt = `
     Actúa como experto en hardware en Colombia.
-    Aquí tienes una lista REAL de portátiles disponibles HOY en varias tiendas de Colombia (con su precio y link directo exacto):
+    Aquí tienes una lista REAL de portátiles disponibles HOY en varias tiendas de Colombia (con su precio de hoy y link directo ya limpio):
     ${JSON.stringify(todosReales, null, 2)}
 
-    Elige exactamente 12 equipos (los mejores en calidad-precio, variando tiendas y precios desde los más económicos hasta gama alta).
+    Elige hasta 18 equipos distribuidos en TODOS los rangos de precio:
+    - Económicos ($1.200.000 - $2.500.000)
+    - Gama media ($2.600.000 - $4.500.000)
+    - Gamer / Diseño ($4.600.000 - $7.900.000)
+    - Gama alta / Gamer extremo ($8.000.000 - $18.000.000+)
+
     Reglas ESTRICTAS:
     1. NO inventes ni modifiques el campo "url", "precio" ni "tienda". Cópialos EXACTAMENTE de la lista.
-    2. Extrae "marca", "modelo", "procesadorNombre", "ram" (número entero en GB, si no aparece estima según gama: 8 o 16) y "disco" (número entero en GB: 256, 512 o 1000).
+    2. Extrae "marca", "modelo", "procesadorNombre", "ram" (número entero en GB) y "disco" (número entero en GB: 256, 512, 1000 o 2000).
     3. En "usos", asigna una o más de estas categorías exactas: "Estudiar", "Oficina", "Diseño", "Juegos".
     4. Responde ÚNICAMENTE con un objeto JSON válido (sin texto extra ni bloques markdown):
 
