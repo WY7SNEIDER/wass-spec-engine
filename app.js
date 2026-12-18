@@ -85,10 +85,18 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
   }
 
   const basico = lista[0];
-  const alcanzan = lista.filter(function (pc) { return pc.precio <= presupuesto; });
 
-  // Equipos que cumplen TODO en verde (mínimo 16 GB RAM y 512 GB SSD)
-  const cumplenVerde = lista.filter(function (pc) {
+  // Excluye al básico para que el recomendado NUNCA sea el mismo equipo (si hay más opciones)
+  const otrasOpciones = lista.filter(function (pc) {
+    return pc.url !== basico.url;
+  });
+
+  const alcanzan = otrasOpciones.filter(function (pc) {
+    return pc.precio <= presupuesto;
+  });
+
+  // Equipos distintos al básico que cumplen TODO en verde (mínimo 16 GB RAM y 512 GB SSD)
+  const cumplenVerde = otrasOpciones.filter(function (pc) {
     return pc.ram >= 16 && pc.disco >= 512;
   });
   const alcanzanVerde = cumplenVerde.filter(function (pc) {
@@ -98,8 +106,15 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
   let recomendado;
   let aviso;
 
-  if (alcanzanVerde.length > 0) {
-    // El mejor (más potente/caro) dentro del presupuesto que SÍ cumple en verde
+  if (otrasOpciones.length === 0) {
+    // Solo existe 1 equipo en todo el catálogo para ese uso
+    recomendado = basico;
+    aviso =
+      "Para este uso por ahora solo tengo el " +
+      basico.marca + " " + basico.modelo +
+      " (" + formatearPesos(basico.precio) + ").";
+  } else if (alcanzanVerde.length > 0) {
+    // El mejor (más potente/caro) distinto al básico dentro del presupuesto que SÍ cumple en verde
     recomendado = alcanzanVerde[alcanzanVerde.length - 1];
     aviso =
       "Con " + formatearPesos(presupuesto) + " te recomiendo el " +
@@ -107,13 +122,13 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
       " (" + formatearPesos(recomendado.precio) + "). Te sobran " +
       formatearPesos(presupuesto - recomendado.precio) + ".";
   } else if (cumplenVerde.length > 0) {
-    // Ninguno en verde alcanza con el presupuesto actual: sugerir el en verde más económico
+    // Ninguno en verde distinto al básico alcanza: sugerir el en verde más económico
     recomendado = cumplenVerde[0];
     aviso =
-      "Con " + formatearPesos(presupuesto) + " no alcanza para un equipo que cumpla todo en verde (16 GB RAM / 512 GB SSD). " +
+      "Con " + formatearPesos(presupuesto) + " no alcanza para una mejor opción en verde (16 GB RAM / 512 GB SSD). " +
       "Invierte " + formatearPesos(recomendado.precio - presupuesto) + " adicionales para el " +
       recomendado.marca + " " + recomendado.modelo + " (" + formatearPesos(recomendado.precio) + ").";
-  } else if (alcanzan.length >= 2) {
+  } else if (alcanzan.length > 0) {
     recomendado = alcanzan[alcanzan.length - 1];
     aviso =
       "Con " + formatearPesos(presupuesto) + " te recomiendo el " +
@@ -121,8 +136,11 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
       " (" + formatearPesos(recomendado.precio) + "). Te sobran " +
       formatearPesos(presupuesto - recomendado.precio) + ".";
   } else {
-    recomendado = basico;
-    aviso = "Para este uso el equipo disponible es el " + basico.marca + " " + basico.modelo + " (" + formatearPesos(basico.precio) + ").";
+    recomendado = otrasOpciones[0];
+    aviso =
+      "Con " + formatearPesos(presupuesto) + " te conviene invertir " +
+      formatearPesos(recomendado.precio - presupuesto) + " adicionales para el " +
+      recomendado.marca + " " + recomendado.modelo + " (" + formatearPesos(recomendado.precio) + ").";
   }
 
   const columnas = [
