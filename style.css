@@ -13,12 +13,14 @@ body {
 }
 
 h1,
+h2,
 h3,
 .pregunta,
 .btn-principal,
 .uso,
 .glosario-tag,
-.tip-banner strong {
+.tip-banner strong,
+.materia-titulo {
   font-family: "Chakra Petch", sans-serif;
 }
 
@@ -260,7 +262,7 @@ td.rojo {
   text-decoration: underline;
 }
 
-/* Columna derecha: solo Glosario con bordes definidos */
+/* Columna derecha: Glosario clicable */
 .panel-glosario {
   display: flex;
   flex-direction: column;
@@ -307,7 +309,125 @@ td.rojo {
   line-height: 1.4;
 }
 
-/* Modo OSCURO: bordes turquesa visibles y mejor contraste */
+.glosario-item {
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.glosario-item:hover,
+.glosario-item:focus-visible {
+  transform: translateY(-2px);
+  border-color: #2ce0b8;
+  box-shadow: 0 6px 16px rgba(24, 184, 149, 0.25);
+  outline: none;
+}
+
+.ver-mas {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #2ce0b8;
+  opacity: 0.85;
+}
+
+/* Modal ampliado del Glosario */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 12, 20, 0.78);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-fondo.abierto {
+  display: flex;
+}
+
+.modal-caja {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #0f1c2e;
+  color: #e6eef8;
+  border: 2px solid #18b895;
+  border-radius: 16px;
+  padding: 26px 28px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: transparent;
+  border: 1.5px solid #355070;
+  color: #e6eef8;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-cerrar:hover {
+  border-color: #18b895;
+  color: #2ce0b8;
+}
+
+.modal-caja h2 {
+  font-size: 1.65rem;
+  color: #2ce0b8;
+  margin-bottom: 8px;
+  padding-right: 40px;
+}
+
+.modal-resumen {
+  font-size: 0.96rem;
+  color: #d9e6f2;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.modal-materias {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.materia-bloque {
+  background: #16273d;
+  border: 1px solid #28415c;
+  border-left: 4px solid #18b895;
+  border-radius: 10px;
+  padding: 12px 15px;
+}
+
+.materia-titulo {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2ce0b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.materia-bloque p {
+  font-size: 0.9rem;
+  color: #e0eaf5;
+  line-height: 1.45;
+}
+
+/* Modo OSCURO */
 @media (prefers-color-scheme: dark) {
   body {
     background-color: #0b1420;
@@ -403,5 +523,9 @@ td.rojo {
 @media (max-width: 860px) {
   .layout {
     grid-template-columns: 1fr;
+  }
+
+  .modal-caja {
+    padding: 20px 18px;
   }
 }
