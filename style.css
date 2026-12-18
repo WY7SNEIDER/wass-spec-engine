@@ -1,0 +1,197 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 24px 16px;
+  color: #0f1b2d;
+}
+
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin: 0 0 24px;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 24px 0 12px;
+}
+
+.botones-uso {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.uso {
+  padding: 12px 22px;
+  font-size: 1rem;
+  color: #475569;
+  background: white;
+  border: 2px solid #d8e0ea;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.uso:hover {
+  border-color: #1abc9c;
+}
+
+.uso.activo {
+  background: #0f1b2d;
+  border-color: #0f1b2d;
+  color: white;
+}
+
+#presupuesto {
+  width: 100%;
+  accent-color: #1abc9c;
+  margin: 8px 0;
+}
+
+.monto {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin: 8px 0 24px;
+}
+
+#btn-recomendar {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #0f1b2d;
+  background: #1abc9c;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#btn-recomendar:hover {
+  background: #16a085;
+}
+
+#resultado {
+  margin-top: 24px;
+}
+
+.aviso {
+  font-weight: bold;
+  margin: 0 0 16px;
+}
+
+.nota {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin-top: 12px;
+}
+
+/* Tabla */
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: #f4f6f8;
+}
+
+th, td {
+  padding: 8px 10px;
+  text-align: left;
+  border: 1px solid #c5ced9;
+  vertical-align: top;
+}
+
+th {
+  background: #d8e0ea;
+  color: #0f1b2d;
+}
+
+td.verde { background: #d1fae5; }
+td.amarillo { background: #fef3c7; }
+td.rojo { background: #fee2e2; }
+
+a {
+  color: #0f766e;
+}
+
+/* Leyenda en chips */
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.chip {
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #0f1b2d;
+}
+
+.chip.verde { background: #86e0b0; }
+.chip.amarillo { background: #f8bb3b; }
+.chip.rojo { background: #f5a5a5; }
+
+/* Glosario */
+.glosario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tarjeta-oscura {
+  background: #0f1b2d;
+  color: white;
+  padding: 20px 24px;
+  border-radius: 16px;
+}
+
+.tarjeta-oscura h3 {
+  margin: 0 0 6px;
+  color: #1abc9c;
+  font-size: 1.1rem;
+}
+
+.tarjeta-oscura p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.tarjeta-clara {
+  background: white;
+  border: 1px solid #d8e0ea;
+  padding: 18px 24px;
+  border-radius: 16px;
+}
+
+.tarjeta-clara h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.tarjeta-clara p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* Celular: el glosario pasa debajo */
+@media (max-width: 820px) {
+  .pagina {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WASS SPEC ENGINE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="pagina">
+    <main class="principal">
+      <h1>WASS SPEC ENGINE</h1>
+
+      <h2>1. ¿Para qué vas a usar el computador?</h2>
+      <div class="botones-uso">
+        <button class="uso" data-uso="Estudiar">Estudiar</button>
+        <button class="uso" data-uso="Oficina">Oficina</button>
+        <button class="uso" data-uso="Diseño">Diseño</button>
+        <button class="uso" data-uso="Juegos">Juegos</button>
+      </div>
+
+      <h2>2. ¿Cuánto quieres gastar?</h2>
+      <input type="range" id="presupuesto" min="1000000" max="15000000" step="100000" value="3000000">
+      <p class="monto">Presupuesto: <span id="monto">$ 3.000.000</span></p>
+
+      <button id="btn-recomendar">Ver mi recomendación</button>
+
+      <section id="resultado"></section>
+    </main>
+
+    <aside class="glosario">
+      <div class="tarjeta-oscura">
+        <h3>GLOSARIO</h3>
+        <p><strong>GB</strong> (gigabyte): unidad de tamaño. <strong>1 TB</strong> equivale a 1.000 GB.</p>
+      </div>
+
+      <div class="tarjeta-clara">
+        <h3>RAM</h3>
+        <p>Memoria de trabajo: más RAM, más programas abiertos a la vez.</p>
+      </div>
+
+      <div class="tarjeta-clara">
+        <h3>SSD frente a HDD</h3>
+        <p>El SSD es más rápido; el HDD guarda más por menos dinero.</p>
+      </div>
+
+      <div class="tarjeta-clara">
+        <h3>Procesador</h3>
+        <p>El "cerebro" del equipo: define qué tan rápido hace las tareas.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="catalogo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
