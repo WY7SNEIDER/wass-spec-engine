@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <div class="contenedor">
@@ -40,32 +40,48 @@
       </section>
 
       <aside class="panel-glosario">
-        <div class="glosario-header">
+        <div class="glosario-header glosario-item" data-tema="gb" role="button" tabindex="0">
           <span class="glosario-tag">GLOSARIO</span>
           <p><strong>GB</strong> (gigabyte): unidad de tamaño. <strong>1 TB</strong> equivale a 1.000 GB.</p>
+          <span class="ver-mas">Ver detalle →</span>
         </div>
 
-        <div class="card-glosario">
+        <div class="card-glosario glosario-item" data-tema="ram" role="button" tabindex="0">
           <h3>RAM</h3>
           <p>Memoria de trabajo: más RAM, más programas abiertos a la vez.</p>
+          <span class="ver-mas">Ver detalle →</span>
         </div>
 
-        <div class="card-glosario">
+        <div class="card-glosario glosario-item" data-tema="ssd" role="button" tabindex="0">
           <h3>SSD frente a HDD</h3>
           <p>El SSD es más rápido; el HDD guarda más por menos dinero.</p>
+          <span class="ver-mas">Ver detalle →</span>
         </div>
 
-        <div class="card-glosario">
+        <div class="card-glosario glosario-item" data-tema="cpu" role="button" tabindex="0">
           <h3>Procesador</h3>
           <p>El "cerebro" del equipo: define qué tan rápido hace las tareas.</p>
+          <span class="ver-mas">Ver detalle →</span>
         </div>
 
-        <div class="card-glosario">
+        <div class="card-glosario glosario-item" data-tema="gpu" role="button" tabindex="0">
           <h3>Tarjeta gráfica</h3>
           <p>Es la encargada de lo que ves en pantalla: clave si vas a jugar o editar video; si no, con la básica te alcanza.</p>
+          <span class="ver-mas">Ver detalle →</span>
         </div>
       </aside>
     </main>
+  </div>
+
+  <!-- Ventana ampliada (modal) del Glosario -->
+  <div id="modal-glosario" class="modal-fondo" aria-hidden="true">
+    <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button type="button" id="modal-cerrar" class="modal-cerrar" aria-label="Cerrar">&times;</button>
+      <span id="modal-etiqueta" class="glosario-tag"></span>
+      <h2 id="modal-titulo"></h2>
+      <p id="modal-resumen" class="modal-resumen"></p>
+      <div id="modal-materias" class="modal-materias"></div>
+    </div>
   </div>
 
   <script>
