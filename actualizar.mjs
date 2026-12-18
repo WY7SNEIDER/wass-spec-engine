@@ -56,7 +56,6 @@ async function actualizarCatalogo() {
     model: "gemini-3.5-flash-lite",
     contents: prompt,
     config: {
-      tools: [{ googleSearch: {} }],
       temperature: 0.1,
     },
   });
