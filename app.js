@@ -10,6 +10,211 @@ const monto = document.getElementById("monto");
 const resultado = document.getElementById("resultado");
 const tipBox = document.getElementById("tip-cuantitativo");
 
+// Elementos del modal de glosario
+const modal = document.getElementById("modal-glosario");
+const modalCerrar = document.getElementById("modal-cerrar");
+const modalEtiqueta = document.getElementById("modal-etiqueta");
+const modalTitulo = document.getElementById("modal-titulo");
+const modalResumen = document.getElementById("modal-resumen");
+const modalMaterias = document.getElementById("modal-materias");
+
+// Explicaciones sencillas para cualquier persona (sin tecnicismos, pero con el enfoque de tus 5 materias + Industria 4.0)
+const DETALLE_GLOSARIO = {
+  gb: {
+    etiqueta: "GLOSARIO · UNIDADES DE TAMAÑO",
+    titulo: "GB y TB (Gigabyte y Terabyte)",
+    resumen: "Son simplemente la forma de medir cuánto espacio ocupan tus fotos, videos y programas, igual que usamos kilos para el mercado o litros para una botella. 1 TB es lo mismo que 1.000 GB.",
+    materias: [
+      {
+        nombre: "Arquitectura del PC",
+        texto: "Todo lo que guardas o abres en el computador necesita un espacio físico real adentro. Entre más GB o TB tenga el equipo, más cosas caben sin tener que borrar recuerdos."
+      },
+      {
+        nombre: "Algoritmos y Programación",
+        texto: "Así como una receta ordenada no ensucia toda la cocina, un programa bien hecho usa el espacio justo para que no se te llene el computador por gusto."
+      },
+      {
+        nombre: "Fundamentos de la Programación",
+        texto: "Cada foto, canción o documento que guardas ocupa pequeños 'cajoncitos' de espacio; cuando sumas miles de esos cajoncitos, el tamaño se mide en GB y TB."
+      },
+      {
+        nombre: "Introducción a los Sistemas Informáticos",
+        texto: "Hoy vivimos en la Industria 4.0: celulares, relojes, cámaras y hasta fábricas inteligentes generan montañas de información que se miden en GB y TB para poder guardarlas en internet y verlas al instante."
+      },
+      {
+        nombre: "Razonamiento Cuantitativo",
+        texto: "Si divides el precio del portátil entre sus GB, sabes exactamente cuánto te cuesta cada pedacito de espacio y puedes descubrir cuál equipo rinde mejor tu plata."
+      }
+    ]
+  },
+  ram: {
+    etiqueta: "GLOSARIO · MEMORIA DE TRABAJO",
+    titulo: "Memoria RAM",
+    resumen: "Imagina que es tu escritorio: entre más grande sea, más cuadernos, libros y hojas puedes tener abiertos al mismo tiempo sin que se te haga un desorden ni se ponga lento el trabajo.",
+    materias: [
+      {
+        nombre: "Arquitectura del PC",
+        texto: "Es una memoria súper rápida que solo se usa mientras el computador está prendido. Apenas lo apagas, ese escritorio se recoge y queda limpio para la próxima vez."
+      },
+      {
+        nombre: "Algoritmos y Programación",
+        texto: "Mientras el computador hace una tarea larga, deja las cosas a la mano en este escritorio para no tener que ir a buscarlas a la bodega una y otra vez."
+      },
+      {
+        nombre: "Fundamentos de la Programación",
+        texto: "Cada aplicación que abres (el navegador, Word, música, WhatsApp) aparta un pedazo de este escritorio. Si se llena, el computador empieza a trabarse."
+      },
+      {
+        nombre: "Introducción a los Sistemas Informáticos",
+        texto: "En la Industria 4.0 usamos muchas herramientas conectadas a internet al mismo tiempo. Por eso 16 GB de RAM hoy es el tamaño cómodo para trabajar tranquilo y sin esperas."
+      },
+      {
+        nombre: "Razonamiento Cuantitativo",
+        texto: "Con una regla de tres sencilla ves el negocio: pasar de 8 GB a 16 GB te da el doble de espacio para trabajar, pero casi nunca te cuesta el doble de dinero."
+      }
+    ]
+  },
+  ssd: {
+    etiqueta: "GLOSARIO · ALMACENAMIENTO",
+    titulo: "SSD frente a HDD",
+    resumen: "Ambos son como la bodega o el clóset donde guardas tus archivos para siempre, incluso con el PC apagado. La diferencia es qué tan rápido encuentras lo que buscas.",
+    materias: [
+      {
+        nombre: "Arquitectura del PC",
+        texto: "El HDD es como un tocadiscos antiguo que gira y busca las cosas (más lento y se puede dañar con un golpe). El SSD funciona con chips rápidos sin piezas que giren: es silencioso y abre todo al instante."
+      },
+      {
+        nombre: "Algoritmos y Programación",
+        texto: "Cuando un programa necesita abrir muchos archivos grandes, un SSD te ahorra muchísimo tiempo de espera: lo que antes tardaba un minuto ahora sale en segundos."
+      },
+      {
+        nombre: "Fundamentos de la Programación",
+        texto: "Todo lo que instalas y guardas pasa por este espacio. Con un SSD, tanto las aplicaciones del día a día como los programas de estudio abren sin quedarse pensando."
+      },
+      {
+        nombre: "Introducción a los Sistemas Informáticos",
+        texto: "En la Industria 4.0 la velocidad importa muchísimo porque todo se conecta con internet y la nube. Un SSD hace que tu equipo prenda en pocos segundos y siga el ritmo actual."
+      },
+      {
+        nombre: "Razonamiento Cuantitativo",
+        texto: "Aunque el HDD suele dar más espacio por menos plata, el SSD te regala velocidad todos los días. Aquí comparas cuánto ahorras en dinero frente al tiempo que ganas."
+      }
+    ]
+  },
+  cpu: {
+    etiqueta: "GLOSARIO · UNIDAD DE PROCESO",
+    titulo: "Procesador (CPU)",
+    resumen: "Es el cerebro del computador: el que lee lo que tú le pides, hace las cuentas y da las órdenes para que todo funcione rápido y sin enredos.",
+    materias: [
+      {
+        nombre: "Arquitectura del PC",
+        texto: "Por dentro trae varios 'ayudantes' trabajando en equipo. Entre más ayudantes tenga, más cosas puedes hacer a la vez (como ver un video mientras escribes un trabajo) sin que se canse."
+      },
+      {
+        nombre: "Algoritmos y Programación",
+        texto: "Es como un cocinero siguiendo una receta: si la receta es clara y el cocinero es rápido, tu plato sale enseguida. Un buen procesador hace que todo responda al momento."
+      },
+      {
+        nombre: "Fundamentos de la Programación",
+        texto: "Cada clic, cada búsqueda y cada decisión que ocurre dentro de un programa pasa por aquí. Entre mejor sea, más cómodo se siente usar el equipo todos los días."
+      },
+      {
+        nombre: "Introducción a los Sistemas Informáticos",
+        texto: "Es el director de orquesta del sistema. En la Industria 4.0, los procesadores son los que permiten que las máquinas y aplicaciones modernas tomen decisiones rápidas y automáticas."
+      },
+      {
+        nombre: "Razonamiento Cuantitativo",
+        texto: "Te ayuda a calcular la diferencia en porcentaje entre un equipo básico y uno más potente, para decidir si realmente vale la pena pagar ese dinero extra según tu uso."
+      }
+    ]
+  },
+  gpu: {
+    etiqueta: "GLOSARIO · GRÁFICOS E IMAGEN",
+    titulo: "Tarjeta gráfica (GPU)",
+    resumen: "Es la encargada de pintar todo lo que ves en la pantalla. Si solo estudias o haces trabajos de oficina, con la básica que ya trae el portátil te alcanza; si juegas o editas video, una potente hace una gran diferencia.",
+    materias: [
+      {
+        nombre: "Arquitectura del PC",
+        texto: "Unos equipos la traen pequeña dentro del mismo cerebro (gasta menos batería) y otros traen una pieza aparte más grande y fuerte, pensada especialmente para juegos y diseño."
+      },
+      {
+        nombre: "Algoritmos y Programación",
+        texto: "Mientras el cerebro principal hace tareas en fila, la tarjeta gráfica puede pintar miles de punticos de color al mismo tiempo para que los juegos y videos se vean fluidos."
+      },
+      {
+        nombre: "Fundamentos de la Programación",
+        texto: "Cuando un programa necesita mover imágenes, videos o diseños 3D, le pide ayuda a esta pieza para terminar el trabajo rápido sin poner lento el resto del computador."
+      },
+      {
+        nombre: "Introducción a los Sistemas Informáticos",
+        texto: "Convierte los datos del computador en lo que ven tus ojos. En la Industria 4.0, estas tarjetas también mueven la inteligencia artificial, la realidad virtual y los diseños 3D."
+      },
+      {
+        nombre: "Razonamiento Cuantitativo",
+        texto: "Usando reglas claras de decisión no gastas de más: si no vas a jugar ni editar video, ese dinero te rinde mucho mejor invirtiéndolo en más RAM o un SSD más rápido."
+      }
+    ]
+  }
+};
+
+function abrirModalGlosario(clave) {
+  const info = DETALLE_GLOSARIO[clave];
+  if (!info || !modal) return;
+
+  modalEtiqueta.textContent = info.etiqueta;
+  modalTitulo.textContent = info.titulo;
+  modalResumen.textContent = info.resumen;
+  modalMaterias.innerHTML = info.materias
+    .map(function (m) {
+      return (
+        '<div class="materia-bloque">' +
+          '<span class="materia-titulo">' + m.nombre + '</span>' +
+          '<p>' + m.texto + '</p>' +
+        '</div>'
+      );
+    })
+    .join("");
+
+  modal.classList.add("abierto");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function cerrarModalGlosario() {
+  if (!modal) return;
+  modal.classList.remove("abierto");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+document.querySelectorAll(".glosario-item").forEach(function (item) {
+  item.addEventListener("click", function () {
+    abrirModalGlosario(item.dataset.tema);
+  });
+  item.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      abrirModalGlosario(item.dataset.tema);
+    }
+  });
+});
+
+if (modalCerrar) {
+  modalCerrar.addEventListener("click", cerrarModalGlosario);
+}
+
+if (modal) {
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) {
+      cerrarModalGlosario();
+    }
+  });
+}
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    cerrarModalGlosario();
+  }
+});
+
 function formatearPesos(numero) {
   return "$ " + Number(numero).toLocaleString("es-CO");
 }
@@ -75,27 +280,27 @@ function obtenerTips() {
   return [
     {
       titulo: "Razón",
-      texto: "precio por GB = precio ÷ capacidad. Compara cuánto cuesta cada GB entre equipos.",
+      texto: "precio por GB = precio ÷ capacidad. Te dice cuánto cuesta cada pedacito de espacio.",
       ejemplo: `Ejemplo: ${formatearPesos(pBasico)} ÷ ${capBasico} GB = ${formatearPesos(precioPorGB)} por cada GB.`
     },
     {
       titulo: "Regla de tres",
-      texto: "Estima el costo de más RAM manteniendo la proporción.",
+      texto: "Te ayuda a calcular cuánto valdría tener el doble de espacio de trabajo (RAM).",
       ejemplo: `Ejemplo: ${ramBasico} GB ↔ ${formatearPesos(pBasico)} → ${ramBasico * 2} GB ↔ ${formatearPesos(reglaTres)}.`
     },
     {
       titulo: "Porcentaje",
-      texto: "% del presupuesto = precio ÷ presupuesto × 100. Muestra qué parte del dinero se gasta.",
+      texto: "Te muestra qué parte de tu plata te gastas con este equipo.",
       ejemplo: `Ejemplo: ${formatearPesos(pRec)} ÷ ${formatearPesos(pres)} × 100 = ${pctPresupuesto}% de tu presupuesto.`
     },
     {
       titulo: "Variación porcentual",
-      texto: "(recomendado − básico) ÷ básico × 100. Mide cuánto más (o menos) cuesta u ofrece.",
+      texto: "Mide cuánto más caro (o más barato) es el recomendado frente al básico.",
       ejemplo: `Ejemplo: (${formatearPesos(pRec)} − ${formatearPesos(pBasico)}) ÷ ${formatearPesos(pBasico)} × 100 = ${signo}${varPct}%.`
     },
     {
       titulo: "Tablas y decisión",
-      texto: "Reglas explícitas según uso y presupuesto; escoger con un criterio medible.",
+      texto: "Comparamos con reglas claras según para qué lo usas y cuánto quieres gastar.",
       ejemplo: "Ejemplo: prioridad a equipos en verde (≥ 16 GB RAM y ≥ 512 GB SSD) sin repetir el PC básico."
     }
   ];
@@ -233,7 +438,7 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
   }).join("");
 
   const filaGpu = columnas.map(function (c) {
-    return '<td>' + (c.pc.gpu || 'Integrada') + '</td>';
+    return '<td>' + (c.pc.gpu || 'Básica integrada') + '</td>';
   }).join("");
 
   const filaPrecio = columnas.map(function (c) {
