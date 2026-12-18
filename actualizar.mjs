@@ -4,6 +4,7 @@ import fs from "fs";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
+// Limpia URLs de seguimiento de Alkosto/Ktronix y Falabella para evitar errores al hacer clic
 function limpiarUrl(href) {
   if (!href) return "";
   try {
@@ -25,6 +26,7 @@ function limpiarUrl(href) {
   }
 }
 
+// 1. MercadoLibre Colombia (API pública real, sin bloqueos)
 async function buscarMercadoLibre() {
   const queries = [
     "portatil ryzen 3 8gb ssd",
@@ -57,6 +59,7 @@ async function buscarMercadoLibre() {
   return resultados;
 }
 
+// 2. Playwright para leer gamas baja, media y GAMER ALTA en tiendas reales
 async function buscarConNavegador() {
   const resultados = [];
   let browser;
@@ -129,6 +132,7 @@ async function buscarConNavegador() {
               ).sort((a, b) => a - b);
 
               if (preciosUnicos.length > 0) {
+                // Si hay 3+ precios (banco/Nequi/CMR, precio general de hoy y tachado), toma el de hoy
                 const precioHoy = preciosUnicos.length >= 3 ? preciosUnicos[1] : preciosUnicos[0];
                 encontrados.push({
                   titulo: texto.split("$")[0].trim().slice(0, 120),
@@ -176,6 +180,7 @@ async function actualizarCatalogo() {
     buscarConNavegador(),
   ]);
 
+  // Quitar duplicados globales por URL limpia
   const mapa = new Map();
   for (const item of [...webItems, ...mlItems]) {
     const clean = limpiarUrl(item.url);
@@ -197,17 +202,17 @@ async function actualizarCatalogo() {
     ${JSON.stringify(todosReales, null, 2)}
 
     Elige hasta 18 equipos distribuidos en TODOS los rangos de precio:
-- Económicos ($1.200.000 - $2.500.000)
-- Gama media ($2.600.000 - $4.500.000)
-- Gamer / Diseño ($4.600.000 - $7.900.000)
-- Gama alta / Gamer extremo ($8.000.000 - $18.000.000+)
+    - Económicos ($1.200.000 - $2.500.000)
+    - Gama media ($2.600.000 - $4.500.000)
+    - Gamer / Diseño ($4.600.000 - $7.900.000)
+    - Gama alta / Gamer extremo ($8.000.000 - $18.000.000+)
 
     Reglas ESTRICTAS:
-1. NO inventes ni modifiques el campo "url", "precio" ni "tienda". Cópialos EXACTAMENTE de la lista.
-2. DIVERSIDAD DE TIENDAS OBLIGATORIA: Debes incluir equipos de al menos 3 tiendas diferentes (Alkosto, Ktronix, Falabella, Éxito o MercadoLibre) si están disponibles en la lista. No pongas todos de una sola tienda.
-3. Extrae "marca", "modelo", "procesadorNombre", "gpu" (ej. "RTX 4050", "RTX 5060", o "Integrada" si no especifica tarjeta dedicada), "ram" (número entero en GB) y "disco" (número entero en GB: 256, 512, 1000 o 2000).
-4. En "usos", asigna una o más de estas categorías exactas: "Estudiar", "Oficina", "Diseño", "Juegos". Regla obligatoria: todo equipo con 16 GB de RAM o más y buen procesador (incluyendo los de gama media, diseño y gamer) debe incluir también "Estudiar" y "Oficina", para que esos filtros tengan opciones diferentes en todos los rangos de presupuesto.
-5. Responde ÚNICAMENTE con un objeto JSON válido (sin texto extra ni bloques markdown):
+    1. NO inventes ni modifiques el campo "url", "precio" ni "tienda". Cópialos EXACTAMENTE de la lista.
+    2. DIVERSIDAD DE TIENDAS OBLIGATORIA: Debes incluir equipos de al menos 3 tiendas diferentes (Alkosto, Ktronix, Falabella, Éxito o MercadoLibre) si están disponibles en la lista. No pongas todos de una sola tienda.
+    3. Extrae "marca", "modelo", "procesadorNombre", "gpu" (ej. "RTX 4050", "RTX 5060", o "Integrada" si no especifica tarjeta dedicada), "ram" (número entero en GB) y "disco" (número entero en GB: 256, 512, 1000 o 2000).
+    4. En "usos", asigna una o más de estas categorías exactas: "Estudiar", "Oficina", "Diseño", "Juegos".
+    5. Responde ÚNICAMENTE con un objeto JSON válido (sin texto extra ni bloques markdown):
 
     {
       "equipos": [
