@@ -1,9 +1,14 @@
 let usoElegido = "";
+let ultimoBasico = null;
+let ultimoRecomendado = null;
+let ultimoPresupuesto = 3000000;
+let ultimoIndiceTip = -1;
 
 const botonesUso = document.querySelectorAll(".uso");
 const barra = document.getElementById("presupuesto");
 const monto = document.getElementById("monto");
 const resultado = document.getElementById("resultado");
+const tipBox = document.getElementById("tip-cuantitativo");
 
 function formatearPesos(numero) {
   return "$ " + Number(numero).toLocaleString("es-CO");
@@ -50,6 +55,70 @@ function semaforo(valor, referencia) {
     return "amarillo";
   }
   return "rojo";
+}
+
+// --- Tips dinámicos de Razonamiento Cuantitativo (cambian cada 20 s) ---
+function obtenerTips() {
+  const tieneDatos = ultimoBasico && ultimoRecomendado;
+  const pBasico = tieneDatos ? ultimoBasico.precio : 1399050;
+  const pRec = tieneDatos ? ultimoRecomendado.precio : 2999900;
+  const capBasico = tieneDatos ? ultimoBasico.disco : 512;
+  const ramBasico = tieneDatos ? ultimoBasico.ram : 8;
+  const pres = ultimoPresupuesto || Number(barra.value) || 3000000;
+
+  const precioPorGB = Math.round(pBasico / capBasico);
+  const reglaTres = Math.round((pBasico * (ramBasico * 2)) / ramBasico);
+  const pctPresupuesto = ((pRec / pres) * 100).toFixed(1);
+  const varPct = (((pRec - pBasico) / pBasico) * 100).toFixed(1);
+  const signo = Number(varPct) >= 0 ? "+" : "";
+
+  return [
+    {
+      titulo: "Razón",
+      texto: "precio por GB = precio ÷ capacidad. Compara cuánto cuesta cada GB entre equipos.",
+      ejemplo: `Ejemplo: ${formatearPesos(pBasico)} ÷ ${capBasico} GB = ${formatearPesos(precioPorGB)} por cada GB.`
+    },
+    {
+      titulo: "Regla de tres",
+      texto: "Estima el costo de más RAM manteniendo la proporción.",
+      ejemplo: `Ejemplo: ${ramBasico} GB ↔ ${formatearPesos(pBasico)} → ${ramBasico * 2} GB ↔ ${formatearPesos(reglaTres)}.`
+    },
+    {
+      titulo: "Porcentaje",
+      texto: "% del presupuesto = precio ÷ presupuesto × 100. Muestra qué parte del dinero se gasta.",
+      ejemplo: `Ejemplo: ${formatearPesos(pRec)} ÷ ${formatearPesos(pres)} × 100 = ${pctPresupuesto}% de tu presupuesto.`
+    },
+    {
+      titulo: "Variación porcentual",
+      texto: "(recomendado − básico) ÷ básico × 100. Mide cuánto más (o menos) cuesta u ofrece.",
+      ejemplo: `Ejemplo: (${formatearPesos(pRec)} − ${formatearPesos(pBasico)}) ÷ ${formatearPesos(pBasico)} × 100 = ${signo}${varPct}%.`
+    },
+    {
+      titulo: "Tablas y decisión",
+      texto: "Reglas explícitas según uso y presupuesto; escoger con un criterio medible.",
+      ejemplo: "Ejemplo: prioridad a equipos en verde (≥ 16 GB RAM y ≥ 512 GB SSD) sin repetir el PC básico."
+    }
+  ];
+}
+
+function mostrarTipAleatorio() {
+  if (!tipBox) return;
+  const tips = obtenerTips();
+  let indice;
+  do {
+    indice = Math.floor(Math.random() * tips.length);
+  } while (indice === ultimoIndiceTip && tips.length > 1);
+  ultimoIndiceTip = indice;
+
+  const tip = tips[indice];
+  tipBox.style.opacity = "0";
+  setTimeout(function () {
+    tipBox.innerHTML =
+      `<strong>${tip.titulo}</strong>` +
+      `${tip.texto}` +
+      `<span class="tip-ejemplo">${tip.ejemplo}</span>`;
+    tipBox.style.opacity = "1";
+  }, 200);
 }
 
 botonesUso.forEach(function (boton) {
@@ -140,6 +209,12 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
       recomendado.marca + " " + recomendado.modelo + " (" + formatearPesos(recomendado.precio) + ").";
   }
 
+  // Guardar datos reales para los ejemplos de los tips
+  ultimoBasico = basico;
+  ultimoRecomendado = recomendado;
+  ultimoPresupuesto = presupuesto;
+  mostrarTipAleatorio();
+
   const columnas = [
     { titulo: "PC básico", pc: basico },
     { titulo: "PC recomendado", pc: recomendado }
@@ -196,3 +271,7 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
     '<p class="nota">' + enlaces + '</p>' +
     '<p class="nota">Catálogo actualizado el ' + fechaMostrada + '. Confirma el precio en la tienda antes de comprar.</p>';
 });
+
+// Mostrar el primer tip al cargar y cambiar cada 20 segundos
+mostrarTipAleatorio();
+setInterval(mostrarTipAleatorio, 20000);
