@@ -2,8 +2,8 @@ name: Actualizar Catálogo con IA
 
 on:
   schedule:
-    - cron: '0 8 * * *'
-  workflow_dispatch:
+    - cron: '0 8 * * *' # Todos los días a las 3:00 AM hora de Colombia (8:00 AM UTC)
+  workflow_dispatch: # Permite ejecutarlo manualmente
 
 permissions:
   contents: write
@@ -20,17 +20,19 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Instalar librería de Gemini
-        run: npm install @google/genai
+      - name: Instalar librerías (Gemini y Playwright)
+        run: |
+          npm install @google/genai playwright
+          npx playwright install chromium
 
-      - name: Ejecutar script de IA
+      - name: Ejecutar robot de tiendas e IA
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node actualizar.mjs
 
       - name: Guardar nuevo catalogo.js en el repositorio
         run: |
-          git config --local user.email "bot@github-actions.com"
-          git config --local user.name "WASS Bot"
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add catalogo.js
-          git diff --staged --quiet || (git commit -m "Actualización automática diaria del catálogo" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualización automática del catálogo" && git push)
