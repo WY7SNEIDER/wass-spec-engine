@@ -51,7 +51,11 @@
     </aside>
   </div>
 
-  <script src="catalogo.js"></script>
-  <script src="app.js"></script>
+  <!-- Carga siempre la versión más reciente del catálogo y de la app (sin caché vieja) -->
+  <script>
+    const v = Date.now();
+    document.write('<script src="catalogo.js?v=' + v + '"><\/script>');
+    document.write('<script src="app.js?v=' + v + '"><\/script>');
+  </script>
 </body>
 </html>
