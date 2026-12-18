@@ -10,7 +10,6 @@ const monto = document.getElementById("monto");
 const resultado = document.getElementById("resultado");
 const tipBox = document.getElementById("tip-cuantitativo");
 
-// Elementos del modal de glosario
 const modal = document.getElementById("modal-glosario");
 const modalCerrar = document.getElementById("modal-cerrar");
 const modalEtiqueta = document.getElementById("modal-etiqueta");
@@ -18,140 +17,139 @@ const modalTitulo = document.getElementById("modal-titulo");
 const modalResumen = document.getElementById("modal-resumen");
 const modalMaterias = document.getElementById("modal-materias");
 
-// Explicaciones sencillas para cualquier persona (sin tecnicismos, pero con el enfoque de tus 5 materias + Industria 4.0)
 const DETALLE_GLOSARIO = {
   gb: {
     etiqueta: "GLOSARIO · UNIDADES DE TAMAÑO",
     titulo: "GB y TB (Gigabyte y Terabyte)",
-    resumen: "Son simplemente la forma de medir cuánto espacio ocupan tus fotos, videos y programas, igual que usamos kilos para el mercado o litros para una botella. 1 TB es lo mismo que 1.000 GB.",
+    resumen: "Son la forma de medir cuánto espacio ocupan tus fotos, videos y programas, de manera similar a como usamos kilogramos para el peso o litros para el volumen. 1 TB equivale a 1.000 GB.",
     materias: [
       {
-        nombre: "Arquitectura del PC",
-        texto: "Todo lo que guardas o abres en el computador necesita un espacio físico real adentro. Entre más GB o TB tenga el equipo, más cosas caben sin tener que borrar recuerdos."
+        nombre: "¿Cómo es por dentro?",
+        texto: "Todo lo que guardas o abres en el computador necesita un espacio real en su interior. Entre más GB o TB tenga el equipo, más archivos podrás conservar sin tener que borrar información."
       },
       {
-        nombre: "Algoritmos y Programación",
-        texto: "Así como una receta ordenada no ensucia toda la cocina, un programa bien hecho usa el espacio justo para que no se te llene el computador por gusto."
+        nombre: "¿Cómo te ayuda en el día a día?",
+        texto: "Así como una cocina ordenada aprovecha mejor cada espacio, un programa bien diseñado utiliza únicamente la capacidad necesaria para no saturar tu computador."
       },
       {
-        nombre: "Fundamentos de la Programación",
-        texto: "Cada foto, canción o documento que guardas ocupa pequeños 'cajoncitos' de espacio; cuando sumas miles de esos cajoncitos, el tamaño se mide en GB y TB."
+        nombre: "¿Por qué se nota al usar tus aplicaciones?",
+        texto: "Cada foto, canción o documento ocupa un pequeño espacio; al sumar miles de ellos, el total que necesitas se mide en GB y TB."
       },
       {
-        nombre: "Introducción a los Sistemas Informáticos",
-        texto: "Hoy vivimos en la Industria 4.0: celulares, relojes, cámaras y hasta fábricas inteligentes generan montañas de información que se miden en GB y TB para poder guardarlas en internet y verlas al instante."
+        nombre: "¿Qué tiene que ver con la tecnología de hoy (Industria 4.0)?",
+        texto: "Celulares, relojes, cámaras y fábricas inteligentes generan grandes cantidades de información que se miden en GB y TB para poder almacenarse en internet y consultarse al instante."
       },
       {
-        nombre: "Razonamiento Cuantitativo",
-        texto: "Si divides el precio del portátil entre sus GB, sabes exactamente cuánto te cuesta cada pedacito de espacio y puedes descubrir cuál equipo rinde mejor tu plata."
+        nombre: "¿Cómo aprovechar mejor tu dinero?",
+        texto: "Si divides el precio del portátil entre sus GB, sabrás cuánto cuesta cada unidad de espacio y podrás identificar qué equipo te ofrece un mayor beneficio por tu inversión."
       }
     ]
   },
   ram: {
     etiqueta: "GLOSARIO · MEMORIA DE TRABAJO",
     titulo: "Memoria RAM",
-    resumen: "Imagina que es tu escritorio: entre más grande sea, más cuadernos, libros y hojas puedes tener abiertos al mismo tiempo sin que se te haga un desorden ni se ponga lento el trabajo.",
+    resumen: "Imagina que es tu escritorio de trabajo: entre más amplio sea, más cuadernos, libros y hojas podrás tener abiertos al mismo tiempo sin que se desordene ni se vuelva lento el proceso.",
     materias: [
       {
-        nombre: "Arquitectura del PC",
-        texto: "Es una memoria súper rápida que solo se usa mientras el computador está prendido. Apenas lo apagas, ese escritorio se recoge y queda limpio para la próxima vez."
+        nombre: "¿Cómo es por dentro?",
+        texto: "Es una memoria muy rápida que solo funciona mientras el computador está encendido. Cuando lo apagas, ese espacio se libera y queda listo para la próxima sesión."
       },
       {
-        nombre: "Algoritmos y Programación",
-        texto: "Mientras el computador hace una tarea larga, deja las cosas a la mano en este escritorio para no tener que ir a buscarlas a la bodega una y otra vez."
+        nombre: "¿Cómo te ayuda en el día a día?",
+        texto: "Mientras el computador realiza una tarea larga, mantiene los datos a la mano en este escritorio para no tener que buscarlos repetidamente en el almacenamiento."
       },
       {
-        nombre: "Fundamentos de la Programación",
-        texto: "Cada aplicación que abres (el navegador, Word, música, WhatsApp) aparta un pedazo de este escritorio. Si se llena, el computador empieza a trabarse."
+        nombre: "¿Por qué se nota al usar tus aplicaciones?",
+        texto: "Cada aplicación que abres (el navegador, Word, música o mensajería) utiliza una parte de este espacio. Si se llena, el equipo comienza a responder con lentitud."
       },
       {
-        nombre: "Introducción a los Sistemas Informáticos",
-        texto: "En la Industria 4.0 usamos muchas herramientas conectadas a internet al mismo tiempo. Por eso 16 GB de RAM hoy es el tamaño cómodo para trabajar tranquilo y sin esperas."
+        nombre: "¿Qué tiene que ver con la tecnología de hoy (Industria 4.0)?",
+        texto: "Hoy utilizamos varias herramientas conectadas a internet al mismo tiempo. Por eso 16 GB de RAM es la capacidad recomendada para trabajar con comodidad y sin interrupciones."
       },
       {
-        nombre: "Razonamiento Cuantitativo",
-        texto: "Con una regla de tres sencilla ves el negocio: pasar de 8 GB a 16 GB te da el doble de espacio para trabajar, pero casi nunca te cuesta el doble de dinero."
+        nombre: "¿Cómo aprovechar mejor tu dinero?",
+        texto: "Con una regla de tres sencilla puedes evaluar la compra: pasar de 8 GB a 16 GB duplica tu capacidad de trabajo, pero casi nunca duplica el precio del equipo."
       }
     ]
   },
   ssd: {
     etiqueta: "GLOSARIO · ALMACENAMIENTO",
     titulo: "SSD frente a HDD",
-    resumen: "Ambos son como la bodega o el clóset donde guardas tus archivos para siempre, incluso con el PC apagado. La diferencia es qué tan rápido encuentras lo que buscas.",
+    resumen: "Ambos funcionan como el archivo o la bodega donde guardas tus documentos de forma permanente, incluso con el equipo apagado. La diferencia está en la rapidez con la que encuentran y entregan la información.",
     materias: [
       {
-        nombre: "Arquitectura del PC",
-        texto: "El HDD es como un tocadiscos antiguo que gira y busca las cosas (más lento y se puede dañar con un golpe). El SSD funciona con chips rápidos sin piezas que giren: es silencioso y abre todo al instante."
+        nombre: "¿Cómo es por dentro?",
+        texto: "El HDD utiliza un disco que gira para buscar los archivos, por lo que es más lento y sensible a los golpes. El SSD funciona sin piezas móviles, es silencioso y responde casi al instante."
       },
       {
-        nombre: "Algoritmos y Programación",
-        texto: "Cuando un programa necesita abrir muchos archivos grandes, un SSD te ahorra muchísimo tiempo de espera: lo que antes tardaba un minuto ahora sale en segundos."
+        nombre: "¿Cómo te ayuda en el día a día?",
+        texto: "Cuando un programa necesita abrir archivos grandes, un SSD reduce considerablemente el tiempo de espera: tareas que antes tomaban un minuto ahora se completan en pocos segundos."
       },
       {
-        nombre: "Fundamentos de la Programación",
-        texto: "Todo lo que instalas y guardas pasa por este espacio. Con un SSD, tanto las aplicaciones del día a día como los programas de estudio abren sin quedarse pensando."
+        nombre: "¿Por qué se nota al usar tus aplicaciones?",
+        texto: "Todo lo que instalas y guardas pasa por este espacio. Con un SSD, tanto las aplicaciones cotidianas como los programas de estudio se abren de inmediato."
       },
       {
-        nombre: "Introducción a los Sistemas Informáticos",
-        texto: "En la Industria 4.0 la velocidad importa muchísimo porque todo se conecta con internet y la nube. Un SSD hace que tu equipo prenda en pocos segundos y siga el ritmo actual."
+        nombre: "¿Qué tiene que ver con la tecnología de hoy (Industria 4.0)?",
+        texto: "La rapidez es fundamental porque hoy todo se conecta con internet y la nube. Un SSD permite que tu equipo encienda en segundos y mantenga el ritmo actual."
       },
       {
-        nombre: "Razonamiento Cuantitativo",
-        texto: "Aunque el HDD suele dar más espacio por menos plata, el SSD te regala velocidad todos los días. Aquí comparas cuánto ahorras en dinero frente al tiempo que ganas."
+        nombre: "¿Cómo aprovechar mejor tu dinero?",
+        texto: "Aunque el HDD suele ofrecer más capacidad por menos dinero, el SSD te brinda agilidad todos los días. Aquí comparas el ahorro económico frente al tiempo que ganas."
       }
     ]
   },
   cpu: {
     etiqueta: "GLOSARIO · UNIDAD DE PROCESO",
     titulo: "Procesador (CPU)",
-    resumen: "Es el cerebro del computador: el que lee lo que tú le pides, hace las cuentas y da las órdenes para que todo funcione rápido y sin enredos.",
+    resumen: "Es el cerebro del computador: lee tus instrucciones, realiza los cálculos y coordina todas las funciones para que el equipo responda con rapidez.",
     materias: [
       {
-        nombre: "Arquitectura del PC",
-        texto: "Por dentro trae varios 'ayudantes' trabajando en equipo. Entre más ayudantes tenga, más cosas puedes hacer a la vez (como ver un video mientras escribes un trabajo) sin que se canse."
+        nombre: "¿Cómo es por dentro?",
+        texto: "En su interior integra varios asistentes trabajando en conjunto. Entre más asistentes tenga, más actividades podrás realizar simultáneamente (como ver un video mientras redactas un trabajo) sin perder fluidez."
       },
       {
-        nombre: "Algoritmos y Programación",
-        texto: "Es como un cocinero siguiendo una receta: si la receta es clara y el cocinero es rápido, tu plato sale enseguida. Un buen procesador hace que todo responda al momento."
+        nombre: "¿Cómo te ayuda en el día a día?",
+        texto: "Funciona como un cocinero siguiendo una receta: si la receta es clara y el cocinero es ágil, el plato estará listo enseguida. Un buen procesador asegura respuestas rápidas."
       },
       {
-        nombre: "Fundamentos de la Programación",
-        texto: "Cada clic, cada búsqueda y cada decisión que ocurre dentro de un programa pasa por aquí. Entre mejor sea, más cómodo se siente usar el equipo todos los días."
+        nombre: "¿Por qué se nota al usar tus aplicaciones?",
+        texto: "Cada clic, búsqueda y decisión que ocurre dentro de un programa pasa por aquí. Entre mejor sea, más fluida será tu experiencia diaria."
       },
       {
-        nombre: "Introducción a los Sistemas Informáticos",
-        texto: "Es el director de orquesta del sistema. En la Industria 4.0, los procesadores son los que permiten que las máquinas y aplicaciones modernas tomen decisiones rápidas y automáticas."
+        nombre: "¿Qué tiene que ver con la tecnología de hoy (Industria 4.0)?",
+        texto: "Es el director de orquesta del sistema. Los procesadores modernos permiten que las máquinas y aplicaciones actuales tomen decisiones rápidas y automáticas."
       },
       {
-        nombre: "Razonamiento Cuantitativo",
-        texto: "Te ayuda a calcular la diferencia en porcentaje entre un equipo básico y uno más potente, para decidir si realmente vale la pena pagar ese dinero extra según tu uso."
+        nombre: "¿Cómo aprovechar mejor tu dinero?",
+        texto: "Te ayuda a calcular la diferencia en porcentaje entre un equipo básico y uno más potente, para decidir si realmente vale la pena invertir ese dinero adicional según tu uso."
       }
     ]
   },
   gpu: {
     etiqueta: "GLOSARIO · GRÁFICOS E IMAGEN",
     titulo: "Tarjeta gráfica (GPU)",
-    resumen: "Es la encargada de pintar todo lo que ves en la pantalla. Si solo estudias o haces trabajos de oficina, con la básica que ya trae el portátil te alcanza; si juegas o editas video, una potente hace una gran diferencia.",
+    resumen: "Es la encargada de generar todo lo que ves en la pantalla. Si solo estudias o realizas tareas de oficina, con la básica que incluye el portátil es suficiente; si juegas o editas video, una más potente marca una gran diferencia.",
     materias: [
       {
-        nombre: "Arquitectura del PC",
-        texto: "Unos equipos la traen pequeña dentro del mismo cerebro (gasta menos batería) y otros traen una pieza aparte más grande y fuerte, pensada especialmente para juegos y diseño."
+        nombre: "¿Cómo es por dentro?",
+        texto: "Algunos equipos la integran dentro del mismo procesador (lo cual ahorra batería) y otros incluyen una pieza independiente más potente, pensada para videojuegos y diseño."
       },
       {
-        nombre: "Algoritmos y Programación",
-        texto: "Mientras el cerebro principal hace tareas en fila, la tarjeta gráfica puede pintar miles de punticos de color al mismo tiempo para que los juegos y videos se vean fluidos."
+        nombre: "¿Cómo te ayuda en el día a día?",
+        texto: "Mientras el procesador principal realiza tareas una tras otra, la tarjeta gráfica procesa miles de pequeños puntos de color al mismo tiempo para que los juegos y videos se vean fluidos."
       },
       {
-        nombre: "Fundamentos de la Programación",
-        texto: "Cuando un programa necesita mover imágenes, videos o diseños 3D, le pide ayuda a esta pieza para terminar el trabajo rápido sin poner lento el resto del computador."
+        nombre: "¿Por qué se nota al usar tus aplicaciones?",
+        texto: "Cuando un programa trabaja con imágenes, videos o diseños en 3D, delega esa labor a esta pieza para terminar más rápido sin volver lento el resto del equipo."
       },
       {
-        nombre: "Introducción a los Sistemas Informáticos",
-        texto: "Convierte los datos del computador en lo que ven tus ojos. En la Industria 4.0, estas tarjetas también mueven la inteligencia artificial, la realidad virtual y los diseños 3D."
+        nombre: "¿Qué tiene que ver con la tecnología de hoy (Industria 4.0)?",
+        texto: "Convierte los datos del computador en las imágenes que ves. Actualmente, estas tarjetas también impulsan la inteligencia artificial, la realidad virtual y los diseños en 3D."
       },
       {
-        nombre: "Razonamiento Cuantitativo",
-        texto: "Usando reglas claras de decisión no gastas de más: si no vas a jugar ni editar video, ese dinero te rinde mucho mejor invirtiéndolo en más RAM o un SSD más rápido."
+        nombre: "¿Cómo aprovechar mejor tu dinero?",
+        texto: "Con criterios claros evitas gastos innecesarios: si no vas a jugar ni editar video, ese dinero te rendirá mejor invirtiéndolo en más memoria RAM o en un SSD más rápido."
       }
     ]
   }
@@ -185,7 +183,6 @@ function cerrarModalGlosario() {
   modal.setAttribute("aria-hidden", "true");
 }
 
-// Delegación de eventos: cualquier clic dentro de una tarjeta del glosario la abre
 document.addEventListener("click", function (e) {
   const tarjeta = e.target.closest(".glosario-item");
   if (tarjeta && tarjeta.dataset.tema) {
@@ -230,7 +227,6 @@ function fechaDeHoy() {
   return año + "-" + mes + "-" + dia;
 }
 
-// Doble seguro: limpia enlaces de rastreo de Alkosto/Ktronix y Falabella antes de abrirlos
 function limpiarUrl(href) {
   if (!href) return "#";
   try {
@@ -258,7 +254,6 @@ function semaforo(valor, referencia) {
   return "rojo";
 }
 
-// --- Tips dinámicos de Razonamiento Cuantitativo (cambian cada 20 s) ---
 function obtenerTips() {
   const tieneDatos = ultimoBasico && ultimoRecomendado;
   const pBasico = tieneDatos ? ultimoBasico.precio : 1399050;
@@ -276,27 +271,27 @@ function obtenerTips() {
   return [
     {
       titulo: "Razón",
-      texto: "precio por GB = precio ÷ capacidad. Te dice cuánto cuesta cada pedacito de espacio.",
+      texto: "precio por GB = precio ÷ capacidad. Te indica cuánto cuesta cada unidad de espacio.",
       ejemplo: `Ejemplo: ${formatearPesos(pBasico)} ÷ ${capBasico} GB = ${formatearPesos(precioPorGB)} por cada GB.`
     },
     {
       titulo: "Regla de tres",
-      texto: "Te ayuda a calcular cuánto valdría tener el doble de espacio de trabajo (RAM).",
+      texto: "Te permite calcular cuánto costaría tener el doble de memoria RAM manteniendo la proporción.",
       ejemplo: `Ejemplo: ${ramBasico} GB ↔ ${formatearPesos(pBasico)} → ${ramBasico * 2} GB ↔ ${formatearPesos(reglaTres)}.`
     },
     {
       titulo: "Porcentaje",
-      texto: "Te muestra qué parte de tu plata te gastas con este equipo.",
+      texto: "Te muestra qué parte de tu dinero utilizas con este equipo.",
       ejemplo: `Ejemplo: ${formatearPesos(pRec)} ÷ ${formatearPesos(pres)} × 100 = ${pctPresupuesto}% de tu presupuesto.`
     },
     {
       titulo: "Variación porcentual",
-      texto: "Mide cuánto más caro (o más barato) es el recomendado frente al básico.",
+      texto: "Mide cuánto más costoso (o económico) es el equipo recomendado frente al básico.",
       ejemplo: `Ejemplo: (${formatearPesos(pRec)} − ${formatearPesos(pBasico)}) ÷ ${formatearPesos(pBasico)} × 100 = ${signo}${varPct}%.`
     },
     {
       titulo: "Tablas y decisión",
-      texto: "Comparamos con reglas claras según para qué lo usas y cuánto quieres gastar.",
+      texto: "Comparamos con reglas claras según el uso y el presupuesto disponible.",
       ejemplo: "Ejemplo: prioridad a equipos en verde (≥ 16 GB RAM y ≥ 512 GB SSD) sin repetir el PC básico."
     }
   ];
