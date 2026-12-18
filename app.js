@@ -143,7 +143,6 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
 
   const presupuesto = Number(barra.value);
 
-  // Todos los equipos de ese uso, del más barato al más caro
   const lista = equipos
     .filter(function (pc) { return pc.usos.includes(usoElegido); })
     .sort(function (a, b) { return a.precio - b.precio; });
@@ -155,7 +154,6 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
 
   const basico = lista[0];
 
-  // Excluye al básico para que el recomendado NUNCA sea el mismo equipo (si hay más opciones)
   const otrasOpciones = lista.filter(function (pc) {
     return pc.url !== basico.url;
   });
@@ -164,7 +162,6 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
     return pc.precio <= presupuesto;
   });
 
-  // Equipos distintos al básico que cumplen TODO en verde (mínimo 16 GB RAM y 512 GB SSD)
   const cumplenVerde = otrasOpciones.filter(function (pc) {
     return pc.ram >= 16 && pc.disco >= 512;
   });
@@ -209,7 +206,6 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
       recomendado.marca + " " + recomendado.modelo + " (" + formatearPesos(recomendado.precio) + ").";
   }
 
-  // Guardar datos reales para los ejemplos de los tips
   ultimoBasico = basico;
   ultimoRecomendado = recomendado;
   ultimoPresupuesto = presupuesto;
@@ -272,6 +268,5 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
     '<p class="nota">Catálogo actualizado el ' + fechaMostrada + '. Confirma el precio en la tienda antes de comprar.</p>';
 });
 
-// Mostrar el primer tip al cargar y cambiar cada 20 segundos
 mostrarTipAleatorio();
 setInterval(mostrarTipAleatorio, 20000);
