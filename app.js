@@ -107,14 +107,12 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
   let aviso;
 
   if (otrasOpciones.length === 0) {
-    // Solo existe 1 equipo en todo el catálogo para ese uso
     recomendado = basico;
     aviso =
       "Para este uso por ahora solo tengo el " +
       basico.marca + " " + basico.modelo +
       " (" + formatearPesos(basico.precio) + ").";
   } else if (alcanzanVerde.length > 0) {
-    // El mejor (más potente/caro) distinto al básico dentro del presupuesto que SÍ cumple en verde
     recomendado = alcanzanVerde[alcanzanVerde.length - 1];
     aviso =
       "Con " + formatearPesos(presupuesto) + " te recomiendo el " +
@@ -122,7 +120,6 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
       " (" + formatearPesos(recomendado.precio) + "). Te sobran " +
       formatearPesos(presupuesto - recomendado.precio) + ".";
   } else if (cumplenVerde.length > 0) {
-    // Ninguno en verde distinto al básico alcanza: sugerir el en verde más económico
     recomendado = cumplenVerde[0];
     aviso =
       "Con " + formatearPesos(presupuesto) + " no alcanza para una mejor opción en verde (16 GB RAM / 512 GB SSD). " +
@@ -164,6 +161,10 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
     return '<td>' + c.pc.procesadorNombre + '</td>';
   }).join("");
 
+  const filaGpu = columnas.map(function (c) {
+    return '<td>' + (c.pc.gpu || 'Integrada') + '</td>';
+  }).join("");
+
   const filaPrecio = columnas.map(function (c) {
     const clase = c.pc.precio > presupuesto ? ' class="rojo"' : '';
     return '<td' + clase + '>' + formatearPesos(c.pc.precio) + '</td>';
@@ -175,6 +176,8 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
       c.pc.marca + ' ' + c.pc.modelo + '</a> en ' + c.pc.tienda;
   }).join(" · ");
 
+  const fechaMostrada = typeof fechaCatalogo !== "undefined" ? fechaCatalogo : fechaDeHoy();
+
   resultado.innerHTML =
     '<p class="aviso">' + aviso + '</p>' +
     '<div class="tabla-scroll"><table>' +
@@ -182,6 +185,7 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
       '<tr><td>Memoria RAM</td>' + filaRam + '</tr>' +
       '<tr><td>Almacenamiento</td>' + filaDisco + '</tr>' +
       '<tr><td>Procesador</td>' + filaProcesador + '</tr>' +
+      '<tr><td>Tarjeta gráfica</td>' + filaGpu + '</tr>' +
       '<tr><td>Precio de hoy</td>' + filaPrecio + '</tr>' +
     '</table></div>' +
     '<div class="leyenda">' +
@@ -190,5 +194,5 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
       '<span class="chip rojo">Rojo: insuficiente</span>' +
     '</div>' +
     '<p class="nota">' + enlaces + '</p>' +
-    '<p class="nota">Consulta realizada el ' + fechaDeHoy() + '. Confirma el precio en la tienda antes de comprar.</p>';
+    '<p class="nota">Catálogo actualizado el ' + fechaMostrada + '. Confirma el precio en la tienda antes de comprar.</p>';
 });
