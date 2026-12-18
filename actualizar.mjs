@@ -1,261 +1,299 @@
-import { GoogleGenAI } from "@google/genai";
-import { chromium } from "playwright";
-import fs from "fs";
+const fechaCatalogo = "2026-12-18";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-
-// Limpia URLs de seguimiento de Alkosto/Ktronix y Falabella para evitar errores al hacer clic
-function limpiarUrl(href) {
-  if (!href) return "";
-  try {
-    if (href.includes("url=")) {
-      const parsed = new URL(href);
-      const realUrl = parsed.searchParams.get("url");
-      if (realUrl) return realUrl.split("?")[0];
-    }
-    if (
-      href.includes("falabella.com.co") ||
-      href.includes("alkosto.com") ||
-      href.includes("ktronix.com")
-    ) {
-      return href.split("?")[0];
-    }
-    return href;
-  } catch {
-    return href;
+const equipos = [
+  {
+    "marca": "ASUS",
+    "modelo": "Vivobook 14",
+    "procesadorNombre": "Intel Core 5 120U",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 1699990,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/156926256/portatil-asus-vivobook-14-intel-core-5-120u-ram-8gb-ssd-512gb-led-fhd-14/156926257",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "ACER",
+    "modelo": "Aspire Lite 15.6",
+    "procesadorNombre": "AMD Ryzen 5",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 1899030,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-acer-aspire-lite-156-pulgadas-r0t1-amd/p/4711721158463",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "HP",
+    "modelo": "15-fd1340la",
+    "procesadorNombre": "Intel Core 3",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 1949000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/73648662/laphp15-fd1340lac3-8g512gfhd15-6/73648662",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "ASUS",
+    "modelo": "Vivobook 15.6 X1504MA",
+    "procesadorNombre": "Intel Core 5 Serie 3",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 1999050,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "ASUS",
+    "modelo": "Vivobook 15.6 X1504MA",
+    "procesadorNombre": "Intel Core 5 Serie 3",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 1999050,
+    "tienda": "Ktronix",
+    "url": "https://www.ktronix.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "HP",
+    "modelo": "15.6 Full HD",
+    "procesadorNombre": "AMD Ryzen 7 7730U",
+    "gpu": "Integrada",
+    "ram": 16,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2199990,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/127619966/portatil-hp-amd-ryzen-7-7730u-ssd-512gb-ram-16gb-led-15-6-full-hd/127619968",
+    "usos": [
+      "Estudiar",
+      "Oficina",
+      "Diseño"
+    ]
+  },
+  {
+    "marca": "HP",
+    "modelo": "15\" fd1151la Táctil",
+    "procesadorNombre": "Intel Core 5 120U",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2299070,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fd1151la-tactil-intel/p/826581474418",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "LENOVO",
+    "modelo": "Ideapad Slim 3",
+    "procesadorNombre": "Intel Core 5",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2299070,
+    "tienda": "Ktronix",
+    "url": "https://www.ktronix.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276486547",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "HP",
+    "modelo": "15\" fc0287la",
+    "procesadorNombre": "AMD Ryzen 7",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2399070,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fc0287la-amd-ryzen-7/p/199642458734",
+    "usos": [
+      "Estudiar",
+      "Oficina",
+      "Diseño"
+    ]
+  },
+  {
+    "marca": "LENOVO",
+    "modelo": "Ideapad Slim 3",
+    "procesadorNombre": "Intel Core i5 13420H",
+    "gpu": "Integrada",
+    "ram": 24,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2563900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/150251939/portatil-ideapad-slim-3-i5-13420h-24gb-ram-512gb-ssd-15-3-fhd-green-light/150251940",
+    "usos": [
+      "Estudiar",
+      "Oficina",
+      "Diseño"
+    ]
+  },
+  {
+    "marca": "APPLE",
+    "modelo": "MacBook Neo",
+    "procesadorNombre": "Chip A18 Pro",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 256,
+    "tipo": "SSD",
+    "precio": 2599010,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/macbook-neo-chip-a18-pro-cpu-6-nucleos-gpu-5-nucleos-ram/p/195950853568",
+    "usos": [
+      "Estudiar",
+      "Oficina",
+      "Diseño"
+    ]
+  },
+  {
+    "marca": "LENOVO",
+    "modelo": "Ideapad Slim 3",
+    "procesadorNombre": "Intel Core Ultra 5",
+    "gpu": "Integrada",
+    "ram": 16,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2618070,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276692870",
+    "usos": [
+      "Estudiar",
+      "Oficina",
+      "Diseño"
+    ]
+  },
+  {
+    "marca": "LENOVO",
+    "modelo": "IdeaPad 3",
+    "procesadorNombre": "AMD Ryzen 7 7735HS",
+    "gpu": "Integrada",
+    "ram": 24,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2999900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/153402910/portatil-lenovo-ip-3-15arp10-r7-7735hs-24-gb-512-gb-15/153402911",
+    "usos": [
+      "Estudiar",
+      "Oficina",
+      "Diseño",
+      "Juegos"
+    ]
+  },
+  {
+    "marca": "HP",
+    "modelo": "Victus 15",
+    "procesadorNombre": "AMD Ryzen 7 7445HS",
+    "gpu": "RTX 4050",
+    "ram": 16,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 3888000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/156842404/portatil-gamer-hp-victus-15-ryzen-7-7445hs-ram-16gb-ssd-512gb-rtx-4050-6gb/156842405",
+    "usos": [
+      "Diseño",
+      "Juegos"
+    ]
+  },
+  {
+    "marca": "GIGABYTE",
+    "modelo": "Gaming A16",
+    "procesadorNombre": "Intel Core i7 13620H",
+    "gpu": "RTX 5060",
+    "ram": 16,
+    "disco": 1000,
+    "tipo": "SSD",
+    "precio": 4752000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/158757958/portatil-gamer-gigabyte-gaming-a16-core-i7-13620h-ram-16gb-ssd-1tb-rtx-5060-8gb/158757962",
+    "usos": [
+      "Diseño",
+      "Juegos"
+    ]
+  },
+  {
+    "marca": "ASUS",
+    "modelo": "ROG G14",
+    "procesadorNombre": "AMD Ryzen 9 9955HX",
+    "gpu": "RTX 5060",
+    "ram": 32,
+    "disco": 1000,
+    "tipo": "SSD",
+    "precio": 7739000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/156108301/portatil-gamer-asus-rog-g14-ryzen-9-9955hx-ram-32gb-ssd-1tb-rtx-5060-16-wuxga-165hz/156108302",
+    "usos": [
+      "Diseño",
+      "Juegos"
+    ]
+  },
+  {
+    "marca": "LENOVO",
+    "modelo": "ThinkPad P16 G3",
+    "procesadorNombre": "Intel Core Ultra 9",
+    "gpu": "RTX PRO 4000",
+    "ram": 64,
+    "disco": 2000,
+    "tipo": "SSD",
+    "precio": 21729900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/153421956/portatil-lenovo-thinkpad-p16-g3-ultra-9-nvidia-rtx-pro-4000/153421957",
+    "usos": [
+      "Diseño",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "ACER",
+    "modelo": "Predator Helios 18 AI",
+    "procesadorNombre": "Intel Core Ultra 9 290HX",
+    "gpu": "RTX 5090",
+    "ram": 32,
+    "disco": 2000,
+    "tipo": "SSD",
+    "precio": 24585000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/158757442/portatil-gamer-predator-helios-18-ai-ultra-9-290hx-ram-32gb-ssd-2tb-rtx-5090-24gb/158757443",
+    "usos": [
+      "Diseño",
+      "Juegos"
+    ]
   }
-}
-
-// 1. MercadoLibre Colombia (API pública real, sin bloqueos)
-async function buscarMercadoLibre() {
-  const queries = [
-    "portatil ryzen 3 8gb ssd",
-    "portatil ryzen 5 16gb ssd",
-    "portatil gamer rtx 4060 OR rtx 4070",
-    "macbook pro m3 OR m4",
-  ];
-  const resultados = [];
-
-  for (const q of queries) {
-    try {
-      const url = `https://api.mercadolibre.com/sites/MCO/search?q=${encodeURIComponent(q)}&category=MCO1652&condition=new&limit=6`;
-      const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
-      if (!res.ok) continue;
-      const data = await res.json();
-      for (const item of data.results || []) {
-        if (item.price > 1100000 && item.permalink) {
-          resultados.push({
-            titulo: item.title,
-            precio: Math.round(item.price),
-            url: item.permalink,
-            tienda: "MercadoLibre",
-          });
-        }
-      }
-    } catch (e) {
-      console.log("ML aviso:", e.message);
-    }
-  }
-  return resultados;
-}
-
-// 2. Playwright para leer gamas baja, media y GAMER ALTA en tiendas reales
-async function buscarConNavegador() {
-  const resultados = [];
-  let browser;
-  try {
-    browser = await chromium.launch({ headless: true });
-    const context = await browser.newContext({
-      userAgent:
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    });
-    const page = await context.newPage();
-
-    const fuentes = [
-      {
-        nombre: "Alkosto",
-        url: "https://www.alkosto.com/computadores-tablet/computadores-portatiles/c/BI_104_ALKOS",
-      },
-      {
-        nombre: "Alkosto",
-        url: "https://www.alkosto.com/computadores-tablet/computadores-portatiles/portatiles-gaming/c/BI_104_GAMING_ALKOS",
-      },
-      {
-        nombre: "Ktronix",
-        url: "https://www.ktronix.com/computadores-tablet/computadores-portatiles/c/BI_104_KTRON",
-      },
-      {
-        nombre: "Falabella",
-        url: "https://www.falabella.com.co/falabella-co/category/cat1361001/Computadores-Portatiles",
-      },
-      {
-        nombre: "Falabella",
-        url: "https://www.falabella.com.co/falabella-co/category/cat1361001/Computadores-Portatiles?f.product.attribute.Tipo_de_computador=Gamer",
-      },
-      {
-        nombre: "Falabella",
-        url: "https://www.falabella.com.co/falabella-co/category/cat1361001/Computadores-Portatiles?sortBy=derived.price.search%2Cdesc",
-      },
-      {
-        nombre: "Éxito",
-        url: "https://www.exito.com/tecnologia/computadores/portatiles",
-      },
-    ];
-
-    for (const fuente of fuentes) {
-      try {
-        console.log(`Revisando ${fuente.nombre}...`);
-        await page.goto(fuente.url, { waitUntil: "domcontentloaded", timeout: 25000 });
-        await page.waitForTimeout(4000);
-
-        const items = await page.evaluate((nombreTienda) => {
-          const encontrados = [];
-          const enlaces = Array.from(document.querySelectorAll("a[href]"));
-
-          for (const a of enlaces) {
-            const href = a.href || "";
-            const texto = (a.innerText || "").replace(/\s+/g, " ").trim();
-            if (
-              texto.length > 20 &&
-              /portátil|portatil|laptop|macbook|ideapad|vivobook|pavilion|nitro|tuf|victus|rog|legion|predator|omen|loq|katana|stealth/i.test(texto) &&
-              /\$/.test(texto) &&
-              !href.includes("/search") &&
-              !href.includes("/category/")
-            ) {
-              const matchesPrecio = Array.from(texto.matchAll(/\$\s?([\d.]{6,11})/g));
-              const preciosUnicos = Array.from(
-                new Set(
-                  matchesPrecio
-                    .map((m) => parseInt(m[1].replace(/\./g, ""), 10))
-                    .filter((p) => p >= 1100000 && p <= 25000000)
-                )
-              ).sort((a, b) => a - b);
-
-              if (preciosUnicos.length > 0) {
-                // Si hay 3+ precios (banco/Nequi/CMR, precio general de hoy y tachado), toma el de hoy
-                const precioHoy = preciosUnicos.length >= 3 ? preciosUnicos[1] : preciosUnicos[0];
-                encontrados.push({
-                  titulo: texto.split("$")[0].trim().slice(0, 120),
-                  precio: precioHoy,
-                  url: href,
-                  tienda: nombreTienda,
-                });
-              }
-            }
-          }
-
-          const unicos = [];
-          const vistos = new Set();
-          for (const it of encontrados) {
-            if (!vistos.has(it.url)) {
-              vistos.add(it.url);
-              unicos.push(it);
-            }
-            if (unicos.length >= 10) break;
-          }
-          return unicos;
-        }, fuente.nombre);
-
-        for (const it of items) {
-          it.url = limpiarUrl(it.url);
-        }
-
-        console.log(`${fuente.nombre}: ${items.length} equipos reales encontrados.`);
-        resultados.push(...items);
-      } catch (err) {
-        console.log(`No se pudo leer ${fuente.nombre}:`, err.message);
-      }
-    }
-  } finally {
-    if (browser) await browser.close();
-  }
-  return resultados;
-}
-
-async function actualizarCatalogo() {
-  console.log("Iniciando búsqueda real en todas las gamas de Colombia...");
-
-  const [mlItems, webItems] = await Promise.all([
-    buscarMercadoLibre(),
-    buscarConNavegador(),
-  ]);
-
-  // Quitar duplicados globales por URL limpia
-  const mapa = new Map();
-  for (const item of [...webItems, ...mlItems]) {
-    const clean = limpiarUrl(item.url);
-    if (clean && !mapa.has(clean)) {
-      mapa.set(clean, { ...item, url: clean });
-    }
-  }
-
-  const todosReales = Array.from(mapa.values());
-  console.log(`Total de portátiles REALES únicos recopilados hoy: ${todosReales.length}`);
-
-  if (todosReales.length === 0) {
-    throw new Error("No se encontraron productos disponibles en ninguna tienda hoy.");
-  }
-
-  const prompt = `
-    Actúa como experto en hardware en Colombia.
-    Aquí tienes una lista REAL de portátiles disponibles HOY en varias tiendas de Colombia (con su precio de hoy y link directo ya limpio):
-    ${JSON.stringify(todosReales, null, 2)}
-
-    Elige hasta 18 equipos distribuidos en TODOS los rangos de precio:
-    - Económicos ($1.200.000 - $2.500.000)
-    - Gama media ($2.600.000 - $4.500.000)
-    - Gamer / Diseño ($4.600.000 - $7.900.000)
-    - Gama alta / Gamer extremo ($8.000.000 - $18.000.000+)
-
-    Reglas ESTRICTAS:
-    1. NO inventes ni modifiques el campo "url", "precio" ni "tienda". Cópialos EXACTAMENTE de la lista.
-    2. DIVERSIDAD DE TIENDAS OBLIGATORIA: Debes incluir equipos de al menos 3 tiendas diferentes (Alkosto, Ktronix, Falabella, Éxito o MercadoLibre) si están disponibles en la lista. No pongas todos de una sola tienda.
-    3. Extrae "marca", "modelo", "procesadorNombre", "gpu" (ej. "RTX 4050", "RTX 5060", o "Integrada" si no especifica tarjeta dedicada), "ram" (número entero en GB) y "disco" (número entero en GB: 256, 512, 1000 o 2000).
-    4. En "usos", asigna una o más de estas categorías exactas: "Estudiar", "Oficina", "Diseño", "Juegos".
-    5. Responde ÚNICAMENTE con un objeto JSON válido (sin texto extra ni bloques markdown):
-
-    {
-      "equipos": [
-        {
-          "marca": "Lenovo",
-          "modelo": "IdeaPad Slim 3",
-          "procesadorNombre": "AMD Ryzen 3 7320U",
-          "gpu": "Integrada",
-          "ram": 8,
-          "disco": 256,
-          "tipo": "SSD",
-          "precio": 1499900,
-          "tienda": "Alkosto",
-          "url": "https://www.alkosto.com/...",
-          "usos": ["Estudiar", "Oficina"]
-        }
-      ]
-    }
-  `;
-
-  const response = await ai.models.generateContent({
-    model: "gemini-3.5-flash-lite",
-    contents: prompt,
-    config: {
-      temperature: 0.1,
-    },
-  });
-
-  let texto = response.text.trim();
-  if (texto.startsWith("```")) {
-    texto = texto.replace(/^```json?\n?/, "").replace(/\n?```$/, "");
-  }
-
-  const datos = JSON.parse(texto);
-  const fechaHoy = new Date().toISOString().split("T")[0];
-
-  const contenidoJS = `const fechaCatalogo = "${fechaHoy}";\n\nconst equipos = ${JSON.stringify(datos.equipos, null, 2)};\n`;
-
-  fs.writeFileSync("catalogo.js", contenidoJS, "utf-8");
-  console.log(`¡Listo! Se guardaron ${datos.equipos.length} equipos REALES de distintas tiendas el ${fechaHoy}.`);
-}
-
-actualizarCatalogo().catch((err) => {
-  console.error("Error actualizando catálogo:", err);
-  process.exit(1);
-});
+];
