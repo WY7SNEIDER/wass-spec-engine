@@ -2,14 +2,24 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: "Times New Roman", Times, Georgia, serif;
 }
 
 body {
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: #f4f7fa;
   color: #0d1b2a;
   line-height: 1.5;
   padding: 28px 20px;
+}
+
+h1,
+h3,
+.pregunta,
+.btn-principal,
+.uso,
+.glosario-tag,
+.tip-banner strong {
+  font-family: "Chakra Petch", sans-serif;
 }
 
 button,
@@ -17,7 +27,7 @@ input,
 select,
 textarea,
 table {
-  font-family: "Times New Roman", Times, Georgia, serif;
+  font-family: inherit;
 }
 
 .contenedor {
@@ -30,11 +40,12 @@ table {
 }
 
 .cabecera h1 {
-  font-size: 2.15rem;
+  font-size: 2.2rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
   margin-bottom: 12px;
   color: #0d1b2a;
+  text-transform: uppercase;
 }
 
 /* Franja fina horizontal superior con borde marcado */
@@ -49,7 +60,7 @@ table {
   border: 1.5px solid #18b895;
   border-left: 5px solid #18b895;
   color: #243b53;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   line-height: 1.4;
   transition: opacity 0.4s ease;
 }
@@ -59,13 +70,13 @@ table {
   font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.8px;
   white-space: nowrap;
 }
 
 .tip-banner .tip-ejemplo {
   color: #486581;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
 }
 
 .layout {
@@ -81,9 +92,10 @@ table {
 
 .pregunta {
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   margin-bottom: 10px;
   color: #0d1b2a;
+  letter-spacing: 0.2px;
 }
 
 .opciones-uso {
@@ -98,8 +110,9 @@ table {
   border: 1.5px solid #9fb3c8;
   background: #ffffff;
   color: #243b53;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
+  letter-spacing: 0.3px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -125,7 +138,7 @@ table {
 .presupuesto-texto {
   margin-top: 8px;
   color: #486581;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 .presupuesto-texto span {
@@ -140,8 +153,9 @@ table {
   border-radius: 12px;
   background: #18b895;
   color: #0d1b2a;
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: 0.5px;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.1s ease;
   margin-bottom: 20px;
@@ -156,9 +170,9 @@ table {
 }
 
 .aviso {
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 14px;
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   color: #0d1b2a;
 }
 
@@ -172,7 +186,7 @@ table {
   border-collapse: collapse;
   background: #ffffff;
   border: 1.5px solid #9fb3c8;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   border-radius: 10px;
   overflow: hidden;
 }
@@ -215,7 +229,7 @@ td.rojo {
 .chip {
   padding: 5px 12px;
   border-radius: 999px;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
@@ -235,14 +249,14 @@ td.rojo {
 }
 
 .nota {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: #486581;
   margin-bottom: 6px;
 }
 
 .nota a {
   color: #106c59;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
 }
 
@@ -259,7 +273,7 @@ td.rojo {
   padding: 16px;
   border-radius: 14px;
   border: 1.5px solid #18b895;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
 }
 
 .glosario-tag {
@@ -267,7 +281,7 @@ td.rojo {
   color: #18b895;
   font-weight: 700;
   font-size: 0.88rem;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.8px;
   margin-bottom: 5px;
 }
 
@@ -280,14 +294,15 @@ td.rojo {
 }
 
 .card-glosario h3 {
-  font-size: 1.04rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #18b895;
+  letter-spacing: 0.3px;
   margin-bottom: 4px;
 }
 
 .card-glosario p {
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   color: #d9e6f2;
   line-height: 1.4;
 }
