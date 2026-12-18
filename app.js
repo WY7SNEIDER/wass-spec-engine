@@ -24,6 +24,24 @@ function fechaDeHoy() {
   return año + "-" + mes + "-" + dia;
 }
 
+// Doble seguro: limpia enlaces de rastreo de Alkosto/Ktronix y Falabella antes de abrirlos
+function limpiarUrl(href) {
+  if (!href) return "#";
+  try {
+    if (href.includes("url=")) {
+      const parsed = new URL(href);
+      const realUrl = parsed.searchParams.get("url");
+      if (realUrl) return realUrl.split("?")[0];
+    }
+    if (href.includes("falabella.com.co") || href.includes("alkosto.com") || href.includes("ktronix.com")) {
+      return href.split("?")[0];
+    }
+    return href;
+  } catch {
+    return href;
+  }
+}
+
 function semaforo(valor, referencia) {
   if (valor >= referencia) {
     return "verde";
@@ -61,6 +79,11 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
     .filter(function (pc) { return pc.usos.includes(usoElegido); })
     .sort(function (a, b) { return a.precio - b.precio; });
 
+  if (lista.length === 0) {
+    resultado.innerHTML = '<p class="aviso">No hay equipos registrados para este uso hoy.</p>';
+    return;
+  }
+
   const basico = lista[0];
   const alcanzan = lista.filter(function (pc) { return pc.precio <= presupuesto; });
 
@@ -68,7 +91,7 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
   let aviso;
 
   if (alcanzan.length >= 2) {
-    // Alcanza para algo mejor que el básico: el más caro que alcance
+    // Alcanza para algo mejor que el básico: el más caro que alcance dentro del presupuesto
     recomendado = alcanzan[alcanzan.length - 1];
     aviso =
       "Con " + formatearPesos(presupuesto) + " te recomiendo el " +
@@ -121,7 +144,8 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
   }).join("");
 
   const enlaces = columnas.map(function (c) {
-    return c.titulo + ': <a href="' + c.pc.url + '" target="_blank" rel="noopener">' +
+    const urlLimpia = limpiarUrl(c.pc.url);
+    return c.titulo + ': <a href="' + urlLimpia + '" target="_blank" rel="noopener">' +
       c.pc.marca + ' ' + c.pc.modelo + '</a> en ' + c.pc.tienda;
   }).join(" · ");
 
