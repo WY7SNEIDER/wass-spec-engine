@@ -9,7 +9,7 @@ body {
   background-color: #f4f7fa;
   color: #0d1b2a;
   line-height: 1.5;
-  padding: 24px 20px;
+  padding: 28px 20px;
 }
 
 .contenedor {
@@ -19,8 +19,8 @@ body {
 
 .layout {
   display: grid;
-  grid-template-columns: 1fr 310px;
-  gap: 32px;
+  grid-template-columns: 1fr 300px;
+  gap: 28px;
   align-items: start;
 }
 
@@ -28,16 +28,16 @@ body {
 .fila-superior {
   display: grid;
   grid-template-columns: 1fr 290px;
-  gap: 20px;
-  align-items: center;
-  margin-bottom: 18px;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
 }
 
 .col-controles h1 {
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: 0.4px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   color: #0d1b2a;
 }
 
@@ -46,7 +46,7 @@ body {
 }
 
 .bloque {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .pregunta {
@@ -85,17 +85,18 @@ body {
   font-weight: 600;
 }
 
-/* Tip dinámico en el espacio superior derecho (modo claro: tarjeta oscura) */
+/* Tip dinámico (modo claro: tarjeta oscura elegante) */
 .tip-box {
   padding: 14px 16px;
   border-radius: 14px;
   background: #0f1c2e;
   color: #e6eef8;
+  border: 1px solid #1e3148;
   border-left: 4px solid #18b895;
-  font-size: 0.85rem;
-  line-height: 1.4;
+  font-size: 0.84rem;
+  line-height: 1.45;
   transition: opacity 0.4s ease, background 0.25s ease, color 0.25s ease;
-  box-shadow: 0 2px 6px rgba(13, 27, 42, 0.14);
+  box-shadow: 0 4px 12px rgba(13, 27, 42, 0.08);
 }
 
 .tip-box strong {
@@ -111,7 +112,7 @@ body {
 .tip-box .tip-ejemplo {
   display: block;
   margin-top: 6px;
-  color: #a9bed6;
+  color: #9fb3c8;
   font-size: 0.8rem;
 }
 
@@ -143,12 +144,16 @@ body {
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s ease;
-  margin-bottom: 18px;
+  transition: background 0.2s ease, transform 0.1s ease;
+  margin-bottom: 20px;
 }
 
 .btn-principal:hover {
   background: #14a081;
+}
+
+.btn-principal:active {
+  transform: scale(0.99);
 }
 
 .aviso {
@@ -169,6 +174,8 @@ table {
   background: #ffffff;
   border: 1px solid #d4dde6;
   font-size: 0.92rem;
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 th, td {
@@ -252,6 +259,7 @@ td.rojo {
   color: #e6eef8;
   padding: 16px;
   border-radius: 14px;
+  border: 1px solid #1e3148;
   font-size: 0.88rem;
 }
 
@@ -259,35 +267,34 @@ td.rojo {
   display: block;
   color: #18b895;
   font-weight: 800;
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   letter-spacing: 0.6px;
   margin-bottom: 5px;
 }
 
-/* En modo CLARO las minitarjetas se ven OSCURAS */
 .card-glosario {
   background: #0f1c2e;
   border: 1px solid #1e3148;
   border-radius: 14px;
   padding: 14px 16px;
-  box-shadow: 0 2px 6px rgba(13, 27, 42, 0.14);
+  box-shadow: 0 2px 6px rgba(13, 27, 42, 0.12);
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .card-glosario h3 {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: #18b895;
   margin-bottom: 4px;
 }
 
 .card-glosario p {
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   color: #c9d8e8;
   line-height: 1.4;
 }
 
-/* Modo OSCURO: la página pasa a oscuro y las minitarjetas + tip se ven CLARAS */
+/* Modo OSCURO: tarjetas integradas en azul pizarra (sin blanco brillante que encandile) */
 @media (prefers-color-scheme: dark) {
   body {
     background-color: #0b1420;
@@ -348,9 +355,11 @@ td.rojo {
   }
 
   .tip-box {
-    background: #f4f7fa;
-    color: #0d1b2a;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    background: #132235;
+    color: #e6eef8;
+    border: 1px solid #243b53;
+    border-left: 4px solid #18b895;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   }
 
   .tip-box strong {
@@ -358,18 +367,19 @@ td.rojo {
   }
 
   .tip-box .tip-ejemplo {
-    color: #486581;
+    color: #9fb3c8;
   }
 
   .glosario-header {
-    background: #f4f7fa;
-    color: #0d1b2a;
+    background: #132235;
+    color: #e6eef8;
+    border: 1px solid #243b53;
   }
 
   .card-glosario {
-    background: #f4f7fa;
-    border: 1px solid #d4dde6;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    background: #132235;
+    border: 1px solid #243b53;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   }
 
   .card-glosario h3 {
@@ -377,7 +387,7 @@ td.rojo {
   }
 
   .card-glosario p {
-    color: #334e68;
+    color: #c9d8e8;
   }
 }
 
