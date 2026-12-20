@@ -1,17 +1,33 @@
-const fechaCatalogo = "2026-12-19";
+const fechaCatalogo = "2026-12-20";
 
 const equipos = [
   {
-    "marca": "ASUS",
-    "modelo": "Vivobook 15.6\" X1504MA",
-    "procesadorNombre": "Intel Core 5 Serie 3",
+    "marca": "ACER",
+    "modelo": "ASPIRE LITE 15.6\" R74T",
+    "procesadorNombre": "AMD Ryzen 3",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 256,
+    "tipo": "SSD",
+    "precio": 1669030,
+    "tienda": "Ktronix",
+    "url": "https://www.ktronix.com/computador-portatil-acer-aspire-lite-156-pulgadas-r74t-amd/p/4711721158524",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "ACER",
+    "modelo": "Aspire",
+    "procesadorNombre": "Intel Core 3",
     "gpu": "Integrada",
     "ram": 8,
     "disco": 512,
     "tipo": "SSD",
-    "precio": 1999050,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630",
+    "precio": 1629000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/73581704/port-14-wuxga-c3-30lc-8gb-512gb/73581704",
     "usos": [
       "Estudiar",
       "Oficina"
@@ -19,15 +35,31 @@ const equipos = [
   },
   {
     "marca": "HP",
-    "modelo": "Portátil 15\" fd0131la Táctil",
+    "modelo": "15\" fd0131la Táctil",
     "procesadorNombre": "Intel Core i3",
     "gpu": "Integrada",
     "ram": 8,
     "disco": 512,
     "tipo": "SSD",
     "precio": 1849070,
-    "tienda": "Ktronix",
-    "url": "https://www.ktronix.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213",
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "ASUS",
+    "modelo": "Vivobook 14",
+    "procesadorNombre": "Intel Core 5 120U",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 1699990,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/156926256/portatil-asus-vivobook-14-intel-core-5-120u-ram-8gb-ssd-512gb-led-fhd-14/156926257",
     "usos": [
       "Estudiar",
       "Oficina"
@@ -50,16 +82,16 @@ const equipos = [
     ]
   },
   {
-    "marca": "HP",
-    "modelo": "Portátil 15\" fd1151la Táctil",
-    "procesadorNombre": "Intel Core 5",
+    "marca": "ASUS",
+    "modelo": "Vivobook 15.6\" X1504MA",
+    "procesadorNombre": "Intel Core 5 Serie 3",
     "gpu": "Integrada",
     "ram": 8,
     "disco": 512,
     "tipo": "SSD",
-    "precio": 2299070,
+    "precio": 1999050,
     "tienda": "Ktronix",
-    "url": "https://www.ktronix.com/computador-portatil-hp-15-pulgadas-fd1151la-tactil-intel/p/826581474418",
+    "url": "https://www.ktronix.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630",
     "usos": [
       "Estudiar",
       "Oficina"
@@ -67,7 +99,7 @@ const equipos = [
   },
   {
     "marca": "HP",
-    "modelo": "Portátil 15.6” Full HD",
+    "modelo": "15.6” Full HD",
     "procesadorNombre": "AMD Ryzen 7 7730U",
     "gpu": "Integrada",
     "ram": 16,
@@ -83,14 +115,30 @@ const equipos = [
     ]
   },
   {
+    "marca": "HP",
+    "modelo": "15\" fd1151la Táctil",
+    "procesadorNombre": "Intel Core 5",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2299070,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fd1151la-tactil-intel/p/826581474418",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
     "marca": "LENOVO",
-    "modelo": "IdeaPad Slim 3",
-    "procesadorNombre": "Intel Core i5 13420H",
+    "modelo": "Ideapad Slim 3",
+    "procesadorNombre": "Intel Core 5 13420H",
     "gpu": "Integrada",
     "ram": 24,
     "disco": 512,
     "tipo": "SSD",
-    "precio": 2563900,
+    "precio": 2729900,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/150251939/portatil-ideapad-slim-3-i5-13420h-24gb-ram-512gb-ssd-15-3-fhd-green-light/150251940",
     "usos": [
@@ -149,18 +197,18 @@ const equipos = [
     ]
   },
   {
-    "marca": "ASUS",
-    "modelo": "ROG G16",
-    "procesadorNombre": "AMD Ryzen 9 9955HX",
-    "gpu": "RTX 5060",
-    "ram": 32,
-    "disco": 1000,
+    "marca": "ACER",
+    "modelo": "TravelMate 15.6\" 76Z2",
+    "procesadorNombre": "Intel Core Ultra 7",
+    "gpu": "Integrada",
+    "ram": 16,
+    "disco": 512,
     "tipo": "SSD",
-    "precio": 7739000,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/156108301/portatil-gamer-asus-rog-g14-ryzen-9-9955hx-ram-32gb-ssd-1tb-rtx-5060-16-wuxga-165hz/156108302",
+    "precio": 5499030,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-acer-travelmate-156-pulgadas-76z2/p/4711474972996",
     "usos": [
-      "Juegos",
+      "Oficina",
       "Diseño"
     ]
   },
@@ -168,9 +216,9 @@ const equipos = [
     "marca": "LENOVO",
     "modelo": "ThinkPad P16 G3",
     "procesadorNombre": "Intel Core Ultra 9",
-    "gpu": "NVIDIA RTX PRO 4000",
+    "gpu": "RTX PRO 4000",
     "ram": 64,
-    "disco": 2000,
+    "disco": 1000,
     "tipo": "SSD",
     "precio": 21729900,
     "tienda": "Falabella",
@@ -225,6 +273,22 @@ const equipos = [
     "url": "https://www.falabella.com.co/falabella-co/product/158757442/portatil-gamer-predator-helios-18-ai-ultra-9-290hx-ram-32gb-ssd-2tb-rtx-5090-24gb/158757443",
     "usos": [
       "Juegos",
+      "Diseño"
+    ]
+  },
+  {
+    "marca": "MICROSOFT",
+    "modelo": "Surface Laptop Ultra para Negocios",
+    "procesadorNombre": "Intel Core Ultra",
+    "gpu": "Integrada",
+    "ram": 64,
+    "disco": 2000,
+    "tipo": "SSD",
+    "precio": 24700900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/160257230/microsoft-15-surface-laptop-ultra-para-negocios-64gb-2tb-nightfall/160257231",
+    "usos": [
+      "Oficina",
       "Diseño"
     ]
   }
