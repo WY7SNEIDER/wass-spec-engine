@@ -1,15 +1,31 @@
-const fechaCatalogo = "2026-12-22";
+const fechaCatalogo = "2026-12-23";
 
 const equipos = [
   {
+    "marca": "Acer",
+    "modelo": "Aspire Lite 15.6\" R74T",
+    "procesadorNombre": "AMD Ryzen 3",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 256,
+    "tipo": "SSD",
+    "precio": 1669030,
+    "tienda": "Ktronix",
+    "url": "https://www.ktronix.com/computador-portatil-acer-aspire-lite-156-pulgadas-r74t-amd/p/4711721158524",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
     "marca": "HP",
-    "modelo": "Portátil 15-FD0242LA",
+    "modelo": "15-FD0242LA",
     "procesadorNombre": "Intel Core i3 100U",
     "gpu": "Integrada",
     "ram": 16,
     "disco": 512,
     "tipo": "SSD",
-    "precio": 1689900,
+    "precio": 1799900,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/157543688/portatil-hp-15-fd0242la-intel-core-3-100u-16gb-512gb-ssd-15-6-full-hd/157543689",
     "usos": [
@@ -18,16 +34,32 @@ const equipos = [
     ]
   },
   {
-    "marca": "ASUS",
-    "modelo": "Vivobook 14",
-    "procesadorNombre": "Intel Core 5 120U",
+    "marca": "HP",
+    "modelo": "15\" fd0131la",
+    "procesadorNombre": "Intel Core i3",
     "gpu": "Integrada",
     "ram": 8,
     "disco": 512,
     "tipo": "SSD",
-    "precio": 1749990,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/156926256/portatil-asus-vivobook-14-intel-core-5-120u-ram-8gb-ssd-512gb-led-fhd-14/156926257",
+    "precio": 1849070,
+    "tienda": "Ktronix",
+    "url": "https://www.ktronix.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "Acer",
+    "modelo": "Aspire Lite 15.6\" R0T1",
+    "procesadorNombre": "AMD Ryzen 5",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 1899030,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-acer-aspire-lite-156-pulgadas-r0t1-amd/p/4711721158463",
     "usos": [
       "Estudiar",
       "Oficina"
@@ -35,15 +67,63 @@ const equipos = [
   },
   {
     "marca": "HP",
-    "modelo": "Portátil 15.6",
-    "procesadorNombre": "AMD Ryzen 7 7730U",
+    "modelo": "15-fd1340la",
+    "procesadorNombre": "Intel Core 3",
     "gpu": "Integrada",
-    "ram": 16,
+    "ram": 8,
     "disco": 512,
     "tipo": "SSD",
-    "precio": 2299990,
+    "precio": 1949000,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/127619966/portatil-hp-amd-ryzen-7-7730u-ssd-512gb-ram-16gb-led-15-6-full-hd/127619968",
+    "url": "https://www.falabella.com.co/falabella-co/product/73648662/laphp15-fd1340lac3-8g512gfhd15-6/73648662",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "ASUS",
+    "modelo": "Vivobook 15.6\" X1504MA",
+    "procesadorNombre": "Intel Core 5 Serie 3",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 1999050,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "HP",
+    "modelo": "15\" fd1151la",
+    "procesadorNombre": "Intel Core 5",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2199070,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fd1151la-tactil-intel/p/826581474418",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "Lenovo",
+    "modelo": "Ideapad Slim 3",
+    "procesadorNombre": "Intel Core 5",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2299070,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276486547",
     "usos": [
       "Estudiar",
       "Oficina",
@@ -51,8 +131,24 @@ const equipos = [
     ]
   },
   {
+    "marca": "HP",
+    "modelo": "15-Fc0287La",
+    "procesadorNombre": "AMD Ryzen 7 7730U",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2349000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/73580860/hp-15-fc0287ryzen78gb-512gb/73580860",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
     "marca": "Lenovo",
-    "modelo": "IdeaPad Slim 3",
+    "modelo": "Ideapad Slim 3",
     "procesadorNombre": "Intel Core i5 13420H",
     "gpu": "Integrada",
     "ram": 24,
@@ -68,18 +164,19 @@ const equipos = [
     ]
   },
   {
-    "marca": "ASUS",
-    "modelo": "TUF Gaming",
-    "procesadorNombre": "AMD Ryzen 7 7445HS",
-    "gpu": "RTX 3050",
-    "ram": 8,
+    "marca": "Lenovo",
+    "modelo": "IdeaPad 3",
+    "procesadorNombre": "AMD Ryzen 7 7735HS",
+    "gpu": "Integrada",
+    "ram": 24,
     "disco": 512,
     "tipo": "SSD",
-    "precio": 3129900,
+    "precio": 3149900,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/139478522/asus-tuf-amd-ryzen-7-7435hs-rtx-3050-ssd-512gb-ram-8gb-led-15-6-fhd-144hz/139478523",
+    "url": "https://www.falabella.com.co/falabella-co/product/153402910/portatil-lenovo-ip-3-15arp10-r7-7735hs-24-gb-512-gb-15/153402911",
     "usos": [
-      "Juegos",
+      "Estudiar",
+      "Oficina",
       "Diseño"
     ]
   },
@@ -91,25 +188,9 @@ const equipos = [
     "ram": 16,
     "disco": 512,
     "tipo": "SSD",
-    "precio": 3888000,
+    "precio": 4070000,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/156842404/portatil-gamer-hp-victus-15-ryzen-7-7445hs-ram-16gb-ssd-512gb-rtx-4050-6gb/156842405",
-    "usos": [
-      "Juegos",
-      "Diseño"
-    ]
-  },
-  {
-    "marca": "Lenovo",
-    "modelo": "LOQ E",
-    "procesadorNombre": "AMD Ryzen 5HS",
-    "gpu": "RTX 3050",
-    "ram": 16,
-    "disco": 512,
-    "tipo": "SSD",
-    "precio": 4399900,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/73637633/port-15-6-loq-r5-16gb-512gb-rtx3050/73637633",
     "usos": [
       "Juegos",
       "Diseño"
@@ -123,25 +204,9 @@ const equipos = [
     "ram": 16,
     "disco": 1000,
     "tipo": "SSD",
-    "precio": 4752000,
+    "precio": 4950000,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/158757958/portatil-gamer-gigabyte-gaming-a16-core-i7-13620h-ram-16gb-ssd-1tb-rtx-5060-8gb/158757962",
-    "usos": [
-      "Juegos",
-      "Diseño"
-    ]
-  },
-  {
-    "marca": "ASUS",
-    "modelo": "Rog G16",
-    "procesadorNombre": "AMD Ryzen 9 9955HX",
-    "gpu": "RTX 5060",
-    "ram": 32,
-    "disco": 1000,
-    "tipo": "SSD",
-    "precio": 7739000,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/156108301/portatil-gamer-asus-rog-g14-ryzen-9-9955HX-ram-32gb-ssd-1tb-rtx-5060-16-wuxga-165hz/156108302",
     "usos": [
       "Juegos",
       "Diseño"
@@ -173,26 +238,10 @@ const equipos = [
     "tipo": "SSD",
     "precio": 22440000,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/158759323/portatil-gamer-aourus-master-16-ultra-9-275HX-ram-64gb-ssd-2tb-rtx-5090-24gb/158759324",
+    "url": "https://www.falabella.com.co/falabella-co/product/158759323/portatil-gamer-gigabyte-aourus-master-16-ultra-9-275hx-ram-64gb-ssd-2tb-rtx-5090-24gb/158759324",
     "usos": [
       "Juegos",
       "Diseño"
-    ]
-  },
-  {
-    "marca": "Microsoft",
-    "modelo": "Surface Laptop para Negocios",
-    "procesadorNombre": "Intel Core Ultra",
-    "gpu": "Integrada",
-    "ram": 32,
-    "disco": 1000,
-    "tipo": "SSD",
-    "precio": 21444900,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/160257302/microsoft-13-8-surface-laptop-para-negocios-32gb-ram-1tb-ssd-platinum/160257304",
-    "usos": [
-      "Oficina",
-      "Estudiar"
     ]
   },
   {
@@ -208,22 +257,6 @@ const equipos = [
     "url": "https://www.falabella.com.co/falabella-co/product/159074117/portatil-gamer-hp-omen-max-16-ultra-9-290hx-ram-ddr5-64gb-ssd-2tb-rtx-5090-24gb-16-2-5k/159074118",
     "usos": [
       "Juegos",
-      "Diseño"
-    ]
-  },
-  {
-    "marca": "Lenovo",
-    "modelo": "ThinkPad P16s Gen 5",
-    "procesadorNombre": "Intel Core Ultra 7",
-    "gpu": "Integrada",
-    "ram": 64,
-    "disco": 1000,
-    "tipo": "SSD",
-    "precio": 23043900,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/160306422/lenovo-thinkpad-p16s-gen-5-laptop-16-intel-core-ultra-7-64gb-ram-1tb-ssd/160306423",
-    "usos": [
-      "Oficina",
       "Diseño"
     ]
   },
