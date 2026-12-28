@@ -1,4 +1,4 @@
-const fechaCatalogo = "2026-12-27";
+const fechaCatalogo = "2026-12-28";
 
 const equipos = [
   {
@@ -18,16 +18,16 @@ const equipos = [
     ]
   },
   {
-    "marca": "HP",
-    "modelo": "15-fd1340la",
-    "procesadorNombre": "Intel Core 3",
+    "marca": "Lenovo",
+    "modelo": "V14 G4 AMN",
+    "procesadorNombre": "AMD Ryzen 3 7320U",
     "gpu": "Integrada",
-    "ram": 8,
-    "disco": 512,
+    "ram": 16,
+    "disco": 256,
     "tipo": "SSD",
-    "precio": 1949000,
+    "precio": 1649900,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/73648662/laphp15-fd1340lac3-8g512gfhd15-6/73648662",
+    "url": "https://www.falabella.com.co/falabella-co/product/158125998/portatil-lenovo-v14-g4-amn-ryzen-3-7320u-14-full-hd-ram-16gb-lpddr5-ssd-256gb-m-2-rj45/158126000",
     "usos": [
       "Estudiar",
       "Oficina"
@@ -50,7 +50,23 @@ const equipos = [
     ]
   },
   {
-    "marca": "ASUS",
+    "marca": "Lenovo",
+    "modelo": "V15 G4",
+    "procesadorNombre": "AMD Ryzen 5",
+    "gpu": "Integrada",
+    "ram": 16,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 1969990,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/147833644/portatil-lenovo-v15-amd-ryzen-5-7520u-ssd-512gb-ram-16gb-15-6-fhd/147833645",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "Asus",
     "modelo": "Vivobook 15.6 X1504MA",
     "procesadorNombre": "Intel Core 5 Serie 3",
     "gpu": "Integrada",
@@ -60,6 +76,22 @@ const equipos = [
     "precio": 2149050,
     "tienda": "Alkosto",
     "url": "https://www.alkosto.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "HP",
+    "modelo": "15-Fd1151La",
+    "procesadorNombre": "Intel Core 5 120U",
+    "gpu": "Integrada",
+    "ram": 8,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2199000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/73729044/lapthp15-fd1151lac5-8g512fhdtou/73729044",
     "usos": [
       "Estudiar",
       "Oficina"
@@ -83,9 +115,42 @@ const equipos = [
     ]
   },
   {
+    "marca": "HP",
+    "modelo": "15.6",
+    "procesadorNombre": "AMD Ryzen 7 7730U",
+    "gpu": "Integrada",
+    "ram": 16,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2299990,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/127619966/portatil-hp-amd-ryzen-7-7730u-ssd-512gb-ram-16gb-led-15-6-full-hd/127619968",
+    "usos": [
+      "Estudiar",
+      "Oficina",
+      "Diseño"
+    ]
+  },
+  {
     "marca": "Lenovo",
     "modelo": "IdeaPad Slim 3",
-    "procesadorNombre": "Intel Core 5 13420H",
+    "procesadorNombre": "Intel Core 5",
+    "gpu": "Integrada",
+    "ram": 16,
+    "disco": 512,
+    "tipo": "SSD",
+    "precio": 2499900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/73717840/portatil-lenovo-slim3-15irh10-i5/73717840",
+    "usos": [
+      "Estudiar",
+      "Oficina"
+    ]
+  },
+  {
+    "marca": "Lenovo",
+    "modelo": "IdeaPad Slim 3",
+    "procesadorNombre": "Intel Core i5 13420H",
     "gpu": "Integrada",
     "ram": 24,
     "disco": 512,
@@ -134,7 +199,7 @@ const equipos = [
     ]
   },
   {
-    "marca": "ASUS",
+    "marca": "Asus",
     "modelo": "TUF F 16 FX607VJB",
     "procesadorNombre": "Intel Core 5",
     "gpu": "RTX 3050",
@@ -162,8 +227,7 @@ const equipos = [
     "url": "https://www.falabella.com.co/falabella-co/product/153421956/portatil-lenovo-thinkpad-p16-g3-ultra-9-nvidia-rtx-pro-4000/153421957",
     "usos": [
       "Diseño",
-      "Oficina",
-      "Juegos"
+      "Oficina"
     ]
   },
   {
