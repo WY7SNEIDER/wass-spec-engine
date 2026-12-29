@@ -474,11 +474,22 @@ Responde SOLO un arreglo JSON, sin texto extra:
 Omite lo que no sea un portátil o no diga RAM y disco. No inventes datos.
 Lista: ${JSON.stringify(todosReales.map((p, id) => ({ id, titulo: p.titulo })))}`;
 
-const response = await ai.models.generateContent({
-  model: "gemini-3.5-flash-lite",
-  contents: prompt,
-  config: { temperature: 0.1, responseMimeType: "application/json" },
-});
+// Si Gemini está saturado, espera y vuelve a intentar
+let response;
+for (let intento = 1; ; intento++) {
+  try {
+    response = await ai.models.generateContent({
+    model: "gemini-3.5-flash-lite",
+    contents: prompt,
+    config: { temperature: 0.1, responseMimeType: "application/json" },
+  });
+    break;
+  } catch (e) {
+    if (![429, 500, 503].includes(e.status) || intento === 5) throw e;
+    console.log(`Gemini ocupado, reintento ${intento} en ${intento} min...`);
+    await new Promise((r) => setTimeout(r, intento * 60000));
+  }
+}
 
 // El precio, la tienda y el enlace salen de la tienda, nunca de la IA
 const candidatos = JSON.parse(response.text)
