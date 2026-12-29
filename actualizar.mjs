@@ -382,15 +382,8 @@ async function completarConAnteriores(equipos) {
     for (const c of JSON.parse(texto[1])) {
       const uso = CATEGORIAS.map(([u]) => u).find((u) =>
         c.usos.includes(u) && equipos.filter((e) => e.usos[0] === u).length < POR_CATEGORIA);
-      if (!uso || usados.has(c.url) || !(await revisarProducto(page, c.url)) !== "si") continue;
-      const precio = await page.evaluate(() => {
-        const datos = Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
-          .map((s) => s.textContent).join(" ");
-        const m = datos.match(/"(?:price|lowPrice)"\s*:\s*"?(\d{7,8})/);
-        return m ? Number(m[1]) : 0;
-      });
-      if (!precio) continue; // sin precio de hoy, no entra
-      const nuevo = { ...c, precio, usos: [uso] };
+      if (!uso || usados.has(c.url) || !(await revisarProducto(page, c.url, c.precio)) !== "si") continue;
+      const nuevo = { ...c, usos: [uso] };
       const repetido = equipos.some((e) => e.marca === nuevo.marca && e.modelo === nuevo.modelo &&
         e.ram === nuevo.ram && e.disco === nuevo.disco && e.precio === nuevo.precio);
       if (!repetido) {
@@ -404,6 +397,19 @@ async function completarConAnteriores(equipos) {
 }
 
 // Abre la página del producto y confirma que se pueda comprar
+// Precio que aparece entre el título y el botón de compra
+function precioPrincipal(titulo, texto) {
+  const inicio = titulo ? texto.indexOf(titulo) : -1;
+  if (inicio < 0) return 0;
+  const despues = texto.slice(inicio + titulo.length);
+  const fin = despues.search(/agregar al carr|añadir al carr|comprar/i);
+  if (fin < 0) return 0;
+  const precios = (despues.slice(0, fin).match(/\$\s?\d{1,3}(\.\d{3})+/g) || [])
+    .map((p) => Number(p.replace(/\D/g, "")));
+  // Con tres precios, el primero suele ser el exclusivo de una tarjeta
+  return precios.length >= 3 ? precios[1] : precios[0] || 0;
+}
+
 async function consultarProducto(page, url, precio) {
   try {
     const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
@@ -413,10 +419,11 @@ async function consultarProducto(page, url, precio) {
     const producto = new URL(url).pathname.split("/").filter(Boolean).pop();
     if (!page.url().includes(producto)) return "duda";
     await page.waitForTimeout(2500);
-    // El precio del catálogo debe verse en la página del producto
+    // El precio debe ser el principal del producto, no cualquiera de la página
     if (precio) {
-      const texto = await page.evaluate(() => document.body.innerText.replace(/[.\s]/g, ""));
-      if (!new RegExp(`\\$${precio}(?!\\d)`).test(texto)) return "duda";
+      const [titulo, texto] = await page.evaluate(() => [
+        document.querySelector("h1")?.innerText || "", document.body.innerText]);
+      if (precioPrincipal(titulo, texto) !== precio) return "duda";
     }
     return await page.evaluate(() => {
       const datos = Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
