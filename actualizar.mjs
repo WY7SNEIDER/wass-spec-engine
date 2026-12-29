@@ -78,7 +78,7 @@ for (const q of queries) {
 
 try {
 
-const url = `https://api.mercadolibre.com/sites/MCO/search?q=${encodeURIComponent(q)}&category=MCO1652&condition=new&limit=6`;
+const url = `https://api.mercadolibre.com/sites/MCO/search?q=${encodeURIComponent(q)}&category=MCO1652&condition=new&limit=30`;
 
 const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
 
@@ -215,6 +215,10 @@ console.log(`Revisando ${fuente.nombre}...`);
 await page.goto(fuente.url, { waitUntil: "domcontentloaded", timeout: 25000 });
 
 await page.waitForTimeout(4000);
+for (let i = 0; i < 6; i++) {
+  await page.mouse.wheel(0, 3000);
+  await page.waitForTimeout(800);
+}
 
 
 
@@ -304,7 +308,7 @@ unicos.push(it);
 
 }
 
-if (unicos.length >= 10) break;
+if (unicos.length >= 40) break;
 
 }
 
@@ -345,6 +349,75 @@ return resultados;
 }
 
 
+
+const POR_CATEGORIA = 15;
+// Primero las categorías con menos equipos disponibles
+const CATEGORIAS = [
+  ["Juegos", 2000000, 15000000],
+  ["Diseño", 2000000, 15000000],
+  ["Estudiar", 1500000, 12000000],
+  ["Oficina", 1500000, 12000000],
+];
+const TOTAL = POR_CATEGORIA * CATEGORIAS.length;
+
+// Abre la página del producto y confirma que se pueda comprar
+async function revisarProducto(page, url) {
+  try {
+    const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
+    if (!res || !res.ok()) return false;
+    await page.waitForTimeout(2500);
+    return await page.evaluate(() => {
+      const datos = Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
+        .map((s) => s.textContent).join(" ");
+      if (/OutOfStock|SoldOut|Discontinued/i.test(datos)) return false;
+      if (/InStock/i.test(datos)) return true;
+      return Array.from(document.querySelectorAll("button")).some(
+        (b) => !b.disabled && /agregar al carr|añadir al carr|comprar/i.test(b.innerText)
+      );
+    });
+  } catch {
+    return false;
+  }
+}
+
+// Tarjeta dedicada, memoria y disco suman puntos
+const puntos = (c) => (/integrada/i.test(c.gpu) ? 0 : 3) + Math.min(c.ram, 32) / 8 + Math.min(c.disco, 2000) / 512;
+
+// 15 equipos por categoría, repartidos a lo largo de su rango de precios
+async function elegirDisponibles(candidatos) {
+  const browser = await chromium.launch({ headless: true });
+  const elegidos = [];
+  const revisados = new Set();
+  try {
+    const page = await browser.newPage();
+    for (const [uso, min, max] of CATEGORIAS) {
+      let cuantos = 0;
+      for (let k = 0; k < POR_CATEGORIA; k++) {
+        const meta = min + (k * (max - min)) / (POR_CATEGORIA - 1);
+        const opciones = candidatos
+          .filter((c) => !revisados.has(c.url) && c.usos.includes(uso) && c.precio >= min && c.precio <= max)
+          // Los que salieron ayer quedan de últimos, para que el catálogo varíe
+          // Cerca del precio buscado gana el de mejores características; si empatan, el más barato
+          .sort((a, b) => {
+            const lejos = (c) => Math.max(0, Math.round(Math.abs(c.precio - meta) / 500000) - 1);
+            return lejos(a) - lejos(b) || puntos(b) - puntos(a) || a.precio - b.precio;
+          });
+        for (const c of opciones) {
+          revisados.add(c.url);
+          if (await revisarProducto(page, c.url)) {
+            elegidos.push(c);
+            cuantos++;
+            break;
+          }
+        }
+      }
+      console.log(`${uso}: ${cuantos} de ${POR_CATEGORIA}`);
+    }
+  } finally {
+    await browser.close();
+  }
+  return elegidos;
+}
 
 async function actualizarCatalogo() {
 
@@ -394,110 +467,46 @@ throw new Error("No se encontraron productos disponibles en ninguna tienda hoy."
 
 
 
-const prompt = `
-
-Actúa como experto en hardware en Colombia.
-
-Aquí tienes una lista REAL de portátiles disponibles HOY en varias tiendas de Colombia (con su precio de hoy y link directo ya limpio):
-
-${JSON.stringify(todosReales, null, 2)}
-
-
-
-Elige hasta 18 equipos distribuidos en TODOS los rangos de precio:
-
-Económicos ($1.200.000 - $2.500.000)
-Gama media ($2.600.000 - $4.500.000)
-Gamer / Diseño ($4.600.000 - $7.900.000)
-Gama alta / Gamer extremo ($8.000.000 - $18.000.000+)
-
-
-Reglas ESTRICTAS:
-
-NO inventes ni modifiques el campo "url", "precio" ni "tienda". Cópialos EXACTAMENTE de la lista.
-DIVERSIDAD DE TIENDAS OBLIGATORIA: Debes incluir equipos de al menos 3 tiendas diferentes (Alkosto, Ktronix, Falabella, Éxito o MercadoLibre) si están disponibles en la lista. No pongas todos de una sola tienda.
-Extrae "marca", "modelo", "procesadorNombre", "gpu" (ej. "RTX 4050", "RTX 5060", o "Integrada" si no especifica tarjeta dedicada), "ram" (número entero en GB) y "disco" (número entero en GB: 256, 512, 1000 o 2000).
-En "usos", asigna una o más de estas categorías exactas: "Estudiar", "Oficina", "Diseño", "Juegos".
-Responde ÚNICAMENTE con un objeto JSON válido (sin texto extra ni bloques markdown):
-
-
-{
-
-"equipos": [
-
-{
-
-"marca": "Lenovo",
-
-"modelo": "IdeaPad Slim 3",
-
-"procesadorNombre": "AMD Ryzen 3 7320U",
-
-"gpu": "Integrada",
-
-"ram": 8,
-
-"disco": 256,
-
-"tipo": "SSD",
-
-"precio": 1499900,
-
-"tienda": "Alkosto",
-
-"url": "https://www.alkosto.com/...",
-
-"usos": ["Estudiar", "Oficina"]
-
-}
-
-]
-
-}
-
-`;
-
-
+const prompt = `Para cada portátil de la lista extrae sus datos a partir del título.
+Responde SOLO un arreglo JSON, sin texto extra:
+[{"id":0,"marca":"","modelo":"","procesadorNombre":"","gpu":"Integrada","ram":8,"disco":256,"tipo":"SSD","usos":["Estudiar"]}]
+"usos" solo puede tener: "Estudiar", "Oficina", "Diseño", "Juegos".
+Omite lo que no sea un portátil o no diga RAM y disco. No inventes datos.
+Lista: ${JSON.stringify(todosReales.map((p, id) => ({ id, titulo: p.titulo })))}`;
 
 const response = await ai.models.generateContent({
-
-model: "gemini-3.5-flash-lite",
-
-contents: prompt,
-
-config: {
-
-temperature: 0.1,
-
-},
-
+  model: "gemini-3.5-flash-lite",
+  contents: prompt,
+  config: { temperature: 0.1, responseMimeType: "application/json" },
 });
 
+// El precio, la tienda y el enlace salen de la tienda, nunca de la IA
+const candidatos = JSON.parse(response.text)
+  .filter((d) => todosReales[d.id] && d.ram > 0 && d.disco > 0 && Array.isArray(d.usos))
+  .map(({ id, ...d }) => ({
+    ...d,
+    precio: todosReales[id].precio,
+    tienda: todosReales[id].tienda,
+    url: todosReales[id].url,
+  }));
 
-
-let texto = response.text.trim();
-
-if (texto.startsWith("```")) {
-
-texto = texto.replace(/^```json?\n?/, "").replace(/\n?```$/, "");
-
+const equipos = await elegirDisponibles(candidatos);
+if (equipos.length !== TOTAL) {
+  // No se toca el catálogo anterior
+  throw new Error(`Solo hay ${equipos.length} equipos disponibles de ${TOTAL}.`);
 }
-
-
-
-const datos = JSON.parse(texto);
 
 const fechaHoy = new Date().toISOString().split("T")[0];
 
 
 
-const contenidoJS = `const fechaCatalogo = "${fechaHoy}";\n\nconst equipos = ${JSON.stringify(datos.equipos, null, 2)};\n`;
+const contenidoJS = `const fechaCatalogo = "${fechaHoy}";\n\nconst equipos = ${JSON.stringify(equipos, null, 2)};\n`;
 
 
 
 fs.writeFileSync("catalogo.js", contenidoJS, "utf-8");
 
-console.log(`¡Listo! Se guardaron ${datos.equipos.length} equipos REALES de distintas tiendas el ${fechaHoy}.`);
+console.log(`¡Listo! Se guardaron ${equipos.length} equipos REALES de distintas tiendas el ${fechaHoy}.`);
 
 }
 
