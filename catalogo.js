@@ -211,18 +211,18 @@ const equipos = [
   },
   {
     "marca": "ASUS",
-    "modelo": "ROG STRIX G16",
-    "procesadorNombre": "RYZEN 9 8940HX",
-    "gpu": "RTX 5070TI",
+    "modelo": "TUF F 16",
+    "procesadorNombre": "Intel Core 5",
+    "gpu": "RTX 3050",
     "ram": 16,
-    "disco": 1024,
+    "disco": 512,
     "tipo": "SSD",
     "usos": [
       "Juegos"
     ],
-    "precio": 8757000,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/146472444/portatil-gamer-asus-rog-strix-g16ryzen-9-8940hx-ram-16gb-ssd-1tb-rtx-5070ti-12gb/146472445",
+    "precio": 7999000,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-gamer-asus-tuf-f16-fx607vjr-intel-core/p/4711636770828",
     "porConfirmar": false
   },
   {
