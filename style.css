@@ -537,3 +537,30 @@ td.rojo {
     padding: 20px 18px;
   }
 }
+
+.tabla-tiendas {
+  margin-top: 16px;
+}
+
+.enlace-pc {
+  color: #106c59;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (prefers-color-scheme: dark) {
+  .enlace-pc {
+    color: #2ce0b8;
+  }
+}
+
+/* Tabla de tiendas con los colores de la página */
+.tabla-tiendas { border: 1.5px solid #18b895; border-radius: 12px; }
+.tabla-tiendas th { background: #0f1b2d; color: #2ce0b8; }
+.tabla-tiendas tr.fila-recomendado td { background: rgba(24, 184, 149, 0.16); }
+.tabla-tiendas .enlace-pc { color: #0f7a62; }
+
+@media (prefers-color-scheme: dark) {
+  .tabla-tiendas th { background: #132235; }
+  .tabla-tiendas .enlace-pc { color: #2ce0b8; }
+}
