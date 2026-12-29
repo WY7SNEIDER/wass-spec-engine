@@ -18,9 +18,9 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "MSI",
-    "modelo": "Thin 15",
-    "procesadorNombre": "Core I5",
+    "marca": "ASUS",
+    "modelo": "V16",
+    "procesadorNombre": "Core 5-210h",
     "gpu": "RTX 3050",
     "ram": 8,
     "disco": 512,
@@ -28,9 +28,9 @@ const equipos = [
     "usos": [
       "Juegos"
     ],
-    "precio": 2849000,
+    "precio": 3099888,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/152447190/portatil-msi-thin-15-pulgadas-core-i5-rtx-3050-8gb-512gb-negro/152447191",
+    "url": "https://www.falabella.com.co/falabella-co/product/159713784/portatil-asus-v16-core-5-210h-8gb-ssd-512gb-rtx-3050-144hz/159713785",
     "porConfirmar": false
   },
   {
@@ -98,22 +98,6 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "HP",
-    "modelo": "15",
-    "procesadorNombre": "INTEL CORE 5-120U",
-    "gpu": "Integrada",
-    "ram": 32,
-    "disco": 1024,
-    "tipo": "SSD",
-    "usos": [
-      "Estudiar"
-    ],
-    "precio": 2642900,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/157487826/portatil-hp-intel-core-5-120u-32gb-ram-1tb-ssd-15-fhd/157487829",
-    "porConfirmar": false
-  },
-  {
     "marca": "DELL",
     "modelo": "INSPIRON",
     "procesadorNombre": "Intel Core i5-1334U",
@@ -122,11 +106,27 @@ const equipos = [
     "disco": 1024,
     "tipo": "SSD",
     "usos": [
-      "Oficina"
+      "Estudiar"
     ],
     "precio": 2899900,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/126375277/PORTATIL-DELL-INSPIRON-Intel-Core-i5-1334U-Ram-32GB-SSD-1Tera-15.6-Win11-Pro/126375278",
+    "porConfirmar": false
+  },
+  {
+    "marca": "HP",
+    "modelo": "15.6",
+    "procesadorNombre": "AMD RYZEN 7-7730U",
+    "gpu": "Integrada",
+    "ram": 32,
+    "disco": 1024,
+    "tipo": "SSD",
+    "usos": [
+      "Oficina"
+    ],
+    "precio": 3169900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/136322487/portatil-hp-amd-ryzen-7-7730u-ssd-1tb-ram-32gb-led-15-6-full-hd/136322488",
     "porConfirmar": false
   },
   {
@@ -226,9 +226,9 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "LENOVO",
-    "modelo": "Yoga Slim 9",
-    "procesadorNombre": "Ultra 7",
+    "marca": "ACER",
+    "modelo": "ASPIRE",
+    "procesadorNombre": "AMD Ryzen 7",
     "gpu": "Integrada",
     "ram": 32,
     "disco": 1024,
@@ -236,9 +236,9 @@ const equipos = [
     "usos": [
       "Estudiar"
     ],
-    "precio": 6899900,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/160786958/portatil-lenovo-yoga-slim-9-ultra-7-32gb-ram-1tb-ssd-14-oled-4k-tactil-verde-azulado/160786959",
+    "precio": 6999030,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-acer-aspire-14-pulgadas-r9kx-tactil/p/4711474937377",
     "porConfirmar": false
   },
   {
