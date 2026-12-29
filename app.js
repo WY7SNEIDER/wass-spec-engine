@@ -320,37 +320,46 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
   const esVerde = function (pc) { return pc.ram >= 16 && pc.disco >= 512; };
   // El precio más cercano al presupuesto, sin pasarse más del margen
   const distancia = function (pc) { return Math.abs(pc.precio - presupuesto); };
+  // El recomendado nunca es el mismo equipo que el básico
   const posibles = lista
-    .filter(function (pc) { return pc.precio <= presupuesto + MARGEN; })
+    .filter(function (pc) {
+      return (pc.marca + pc.modelo).toLowerCase() !== (basico.marca + basico.modelo).toLowerCase() &&
+        pc.precio <= presupuesto + MARGEN;
+    })
     .sort(function (a, b) { return distancia(a) - distancia(b); });
   // Entre precios parecidos, prefiere el de 16 GB y 512 GB
   const recomendado = posibles.find(function (pc) {
     return esVerde(pc) && distancia(pc) <= distancia(posibles[0]) + 500000;
   }) || posibles[0];
 
-  if (!recomendado) {
+  if (!recomendado && basico.precio > presupuesto + MARGEN) {
     resultado.innerHTML = '<p class="aviso">Con ' + formatearPesos(presupuesto) +
       ' no hay un equipo cercano para ' + usoElegido + '. El más económico hoy cuesta ' +
       formatearPesos(basico.precio) + '.</p>';
     return;
   }
 
-  const diferencia = recomendado.precio - presupuesto;
-  const aviso = "Te recomiendo el " + recomendado.marca + " " + recomendado.modelo +
-    " (" + formatearPesos(recomendado.precio) + "). " +
-    (recomendado.porConfirmar ? "Confirma en la tienda que esté disponible. " : "") +
+  // Si no hay otro equipo al alcance, el básico aparece en las dos columnas
+  const unico = !recomendado;
+  const elegido = recomendado || basico;
+  const diferencia = elegido.precio - presupuesto;
+  let aviso = "Te recomiendo el " + elegido.marca + " " + elegido.modelo +
+    " (" + formatearPesos(elegido.precio) + "). " +
+    (elegido.porConfirmar ? "Confirma en la tienda que esté disponible. " : "") +
     (diferencia > 0
       ? "Tendrías que poner " + formatearPesos(diferencia) + " más."
       : "Te sobran " + formatearPesos(-diferencia) + ".");
 
+  if (unico) aviso += " Es la única opción cercana a tu presupuesto para " + usoElegido + ".";
+
   ultimoBasico = basico;
-  ultimoRecomendado = recomendado;
+  ultimoRecomendado = elegido;
   ultimoPresupuesto = presupuesto;
   mostrarTipAleatorio();
 
   const columnas = [
     { titulo: "PC básico", pc: basico },
-    { titulo: "PC recomendado", pc: recomendado }
+    { titulo: "PC recomendado", pc: elegido }
   ];
 
   const encabezados = columnas.map(function (c) {
@@ -387,8 +396,8 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
   };
   const enlaces = '<div class="tabla-scroll tabla-tiendas"><table>' +
     '<tr><th>Opción</th><th>Computador</th><th>Precio</th></tr>' +
-    (basico.url !== recomendado.url ? filaTienda(basico, 'PC básico', 'fila-basico') : '') +
-    filaTienda(recomendado, 'PC recomendado', 'fila-recomendado') +
+    filaTienda(basico, 'PC básico', 'fila-basico') +
+    filaTienda(elegido, 'PC recomendado', 'fila-recomendado') +
     '</table></div>';
 
   const fechaMostrada = typeof fechaCatalogo !== "undefined" ? fechaCatalogo : fechaDeHoy();
