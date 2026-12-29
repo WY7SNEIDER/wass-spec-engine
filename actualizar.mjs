@@ -206,7 +206,11 @@ url: "https://www.exito.com/tecnologia/computadores/portatiles",
 
 
 
-for (const fuente of fuentes) {
+const paginas = fuentes.flatMap((f) => [1, 2, 3, 4, 5, 6].map((n) => ({
+  nombre: f.nombre,
+  url: n === 1 ? f.url : `${f.url}${f.url.includes("?") ? "&" : "?"}page=${n}`,
+})));
+for (const fuente of paginas) {
 
 try {
 
@@ -234,7 +238,13 @@ for (const a of enlaces) {
 
 const href = a.href || "";
 
-const texto = (a.innerText || "").replace(/\s+/g, " ").trim();
+let tarjeta = a;
+for (let n = 0; n < 5 && !tarjeta.innerText.includes("$"); n++) {
+  const padre = tarjeta.parentElement;
+  if (!padre || Array.from(padre.querySelectorAll("a[href]")).some((o) => o.href !== href)) break;
+  tarjeta = padre;
+}
+const texto = (tarjeta.innerText || "").replace(/\s+/g, " ").trim();
 
 if (
 
@@ -350,53 +360,123 @@ return resultados;
 
 
 
-const POR_CATEGORIA = 15;
+const POR_CATEGORIA = 7;
 // Primero las categorías con menos equipos disponibles
 const CATEGORIAS = [
-  ["Juegos", 2000000, 15000000],
   ["Diseño", 2000000, 15000000],
+  ["Juegos", 2000000, 15000000],
   ["Estudiar", 1500000, 12000000],
   ["Oficina", 1500000, 12000000],
 ];
 const TOTAL = POR_CATEGORIA * CATEGORIAS.length;
 
+// Llena los cupos que falten con equipos de ayer que sigan disponibles, con el precio de hoy
+async function completarConAnteriores(equipos) {
+  if (equipos.length >= TOTAL || !fs.existsSync("catalogo.js")) return;
+  const texto = fs.readFileSync("catalogo.js", "utf-8").match(/const equipos = (\[[\s\S]*\]);/);
+  if (!texto) return;
+  const usados = new Set(equipos.map((e) => e.url));
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage();
+    for (const c of JSON.parse(texto[1])) {
+      const uso = CATEGORIAS.map(([u]) => u).find((u) =>
+        c.usos.includes(u) && equipos.filter((e) => e.usos[0] === u).length < POR_CATEGORIA);
+      if (!uso || usados.has(c.url) || !(await revisarProducto(page, c.url)) !== "si") continue;
+      const precio = await page.evaluate(() => {
+        const datos = Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
+          .map((s) => s.textContent).join(" ");
+        const m = datos.match(/"(?:price|lowPrice)"\s*:\s*"?(\d{7,8})/);
+        return m ? Number(m[1]) : 0;
+      });
+      if (!precio) continue; // sin precio de hoy, no entra
+      const nuevo = { ...c, precio, usos: [uso] };
+      const repetido = equipos.some((e) => e.marca === nuevo.marca && e.modelo === nuevo.modelo &&
+        e.ram === nuevo.ram && e.disco === nuevo.disco && e.precio === nuevo.precio);
+      if (!repetido) {
+        equipos.push(nuevo);
+        usados.add(c.url);
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
 // Abre la página del producto y confirma que se pueda comprar
-async function revisarProducto(page, url) {
+async function consultarProducto(page, url, precio) {
   try {
     const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
-    if (!res || !res.ok()) return false;
+    if (res && [404, 410].includes(res.status())) return "agotado";
+    if (!res || !res.ok()) return "duda";
+    // Si la tienda manda a otra página (inicio, listado), el enlace no sirve
+    const producto = new URL(url).pathname.split("/").filter(Boolean).pop();
+    if (!page.url().includes(producto)) return "duda";
     await page.waitForTimeout(2500);
+    // El precio del catálogo debe verse en la página del producto
+    if (precio) {
+      const texto = await page.evaluate(() => document.body.innerText.replace(/[.\s]/g, ""));
+      if (!new RegExp(`\\$${precio}(?!\\d)`).test(texto)) return "duda";
+    }
     return await page.evaluate(() => {
       const datos = Array.from(document.querySelectorAll('script[type="application/ld+json"]'))
         .map((s) => s.textContent).join(" ");
-      if (/OutOfStock|SoldOut|Discontinued/i.test(datos)) return false;
-      if (/InStock/i.test(datos)) return true;
-      return Array.from(document.querySelectorAll("button")).some(
+      if (/OutOfStock|SoldOut|Discontinued/i.test(datos)) return "agotado";
+      if (/InStock/i.test(datos)) return "si";
+      const boton = Array.from(document.querySelectorAll("button")).some(
         (b) => !b.disabled && /agregar al carr|añadir al carr|comprar/i.test(b.innerText)
       );
+      if (boton) return "si";
+      return /producto agotado|sin existencias|no disponible/i.test(document.body.innerText) ? "agotado" : "duda";
     });
   } catch {
-    return false;
+    return "duda";
   }
 }
+
+const estados = new Map();
+async function revisarProducto(page, url, precio) {
+  if (!estados.has(url)) estados.set(url, await consultarProducto(page, url, precio));
+  return estados.get(url);
+}
+
+// Memoria de fichas ya leídas: se usa cuando Gemini no responde
+function usarFichas(leidos, productos) {
+  const fichas = fs.existsSync("fichas.json") ? JSON.parse(fs.readFileSync("fichas.json", "utf-8")) : {};
+  if (fs.existsSync("catalogo.js")) {
+    const m = fs.readFileSync("catalogo.js", "utf-8").match(/const equipos = (\[[\s\S]*\]);/);
+    if (m) for (const e of JSON.parse(m[1])) fichas[e.url] ??= e;
+  }
+  for (const c of leidos) fichas[c.url] = c;
+  fs.writeFileSync("fichas.json", JSON.stringify(fichas), "utf-8");
+  const yaLeidos = new Set(leidos.map((c) => c.url));
+  const recordados = productos
+    .filter((p) => fichas[p.url] && !yaLeidos.has(p.url))
+    .map((p) => ({ ...fichas[p.url], precio: p.precio, tienda: p.tienda, porConfirmar: false }));
+  console.log(`Fichas: ${leidos.length} leídas hoy, ${recordados.length} recordadas.`);
+  return [...leidos, ...recordados];
+}
+
 
 // Tarjeta dedicada, memoria y disco suman puntos
 const puntos = (c) => (/integrada/i.test(c.gpu) ? 0 : 3) + Math.min(c.ram, 32) / 8 + Math.min(c.disco, 2000) / 512;
 
-// 15 equipos por categoría, repartidos a lo largo de su rango de precios
+// Equipos por categoría, repartidos a lo largo de su rango de precios
 async function elegirDisponibles(candidatos) {
   const browser = await chromium.launch({ headless: true });
   const elegidos = [];
   const revisados = new Set();
   try {
     const page = await browser.newPage();
-    for (const [uso, min, max] of CATEGORIAS) {
-      let cuantos = 0;
-      for (let k = 0; k < POR_CATEGORIA; k++) {
+    // Cada categoría escoge un equipo por turno, así ninguna se queda con las sobras
+    const vistos = new Set(); // mismo equipo al mismo precio, aunque sea otro enlace
+    const clave = (c) => [c.marca, c.modelo, c.procesadorNombre, c.ram, c.disco, c.precio].join("|").toLowerCase();
+    for (let k = 0; k < POR_CATEGORIA; k++) {
+      for (const [uso, min, max] of CATEGORIAS) {
         const meta = min + (k * (max - min)) / (POR_CATEGORIA - 1);
         const opciones = candidatos
-          .filter((c) => !revisados.has(c.url) && c.usos.includes(uso) && c.precio >= min && c.precio <= max)
-          // Los que salieron ayer quedan de últimos, para que el catálogo varíe
+          .filter((c) => !revisados.has(c.url) && !vistos.has(clave(c)) &&
+            c.usos.includes(uso) && c.precio >= min && c.precio <= max)
           // Cerca del precio buscado gana el de mejores características; si empatan, el más barato
           .sort((a, b) => {
             const lejos = (c) => Math.max(0, Math.round(Math.abs(c.precio - meta) / 500000) - 1);
@@ -404,18 +484,22 @@ async function elegirDisponibles(candidatos) {
           });
         for (const c of opciones) {
           revisados.add(c.url);
-          if (await revisarProducto(page, c.url)) {
-            elegidos.push(c);
-            cuantos++;
+          if ((await revisarProducto(page, c.url, c.precio)) === "si") {
+            vistos.add(clave(c));
+            elegidos.push({ ...c, usos: [uso] }); // queda en una sola categoría
             break;
           }
         }
       }
+    }
+    for (const [uso] of CATEGORIAS) {
+      const cuantos = elegidos.filter((c) => c.usos[0] === uso).length;
       console.log(`${uso}: ${cuantos} de ${POR_CATEGORIA}`);
     }
   } finally {
     await browser.close();
   }
+  console.log(`Revisados: ${revisados.size}. No confirmados como disponibles: ${revisados.size - elegidos.length}`);
   return elegidos;
 }
 
@@ -459,11 +543,6 @@ console.log(`Total de portátiles REALES únicos recopilados hoy: ${todosReales.
 
 
 
-if (todosReales.length === 0) {
-
-throw new Error("No se encontraron productos disponibles en ninguna tienda hoy.");
-
-}
 
 
 
@@ -485,14 +564,23 @@ for (let intento = 1; ; intento++) {
   });
     break;
   } catch (e) {
-    if (![429, 500, 503].includes(e.status) || intento === 5) throw e;
+    if (![429, 500, 503].includes(e.status) || intento === 3) {
+      console.log("Gemini no respondió:", e.message);
+      break;
+    }
     console.log(`Gemini ocupado, reintento ${intento} en ${intento} min...`);
     await new Promise((r) => setTimeout(r, intento * 60000));
   }
 }
 
 // El precio, la tienda y el enlace salen de la tienda, nunca de la IA
-const candidatos = JSON.parse(response.text)
+let datos = [];
+try {
+  datos = JSON.parse(response?.text || "[]");
+} catch {
+  console.log("Respuesta de Gemini ilegible.");
+}
+let candidatos = datos
   .filter((d) => todosReales[d.id] && d.ram > 0 && d.disco > 0 && Array.isArray(d.usos))
   .map(({ id, ...d }) => ({
     ...d,
@@ -501,16 +589,32 @@ const candidatos = JSON.parse(response.text)
     url: todosReales[id].url,
   }));
 
-const equipos = await elegirDisponibles(candidatos);
-if (equipos.length !== TOTAL) {
-  // No se toca el catálogo anterior
-  throw new Error(`Solo hay ${equipos.length} equipos disponibles de ${TOTAL}.`);
+candidatos = usarFichas(candidatos, todosReales);
+
+// Sirve para diseño: 16 GB, 512 GB y tarjeta dedicada o procesador de gama media en adelante
+for (const c of candidatos) {
+  const potente = !/integrada/i.test(c.gpu) || /Ryzen (AI )?[579]|i[579]|Ultra [579]|\bM[1-5]\b/i.test(c.procesadorNombre);
+  if (c.ram >= 16 && c.disco >= 512 && potente && !c.usos.includes("Diseño")) c.usos.push("Diseño");
 }
+
+const equipos = await elegirDisponibles(candidatos);
+await completarConAnteriores(equipos);
+if (equipos.length === 0) {
+  console.log("No se pudo confirmar ningún equipo. Se conserva el catálogo anterior.");
+  return;
+}
+console.log(`Catálogo: ${equipos.length} de ${TOTAL} equipos.`);
 
 const fechaHoy = new Date().toISOString().split("T")[0];
 
 
 
+// No reemplaza un catálogo de hoy que tenga más equipos; si es igual, actualiza precios
+const previo = fs.existsSync("catalogo.js") ? fs.readFileSync("catalogo.js", "utf-8") : "";
+if (previo.includes(`fechaCatalogo = "${fechaHoy}"`) && (previo.match(/"url":/g) || []).length > equipos.length) {
+  console.log("Se conserva el catálogo de hoy, que está más completo.");
+  return;
+}
 const contenidoJS = `const fechaCatalogo = "${fechaHoy}";\n\nconst equipos = ${JSON.stringify(equipos, null, 2)};\n`;
 
 
