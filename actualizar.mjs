@@ -10,7 +10,6 @@ const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 
 
-// Limpia URLs de seguimiento de Alkosto/Ktronix y Falabella para evitar errores al hacer clic
 
 function limpiarUrl(href) {
 
@@ -54,7 +53,6 @@ return href;
 
 
 
-// 1. MercadoLibre Colombia (API pública real, sin bloqueos)
 
 async function buscarMercadoLibre() {
 
@@ -120,7 +118,6 @@ return resultados;
 
 
 
-// 2. Playwright para leer gamas baja, media y GAMER ALTA en tiendas reales
 
 async function buscarConNavegador() {
 
@@ -280,7 +277,6 @@ matchesPrecio
 
 if (preciosUnicos.length > 0) {
 
-// Si hay 3+ precios (banco/Nequi/CMR, precio general de hoy y tachado), toma el de hoy
 
 const precioHoy = preciosUnicos.length >= 3 ? preciosUnicos[1] : preciosUnicos[0];
 
@@ -361,7 +357,6 @@ return resultados;
 
 
 const POR_CATEGORIA = 7;
-// Primero las categorías con menos equipos disponibles
 const CATEGORIAS = [
   ["Diseño", 2000000, 15000000],
   ["Juegos", 2000000, 15000000],
@@ -370,7 +365,6 @@ const CATEGORIAS = [
 ];
 const TOTAL = POR_CATEGORIA * CATEGORIAS.length;
 
-// Llena los cupos que falten con equipos de ayer que sigan disponibles, con el precio de hoy
 async function completarConAnteriores(equipos) {
   if (equipos.length >= TOTAL || !fs.existsSync("catalogo.js")) return;
   const texto = fs.readFileSync("catalogo.js", "utf-8").match(/const equipos = (\[[\s\S]*\]);/);
@@ -396,8 +390,6 @@ async function completarConAnteriores(equipos) {
   }
 }
 
-// Abre la página del producto y confirma que se pueda comprar
-// Precio que aparece entre el título y el botón de compra
 function precioPrincipal(titulo, texto) {
   const inicio = titulo ? texto.indexOf(titulo) : -1;
   if (inicio < 0) return 0;
@@ -406,7 +398,6 @@ function precioPrincipal(titulo, texto) {
   if (fin < 0) return 0;
   const precios = (despues.slice(0, fin).match(/\$\s?\d{1,3}(\.\d{3})+/g) || [])
     .map((p) => Number(p.replace(/\D/g, "")));
-  // Con tres precios, el primero suele ser el exclusivo de una tarjeta
   return precios.length >= 3 ? precios[1] : precios[0] || 0;
 }
 
@@ -415,11 +406,9 @@ async function consultarProducto(page, url, precio) {
     const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
     if (res && [404, 410].includes(res.status())) return "agotado";
     if (!res || !res.ok()) return "duda";
-    // Si la tienda manda a otra página (inicio, listado), el enlace no sirve
     const producto = new URL(url).pathname.split("/").filter(Boolean).pop();
     if (!page.url().includes(producto)) return "duda";
     await page.waitForTimeout(2500);
-    // El precio debe ser el principal del producto, no cualquiera de la página
     if (precio) {
       const [titulo, texto] = await page.evaluate(() => [
         document.querySelector("h1")?.innerText || "", document.body.innerText]);
@@ -447,7 +436,6 @@ async function revisarProducto(page, url, precio) {
   return estados.get(url);
 }
 
-// Memoria de fichas ya leídas: se usa cuando Gemini no responde
 function usarFichas(leidos, productos) {
   const fichas = fs.existsSync("fichas.json") ? JSON.parse(fs.readFileSync("fichas.json", "utf-8")) : {};
   if (fs.existsSync("catalogo.js")) {
@@ -465,18 +453,15 @@ function usarFichas(leidos, productos) {
 }
 
 
-// Tarjeta dedicada, memoria y disco suman puntos
 const puntos = (c) => (/integrada/i.test(c.gpu) ? 0 : 3) + Math.min(c.ram, 32) / 8 + Math.min(c.disco, 2000) / 512;
 
-// Equipos por categoría, repartidos a lo largo de su rango de precios
 async function elegirDisponibles(candidatos) {
   const browser = await chromium.launch({ headless: true });
   const elegidos = [];
   const revisados = new Set();
   try {
     const page = await browser.newPage();
-    // Cada categoría escoge un equipo por turno, así ninguna se queda con las sobras
-    const vistos = new Set(); // mismo equipo al mismo precio, aunque sea otro enlace
+    const vistos = new Set();
     const clave = (c) => [c.marca, c.modelo, c.procesadorNombre, c.ram, c.disco, c.precio].join("|").toLowerCase();
     for (let k = 0; k < POR_CATEGORIA; k++) {
       for (const [uso, min, max] of CATEGORIAS) {
@@ -484,7 +469,6 @@ async function elegirDisponibles(candidatos) {
         const opciones = candidatos
           .filter((c) => !revisados.has(c.url) && !vistos.has(clave(c)) &&
             c.usos.includes(uso) && c.precio >= min && c.precio <= max)
-          // Cerca del precio buscado gana el de mejores características; si empatan, el más barato
           .sort((a, b) => {
             const lejos = (c) => Math.max(0, Math.round(Math.abs(c.precio - meta) / 500000) - 1);
             return lejos(a) - lejos(b) || puntos(b) - puntos(a) || a.precio - b.precio;
@@ -493,7 +477,7 @@ async function elegirDisponibles(candidatos) {
           revisados.add(c.url);
           if ((await revisarProducto(page, c.url, c.precio)) === "si") {
             vistos.add(clave(c));
-            elegidos.push({ ...c, usos: [uso] }); // queda en una sola categoría
+            elegidos.push({ ...c, usos: [uso] });
             break;
           }
         }
@@ -526,7 +510,6 @@ buscarConNavegador(),
 
 
 
-// Quitar duplicados globales por URL limpia
 
 const mapa = new Map();
 
@@ -560,7 +543,6 @@ Responde SOLO un arreglo JSON, sin texto extra:
 Omite lo que no sea un portátil o no diga RAM y disco. No inventes datos.
 Lista: ${JSON.stringify(todosReales.map((p, id) => ({ id, titulo: p.titulo })))}`;
 
-// Si Gemini está saturado, espera y vuelve a intentar
 let response;
 for (let intento = 1; ; intento++) {
   try {
@@ -580,7 +562,6 @@ for (let intento = 1; ; intento++) {
   }
 }
 
-// El precio, la tienda y el enlace salen de la tienda, nunca de la IA
 let datos = [];
 try {
   datos = JSON.parse(response?.text || "[]");
@@ -598,7 +579,6 @@ let candidatos = datos
 
 candidatos = usarFichas(candidatos, todosReales);
 
-// Sirve para diseño: 16 GB, 512 GB y tarjeta dedicada o procesador de gama media en adelante
 for (const c of candidatos) {
   const potente = !/integrada/i.test(c.gpu) || /Ryzen (AI )?[579]|i[579]|Ultra [579]|\bM[1-5]\b/i.test(c.procesadorNombre);
   if (c.ram >= 16 && c.disco >= 512 && potente && !c.usos.includes("Diseño")) c.usos.push("Diseño");
@@ -616,7 +596,6 @@ const fechaHoy = new Date().toISOString().split("T")[0];
 
 
 
-// No reemplaza un catálogo de hoy que tenga más equipos; si es igual, actualiza precios
 const previo = fs.existsSync("catalogo.js") ? fs.readFileSync("catalogo.js", "utf-8") : "";
 if (previo.includes(`fechaCatalogo = "${fechaHoy}"`) && (previo.match(/"url":/g) || []).length > equipos.length) {
   console.log("Se conserva el catálogo de hoy, que está más completo.");
