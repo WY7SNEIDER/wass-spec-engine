@@ -51,18 +51,18 @@ const equipos = [
   },
   {
     "marca": "HP",
-    "modelo": "15",
-    "procesadorNombre": "INTEL CORE 5-120U",
+    "modelo": "250RT",
+    "procesadorNombre": "Intel Core 3 CI3 N350",
     "gpu": "Integrada",
-    "ram": 24,
-    "disco": 512,
+    "ram": 16,
+    "disco": 1024,
     "tipo": "SSD",
     "usos": [
       "Oficina"
     ],
-    "precio": 2139900,
+    "precio": 1849900,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/157374328/portatil-hp-intel-core-5-120u-24gb-ram-512gb-ssd-15-fhd/157374329",
+    "url": "https://www.falabella.com.co/falabella-co/product/158133576/portatil-hp-255rt-15-6-intel-core-n350-16gb-1tb-ssd-freedos/158133581",
     "porConfirmar": false
   },
   {
