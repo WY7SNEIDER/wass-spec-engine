@@ -252,7 +252,7 @@ function obtenerTips() {
     {
       titulo: "Tablas y decisión",
       texto: "Comparamos con reglas claras según para qué lo usas y cuánto quieres gastar.",
-      ejemplo: "Ejemplo: prioridad a equipos en verde (≥ 16 GB RAM y ≥ 512 GB SSD) sin repetir el PC básico."
+      ejemplo: "Ejemplo: prioridad a equipos en verde (≥ 16 GB RAM y ≥ 512 GB SSD)."
     }
   ];
 }
@@ -284,6 +284,13 @@ botonesUso.forEach(function (boton) {
     });
     boton.classList.add("activo");
     usoElegido = boton.dataset.uso;
+    const rango = usoElegido === "Estudiar" || usoElegido === "Oficina"
+      ? [1500000, 12000000]
+      : [2000000, 15000000];
+    barra.min = rango[0];
+    barra.max = rango[1];
+    barra.value = Math.min(Math.max(Number(barra.value), rango[0]), rango[1]);
+    monto.textContent = formatearPesos(barra.value);
   });
 });
 
@@ -308,59 +315,32 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
     return;
   }
 
+  const MARGEN = 1000000; // lo máximo que se puede pasar del presupuesto
   const basico = lista[0];
+  const esVerde = function (pc) { return pc.ram >= 16 && pc.disco >= 512; };
+  // El precio más cercano al presupuesto, sin pasarse más del margen
+  const distancia = function (pc) { return Math.abs(pc.precio - presupuesto); };
+  const posibles = lista
+    .filter(function (pc) { return pc.precio <= presupuesto + MARGEN; })
+    .sort(function (a, b) { return distancia(a) - distancia(b); });
+  // Entre precios parecidos, prefiere el de 16 GB y 512 GB
+  const recomendado = posibles.find(function (pc) {
+    return esVerde(pc) && distancia(pc) <= distancia(posibles[0]) + 500000;
+  }) || posibles[0];
 
-  const otrasOpciones = lista.filter(function (pc) {
-    return pc.url !== basico.url;
-  });
-
-  const alcanzan = otrasOpciones.filter(function (pc) {
-    return pc.precio <= presupuesto;
-  });
-
-  const cumplenVerde = otrasOpciones.filter(function (pc) {
-    return pc.ram >= 16 && pc.disco >= 512;
-  });
-  const alcanzanVerde = cumplenVerde.filter(function (pc) {
-    return pc.precio <= presupuesto;
-  });
-
-  let recomendado;
-  let aviso;
-
-  if (otrasOpciones.length === 0) {
-    recomendado = basico;
-    aviso =
-      "Para este uso por ahora solo tengo el " +
-      basico.marca + " " + basico.modelo +
-      " (" + formatearPesos(basico.precio) + ").";
-  } else if (alcanzanVerde.length > 0) {
-    recomendado = alcanzanVerde[alcanzanVerde.length - 1];
-    aviso =
-      "Con " + formatearPesos(presupuesto) + " te recomiendo el " +
-      recomendado.marca + " " + recomendado.modelo +
-      " (" + formatearPesos(recomendado.precio) + "). Te sobran " +
-      formatearPesos(presupuesto - recomendado.precio) + ".";
-  } else if (cumplenVerde.length > 0) {
-    recomendado = cumplenVerde[0];
-    aviso =
-      "Con " + formatearPesos(presupuesto) + " no alcanza para una mejor opción en verde (16 GB RAM / 512 GB SSD). " +
-      "Invierte " + formatearPesos(recomendado.precio - presupuesto) + " adicionales para el " +
-      recomendado.marca + " " + recomendado.modelo + " (" + formatearPesos(recomendado.precio) + ").";
-  } else if (alcanzan.length > 0) {
-    recomendado = alcanzan[alcanzan.length - 1];
-    aviso =
-      "Con " + formatearPesos(presupuesto) + " te recomiendo el " +
-      recomendado.marca + " " + recomendado.modelo +
-      " (" + formatearPesos(recomendado.precio) + "). Te sobran " +
-      formatearPesos(presupuesto - recomendado.precio) + ".";
-  } else {
-    recomendado = otrasOpciones[0];
-    aviso =
-      "Con " + formatearPesos(presupuesto) + " te conviene invertir " +
-      formatearPesos(recomendado.precio - presupuesto) + " adicionales para el " +
-      recomendado.marca + " " + recomendado.modelo + " (" + formatearPesos(recomendado.precio) + ").";
+  if (!recomendado) {
+    resultado.innerHTML = '<p class="aviso">Con ' + formatearPesos(presupuesto) +
+      ' no hay un equipo cercano para ' + usoElegido + '. El más económico hoy cuesta ' +
+      formatearPesos(basico.precio) + '.</p>';
+    return;
   }
+
+  const diferencia = recomendado.precio - presupuesto;
+  const aviso = "Te recomiendo el " + recomendado.marca + " " + recomendado.modelo +
+    " (" + formatearPesos(recomendado.precio) + "). " +
+    (diferencia > 0
+      ? "Tendrías que poner " + formatearPesos(diferencia) + " más."
+      : "Te sobran " + formatearPesos(-diferencia) + ".");
 
   ultimoBasico = basico;
   ultimoRecomendado = recomendado;
