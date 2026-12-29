@@ -338,6 +338,7 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
   const diferencia = recomendado.precio - presupuesto;
   const aviso = "Te recomiendo el " + recomendado.marca + " " + recomendado.modelo +
     " (" + formatearPesos(recomendado.precio) + "). " +
+    (recomendado.porConfirmar ? "Confirma en la tienda que esté disponible. " : "") +
     (diferencia > 0
       ? "Tendrías que poner " + formatearPesos(diferencia) + " más."
       : "Te sobran " + formatearPesos(-diferencia) + ".");
