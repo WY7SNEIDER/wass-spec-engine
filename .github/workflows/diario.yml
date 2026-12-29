@@ -2,7 +2,7 @@ name: Actualizar Catálogo con IA
 
 on:
   schedule:
-    - cron: '0 8 * * *' # Todos los días a las 3:00 AM hora de Colombia (8:00 AM UTC)
+    - cron: '0 8,13,17,22 * * *' # 3 a.m., 8 a.m., 12 m. y 5 p.m., hora de Colombia
   workflow_dispatch: # Permite ejecutarlo manualmente
 
 permissions:
@@ -34,5 +34,5 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add catalogo.js
+          git add catalogo.js fichas.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "Actualización automática del catálogo" && git push)
