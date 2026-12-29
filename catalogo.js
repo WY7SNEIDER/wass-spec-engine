@@ -18,19 +18,19 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "ASUS",
-    "modelo": "V16",
-    "procesadorNombre": "Core 5-210h",
+    "marca": "MSI",
+    "modelo": "THIN 15",
+    "procesadorNombre": "INTEL CORE I5 13420H",
     "gpu": "RTX 3050",
-    "ram": 8,
+    "ram": 24,
     "disco": 512,
     "tipo": "SSD",
     "usos": [
       "Juegos"
     ],
-    "precio": 3099888,
+    "precio": 3319900,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/159713784/portatil-asus-v16-core-5-210h-8gb-ssd-512gb-rtx-3050-144hz/159713785",
+    "url": "https://www.falabella.com.co/falabella-co/product/154789073/portatil-msi-thin-15-intel-core-i5-13420h-ram-24gb-ssd-512gb-rtx-3050-4gb-15-6/154789074",
     "porConfirmar": false
   },
   {
@@ -51,18 +51,18 @@ const equipos = [
   },
   {
     "marca": "HP",
-    "modelo": "250RT",
-    "procesadorNombre": "Intel Core 3 CI3 N350",
+    "modelo": "15",
+    "procesadorNombre": "INTEL CORE 5-120U",
     "gpu": "Integrada",
-    "ram": 16,
-    "disco": 1024,
+    "ram": 24,
+    "disco": 512,
     "tipo": "SSD",
     "usos": [
       "Oficina"
     ],
-    "precio": 1799900,
+    "precio": 2139900,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/158133576/portatil-hp-255rt-15-6-intel-core-n350-16gb-1tb-ssd-freedos/158133581",
+    "url": "https://www.falabella.com.co/falabella-co/product/157374328/portatil-hp-intel-core-5-120u-24gb-ram-512gb-ssd-15-fhd/157374329",
     "porConfirmar": false
   },
   {
@@ -98,6 +98,22 @@ const equipos = [
     "porConfirmar": false
   },
   {
+    "marca": "DELL",
+    "modelo": "INSPIRON",
+    "procesadorNombre": "Intel Core i5-1334U",
+    "gpu": "Integrada",
+    "ram": 32,
+    "disco": 1024,
+    "tipo": "SSD",
+    "usos": [
+      "Estudiar"
+    ],
+    "precio": 2899900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/126375277/PORTATIL-DELL-INSPIRON-Intel-Core-i5-1334U-Ram-32GB-SSD-1Tera-15.6-Win11-Pro/126375278",
+    "porConfirmar": false
+  },
+  {
     "marca": "HP",
     "modelo": "15.6",
     "procesadorNombre": "AMD RYZEN 7-7730U",
@@ -106,27 +122,11 @@ const equipos = [
     "disco": 1024,
     "tipo": "SSD",
     "usos": [
-      "Estudiar"
+      "Oficina"
     ],
     "precio": 3169900,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/136322487/portatil-hp-amd-ryzen-7-7730u-ssd-1tb-ram-32gb-led-15-6-full-hd/136322488",
-    "porConfirmar": false
-  },
-  {
-    "marca": "HP",
-    "modelo": "15.6",
-    "procesadorNombre": "AMD RYZEN 7-7730U",
-    "gpu": "Integrada",
-    "ram": 40,
-    "disco": 1024,
-    "tipo": "SSD",
-    "usos": [
-      "Oficina"
-    ],
-    "precio": 3349900,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/136322564/portatil-hp-amd-ryzen-7-7730u-ssd-1tb-ram-40gb-led-15-6-full-hd/136322565",
     "porConfirmar": false
   },
   {
@@ -146,19 +146,19 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "ACER",
-    "modelo": "NITRO V15",
-    "procesadorNombre": "AMD Ryzen 7",
-    "gpu": "RTX 5050",
+    "marca": "MSI",
+    "modelo": "Cyborg",
+    "procesadorNombre": "core 7 240H",
+    "gpu": "RTX 5070",
     "ram": 16,
     "disco": 1024,
     "tipo": "SSD",
     "usos": [
       "Juegos"
     ],
-    "precio": 5599030,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-gamer-acer-nitro-v15-156-r5aq-amd/p/4711474990785",
+    "precio": 5899000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/155467478/portatil-gamer-msi-cyborg-core-7-240h-ram-24gb-ssd-1tb-rtx-5070-8gb-pantalla-15-6-fhd-144hz/155467479",
     "porConfirmar": false
   },
   {
@@ -194,22 +194,6 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "ACER",
-    "modelo": "PREDATOR Helios Neo 16",
-    "procesadorNombre": "Intel Core Ultra 7",
-    "gpu": "RTX 5060",
-    "ram": 32,
-    "disco": 1024,
-    "tipo": "SSD",
-    "usos": [
-      "Diseño"
-    ],
-    "precio": 8899030,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-gamer-acer-predator-helios-neo-16-78mr/p/4711474937223",
-    "porConfirmar": false
-  },
-  {
     "marca": "MSI",
     "modelo": "KATANA",
     "procesadorNombre": "INTEL CORE I7",
@@ -218,7 +202,7 @@ const equipos = [
     "disco": 1024,
     "tipo": "SSD",
     "usos": [
-      "Juegos"
+      "Diseño"
     ],
     "precio": 8990000,
     "tienda": "Falabella",
@@ -226,19 +210,19 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "ACER",
-    "modelo": "ASPIRE",
-    "procesadorNombre": "AMD Ryzen 7",
-    "gpu": "Integrada",
-    "ram": 32,
+    "marca": "ASUS",
+    "modelo": "ROG STRIX G16",
+    "procesadorNombre": "RYZEN 9 8940HX",
+    "gpu": "RTX 5070TI",
+    "ram": 16,
     "disco": 1024,
     "tipo": "SSD",
     "usos": [
-      "Estudiar"
+      "Juegos"
     ],
-    "precio": 6999030,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-acer-aspire-14-pulgadas-r9kx-tactil/p/4711474937377",
+    "precio": 8757000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/146472444/portatil-gamer-asus-rog-strix-g16ryzen-9-8940hx-ram-16gb-ssd-1tb-rtx-5070ti-12gb/146472445",
     "porConfirmar": false
   },
   {
@@ -250,11 +234,27 @@ const equipos = [
     "disco": 512,
     "tipo": "SSD",
     "usos": [
-      "Oficina"
+      "Estudiar"
     ],
     "precio": 6499900,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/136926310/Portatil-Dell-Latitude-5450-Intel-Ultra-7-155U-RAM-16GB-SSD-512GB-14%C2%B4%C2%B4-Win11-Pro/136926313",
+    "porConfirmar": false
+  },
+  {
+    "marca": "LENOVO",
+    "modelo": "ThinkPad T14s G6",
+    "procesadorNombre": "Core Ultra 7",
+    "gpu": "Integrada",
+    "ram": 32,
+    "disco": 1024,
+    "tipo": "SSD",
+    "usos": [
+      "Oficina"
+    ],
+    "precio": 7809900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/145170828/Portatil-Lenovo-ThinkPad-T14s-G6-Core-Ultra-7-32GB-1TB-+AI-Negro/145170829",
     "porConfirmar": false
   },
   {
@@ -291,8 +291,8 @@ const equipos = [
   },
   {
     "marca": "LENOVO",
-    "modelo": "ThinkPad T14s G6",
-    "procesadorNombre": "Core Ultra 7",
+    "modelo": "Legion Pro 5 G10",
+    "procesadorNombre": "AMD Ryzen 7",
     "gpu": "Integrada",
     "ram": 32,
     "disco": 1024,
@@ -300,25 +300,25 @@ const equipos = [
     "usos": [
       "Estudiar"
     ],
-    "precio": 7809900,
+    "precio": 8249900,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/145170828/Portatil-Lenovo-ThinkPad-T14s-G6-Core-Ultra-7-32GB-1TB-+AI-Negro/145170829",
+    "url": "https://www.falabella.com.co/falabella-co/product/147223635/Portatil-Lenovo-Legion-Pro-5-G10-AMD-Ryzen-7-32GB-1TB-+-AI/147223636",
     "porConfirmar": false
   },
   {
-    "marca": "MSI",
-    "modelo": "Prestige 16",
-    "procesadorNombre": "Intel Core Ultra 7",
+    "marca": "LENOVO",
+    "modelo": "Thinkpad X1 Carbon G13",
+    "procesadorNombre": "Ultra 7 255U",
     "gpu": "Integrada",
     "ram": 32,
-    "disco": 1024,
+    "disco": 2048,
     "tipo": "SSD",
     "usos": [
       "Oficina"
     ],
-    "precio": 8899000,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-msi-prestige-16-pulgadas-ia-evo-b2vmg/p/4711377440165",
+    "precio": 9399000,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/156832460/portatil-lenovo-thinkpad-x1-carbon-g13-ultra-7-255u-ram-32gb-ssd-2tb-pantalla-14-2-8k-oled-w11-pro/156832461",
     "porConfirmar": false
   },
   {
@@ -354,22 +354,6 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "DELL",
-    "modelo": "PRO MAX 14",
-    "procesadorNombre": "INTEL CORE ULTRA 7 265H",
-    "gpu": "RTX",
-    "ram": 16,
-    "disco": 1024,
-    "tipo": "SSD",
-    "usos": [
-      "Estudiar"
-    ],
-    "precio": 9759900,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/159095392/portatil-dell-pro-max-14-intel-core-ultra-7-265h-ram-16gb-ddr5-ssd-1tb-m-2-pant-14-win11-pro-rtx-pro-500-6gb/159095399",
-    "porConfirmar": false
-  },
-  {
     "marca": "LENOVO",
     "modelo": "THINKPAD E14",
     "procesadorNombre": "INTEL CORE ULTRA 7 255H",
@@ -378,11 +362,27 @@ const equipos = [
     "disco": 1024,
     "tipo": "SSD",
     "usos": [
-      "Oficina"
+      "Estudiar"
     ],
     "precio": 9999900,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/148884748/PORTATIL-LENOVO-THINKPAD-E14-INTEL-CORE-ULTRA-7-255H-RAM-64GB-DDR5-1TB-M.2-WIN11-PRO/148884749",
+    "porConfirmar": false
+  },
+  {
+    "marca": "LENOVO",
+    "modelo": "ThinkPad P14s G6",
+    "procesadorNombre": "Intel Core Ultra 7",
+    "gpu": "Integrada",
+    "ram": 32,
+    "disco": 1024,
+    "tipo": "SSD",
+    "usos": [
+      "Oficina"
+    ],
+    "precio": 10269900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/152725933/portatil-lenovo-thinkpad-p14s-g6-intel-core-ultra-7-32g-1tb/152725934",
     "porConfirmar": false
   },
   {
@@ -402,35 +402,19 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "LENOVO",
-    "modelo": "LOQ 15ARP11",
-    "procesadorNombre": "AMD Ryzen 7 170",
-    "gpu": "RTX 5050",
-    "ram": 40,
-    "disco": 4096,
+    "marca": "MSI",
+    "modelo": "VECTOR 16 HX AI",
+    "procesadorNombre": "INTEL ULTRA 9 275HX",
+    "gpu": "RTX 5080",
+    "ram": 64,
+    "disco": 2048,
     "tipo": "SSD",
     "usos": [
       "Juegos"
     ],
-    "precio": 14461249,
+    "precio": 14850000,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/156963338/portatil-gamer-lenovo-loq-15arp11-amd-ryzen-7-170-ram-40gb-ssd-4-tb-rtx-5050-8-gb-144hz/156963339",
-    "porConfirmar": false
-  },
-  {
-    "marca": "LENOVO",
-    "modelo": "ThinkPad X1 Carbon",
-    "procesadorNombre": "Intel Core Ultra 7",
-    "gpu": "Integrada",
-    "ram": 32,
-    "disco": 1024,
-    "tipo": "SSD",
-    "usos": [
-      "Estudiar"
-    ],
-    "precio": 11889070,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-lenovo-thinkpad-x1-carbon-14-pulgadas/p/828132519883",
+    "url": "https://www.falabella.com.co/falabella-co/product/159773991/portatil-msi-vector-16-hx-ai-intel-ultra-9-275hx-ram-64gb-ssd-2tb-rtx-5080-16gb/159773992",
     "porConfirmar": false
   },
   {
@@ -442,11 +426,27 @@ const equipos = [
     "disco": 1024,
     "tipo": "SSD",
     "usos": [
-      "Oficina"
+      "Estudiar"
     ],
     "precio": 11900000,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/160226963/portatil-lenovo-thinkpad-x1-g10-2-en-1-core-ultra-7-32gb-1tb-touch-win-11-pro/160226964",
+    "porConfirmar": false
+  },
+  {
+    "marca": "LENOVO",
+    "modelo": "THINKPAD X1 CARBON GEN 13",
+    "procesadorNombre": "ULTRA 7 255U",
+    "gpu": "Integrada",
+    "ram": 32,
+    "disco": 1024,
+    "tipo": "SSD",
+    "usos": [
+      "Oficina"
+    ],
+    "precio": 10799900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/148887303/PORTATIL-LENOVO-THINKPAD-X1-CARBON-GEN-13-ULTRA-7-255U-RAM-32GB-DDR5-SSD-1TB-M.2-WIN11-PRO/148887304",
     "porConfirmar": false
   }
 ];
