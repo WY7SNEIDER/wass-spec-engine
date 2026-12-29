@@ -98,22 +98,6 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "DELL",
-    "modelo": "INSPIRON",
-    "procesadorNombre": "Intel Core i5-1334U",
-    "gpu": "Integrada",
-    "ram": 32,
-    "disco": 1024,
-    "tipo": "SSD",
-    "usos": [
-      "Estudiar"
-    ],
-    "precio": 2899900,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/126375277/PORTATIL-DELL-INSPIRON-Intel-Core-i5-1334U-Ram-32GB-SSD-1Tera-15.6-Win11-Pro/126375278",
-    "porConfirmar": false
-  },
-  {
     "marca": "HP",
     "modelo": "15.6",
     "procesadorNombre": "AMD RYZEN 7-7730U",
@@ -122,7 +106,7 @@ const equipos = [
     "disco": 1024,
     "tipo": "SSD",
     "usos": [
-      "Oficina"
+      "Estudiar"
     ],
     "precio": 3169900,
     "tienda": "Falabella",
@@ -130,19 +114,19 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "MSI",
-    "modelo": "KATANA",
-    "procesadorNombre": "INTEL CORE I7",
-    "gpu": "RTX 4060",
-    "ram": 32,
+    "marca": "HP",
+    "modelo": "15.6",
+    "procesadorNombre": "AMD RYZEN 7-7730U",
+    "gpu": "Integrada",
+    "ram": 40,
     "disco": 1024,
     "tipo": "SSD",
     "usos": [
-      "Diseño"
+      "Oficina"
     ],
-    "precio": 6900000,
+    "precio": 3349900,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/156247357/portatil-msi-katana-intel-core-i7-rtx-4060-8gb-32gb-ddr5-1tb-ssd-windows-11-pro/156247358",
+    "url": "https://www.falabella.com.co/falabella-co/product/136322564/portatil-hp-amd-ryzen-7-7730u-ssd-1tb-ram-40gb-led-15-6-full-hd/136322565",
     "porConfirmar": false
   },
   {
@@ -154,11 +138,27 @@ const equipos = [
     "disco": 1024,
     "tipo": "SSD",
     "usos": [
-      "Juegos"
+      "Diseño"
     ],
     "precio": 5899000,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/160784136/portatil-hp-omen-16-ryzen-ai-7-350-ram-24gb-ssd-1tb-rtx-5060-8gb-pantalla-16-wuxga-165hz/160784137",
+    "porConfirmar": false
+  },
+  {
+    "marca": "ACER",
+    "modelo": "NITRO V15",
+    "procesadorNombre": "AMD Ryzen 7",
+    "gpu": "RTX 5050",
+    "ram": 16,
+    "disco": 1024,
+    "tipo": "SSD",
+    "usos": [
+      "Juegos"
+    ],
+    "precio": 5599030,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-gamer-acer-nitro-v15-156-r5aq-amd/p/4711474990785",
     "porConfirmar": false
   },
   {
@@ -194,35 +194,35 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "MSI",
-    "modelo": "Cyborg",
-    "procesadorNombre": "core 7 240H",
-    "gpu": "RTX 5070",
-    "ram": 64,
-    "disco": 2048,
+    "marca": "ACER",
+    "modelo": "PREDATOR Helios Neo 16",
+    "procesadorNombre": "Intel Core Ultra 7",
+    "gpu": "RTX 5060",
+    "ram": 32,
+    "disco": 1024,
     "tipo": "SSD",
     "usos": [
       "Diseño"
     ],
-    "precio": 8919000,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/155468112/portatil-gamer-msi-cyborg-core-7-240h-ram-64gb-ssd-2tb-rtx-5070-8gb-pantalla-15-6-fhd-144hz/155468113",
+    "precio": 8899030,
+    "tienda": "Alkosto",
+    "url": "https://www.alkosto.com/computador-portatil-gamer-acer-predator-helios-neo-16-78mr/p/4711474937223",
     "porConfirmar": false
   },
   {
-    "marca": "HP",
-    "modelo": "Victus",
-    "procesadorNombre": "Ryzen 7 7445HS",
-    "gpu": "RTX 4050",
+    "marca": "MSI",
+    "modelo": "KATANA",
+    "procesadorNombre": "INTEL CORE I7",
+    "gpu": "RTX 4060",
     "ram": 32,
-    "disco": 2048,
+    "disco": 1024,
     "tipo": "SSD",
     "usos": [
       "Juegos"
     ],
-    "precio": 9092268,
+    "precio": 8990000,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/155233837/portatil-gamer-hp-victus-ryzen-7-7445hs-ram-32-ssd-2tb-rtx-4050-6gb-144hz/155233838",
+    "url": "https://www.falabella.com.co/falabella-co/product/156247357/portatil-msi-katana-intel-core-i7-rtx-4060-8gb-32gb-ddr5-1tb-ssd-windows-11-pro/156247358",
     "porConfirmar": false
   },
   {
@@ -402,19 +402,19 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "ACER",
-    "modelo": "PREDATOR Helios 16",
-    "procesadorNombre": "Intel Core Ultra 9",
-    "gpu": "RTX 5070",
-    "ram": 64,
-    "disco": 2048,
+    "marca": "LENOVO",
+    "modelo": "LOQ 15ARP11",
+    "procesadorNombre": "AMD Ryzen 7 170",
+    "gpu": "RTX 5050",
+    "ram": 40,
+    "disco": 4096,
     "tipo": "SSD",
     "usos": [
       "Juegos"
     ],
-    "precio": 14499030,
-    "tienda": "Alkosto",
-    "url": "https://www.alkosto.com/computador-portatil-gamer-acer-predator-helios-16-97me/p/4711474941237",
+    "precio": 14461249,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/156963338/portatil-gamer-lenovo-loq-15arp11-amd-ryzen-7-170-ram-40gb-ssd-4-tb-rtx-5050-8-gb-144hz/156963339",
     "porConfirmar": false
   },
   {
