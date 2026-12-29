@@ -174,7 +174,7 @@ function formatearPesos(numero) {
 
 function formatearGB(gb) {
   if (gb >= 1000) {
-    return (gb / 1000) + " TB";
+    return Math.round(gb / 1000) + " TB";
   }
   return gb + " GB";
 }
@@ -378,11 +378,18 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
     return '<td' + clase + '>' + formatearPesos(c.pc.precio) + '</td>';
   }).join("");
 
-  const enlaces = columnas.map(function (c) {
-    const urlLimpia = limpiarUrl(c.pc.url);
-    return c.titulo + ': <a href="' + urlLimpia + '" target="_blank" rel="noopener">' +
-      c.pc.marca + ' ' + c.pc.modelo + '</a> en ' + c.pc.tienda;
-  }).join(" · ");
+  // Botón grande para el recomendado y uno más suave para la opción básica
+  // El nombre del computador es el enlace a la tienda
+  const filaTienda = function (pc, etiqueta, clase) {
+    return '<tr class="' + clase + '"><td><strong>' + etiqueta + '</strong></td><td><a class="enlace-pc" href="' + limpiarUrl(pc.url) +
+      '" target="_blank" rel="noopener">' + pc.marca + ' ' + pc.modelo + '</a></td><td>' +
+      formatearPesos(pc.precio) + '</td></tr>';
+  };
+  const enlaces = '<div class="tabla-scroll tabla-tiendas"><table>' +
+    '<tr><th>Opción</th><th>Computador</th><th>Precio</th></tr>' +
+    (basico.url !== recomendado.url ? filaTienda(basico, 'PC básico', 'fila-basico') : '') +
+    filaTienda(recomendado, 'PC recomendado', 'fila-recomendado') +
+    '</table></div>';
 
   const fechaMostrada = typeof fechaCatalogo !== "undefined" ? fechaCatalogo : fechaDeHoy();
 
@@ -390,6 +397,7 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
     '<p class="aviso">' + aviso + '</p>' +
     '<div class="tabla-scroll"><table>' +
       '<tr><th>Característica</th>' + encabezados + '</tr>' +
+      '<tr><td>Equipo</td>' + columnas.map(function (c) { return '<td><strong>' + c.pc.marca + ' ' + c.pc.modelo + '</strong></td>'; }).join("") + '</tr>' +
       '<tr><td>Memoria RAM</td>' + filaRam + '</tr>' +
       '<tr><td>Almacenamiento</td>' + filaDisco + '</tr>' +
       '<tr><td>Procesador</td>' + filaProcesador + '</tr>' +
@@ -401,7 +409,7 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
       '<span class="chip amarillo">Amarillo: queda corto pero sirve</span>' +
       '<span class="chip rojo">Rojo: insuficiente</span>' +
     '</div>' +
-    '<p class="nota">' + enlaces + '</p>' +
+    enlaces +
     '<p class="nota">Catálogo actualizado el ' + fechaMostrada + '. Confirma el precio en la tienda antes de comprar.</p>';
 });
 
