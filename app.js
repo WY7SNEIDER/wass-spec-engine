@@ -424,3 +424,15 @@ document.getElementById("btn-recomendar").addEventListener("click", function () 
 
 mostrarTipAleatorio();
 setInterval(mostrarTipAleatorio, 20000);
+
+const portada = document.getElementById("portada");
+const btnPortada = document.getElementById("btn-portada");
+if (portada && btnPortada) {
+  document.body.style.overflow = "hidden";
+  btnPortada.focus();
+  btnPortada.addEventListener("click", function () {
+    portada.classList.add("oculta");
+    document.body.style.overflow = "";
+    setTimeout(function () { portada.remove(); }, 800);
+  });
+}
