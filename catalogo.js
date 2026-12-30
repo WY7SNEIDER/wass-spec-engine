@@ -4,7 +4,7 @@ const equipos = [
   {
     "marca": "HP",
     "modelo": "15.6",
-    "procesadorNombre": "AMD Ryzen 7 7730U",
+    "procesadorNombre": "AMD RYZEN 7-7730U",
     "gpu": "Integrada",
     "ram": 16,
     "disco": 1024,
@@ -12,25 +12,25 @@ const equipos = [
     "usos": [
       "Diseño"
     ],
-    "precio": 2499990,
+    "precio": 2539900,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/136322390/portatil-hp-amd-ryzen-7-7730u-ssd-1tb-ram-16gb-led-15-6-full-hd/136322391",
+    "url": "https://www.falabella.com.co/falabella-co/product/127620254/portatil-hp-amd-ryzen-7-7730u-ssd-1tb-ram-16gb-led-15-6-full-hd/127620257",
     "porConfirmar": false
   },
   {
     "marca": "MSI",
-    "modelo": "THIN 15",
-    "procesadorNombre": "INTEL CORE I5 13420H",
+    "modelo": "Thin 15",
+    "procesadorNombre": "Core I5",
     "gpu": "RTX 3050",
-    "ram": 24,
+    "ram": 8,
     "disco": 512,
     "tipo": "SSD",
     "usos": [
       "Juegos"
     ],
-    "precio": 3319900,
+    "precio": 3391000,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/154789073/portatil-msi-thin-15-intel-core-i5-13420h-ram-24gb-ssd-512gb-rtx-3050-4gb-15-6/154789074",
+    "url": "https://www.falabella.com.co/falabella-co/product/152447190/portatil-msi-thin-15-pulgadas-core-i5-rtx-3050-8gb-512gb-negro/152447191",
     "porConfirmar": false
   },
   {
@@ -50,19 +50,19 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "HP",
-    "modelo": "255 G10",
-    "procesadorNombre": "AMD Ryzen 3 7320U",
+    "marca": "LENOVO",
+    "modelo": "IdeaPad Slim 3",
+    "procesadorNombre": "Ryzen 3",
     "gpu": "Integrada",
     "ram": 16,
-    "disco": 512,
+    "disco": 1024,
     "tipo": "SSD",
     "usos": [
       "Oficina"
     ],
-    "precio": 1599000,
+    "precio": 2059900,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/151793562/portatil-hp-255-g10-ryzen-3-7320u-16gb-512gb-hd-15-6-negro/151793563",
+    "url": "https://www.falabella.com.co/falabella-co/product/152358393/laptop-lenovo-ideapad-slim-3-ryzen-3-16gb-ram-1tb-ssd-15-8-fhd/152358394",
     "porConfirmar": false
   },
   {
@@ -82,9 +82,9 @@ const equipos = [
     "porConfirmar": false
   },
   {
-    "marca": "HP",
-    "modelo": "Victus",
-    "procesadorNombre": "Intel core i5 13420h",
+    "marca": "MSI",
+    "modelo": "THIN 15",
+    "procesadorNombre": "INTEL CORE I7 13620H",
     "gpu": "RTX 3050",
     "ram": 24,
     "disco": 512,
@@ -92,9 +92,9 @@ const equipos = [
     "usos": [
       "Juegos"
     ],
-    "precio": 3689900,
+    "precio": 3919900,
     "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/160824106/portatil-hp-victus-intel-core-i5-13420h-rtx-3050-6gb-ram-24gb-ssd-512gb144hz-15-6-w11h/160824107",
+    "url": "https://www.falabella.com.co/falabella-co/product/154510447/portatil-msi-thin-15-intel-core-i7-13620h-ram-24gb-512gb-ssd-15-6-fhd-geforce-rtx-3050-4gb/154510448",
     "porConfirmar": false
   },
   {
@@ -204,7 +204,7 @@ const equipos = [
     "usos": [
       "Diseño"
     ],
-    "precio": 8249900,
+    "precio": 9199900,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/147223635/Portatil-Lenovo-Legion-Pro-5-G10-AMD-Ryzen-7-32GB-1TB-+-AI/147223636",
     "porConfirmar": false
@@ -418,6 +418,22 @@ const equipos = [
     "porConfirmar": false
   },
   {
+    "marca": "LENOVO",
+    "modelo": "ThinkPad P14s G6",
+    "procesadorNombre": "Intel Core Ultra 7",
+    "gpu": "Integrada",
+    "ram": 32,
+    "disco": 1024,
+    "tipo": "SSD",
+    "usos": [
+      "Estudiar"
+    ],
+    "precio": 11509900,
+    "tienda": "Falabella",
+    "url": "https://www.falabella.com.co/falabella-co/product/152725933/portatil-lenovo-thinkpad-p14s-g6-intel-core-ultra-7-32g-1tb/152725934",
+    "porConfirmar": false
+  },
+  {
     "marca": "MICROSOFT",
     "modelo": "Surface Laptop 13.8",
     "procesadorNombre": "Copilot+",
@@ -426,27 +442,11 @@ const equipos = [
     "disco": 256,
     "tipo": "SSD",
     "usos": [
-      "Estudiar"
+      "Oficina"
     ],
     "precio": 11625900,
     "tienda": "Falabella",
     "url": "https://www.falabella.com.co/falabella-co/product/160257468/microsoft-surface-laptop-13-8-business-copilot-pc-16gb-ram-256gb-ssd-platinum/160257469",
-    "porConfirmar": false
-  },
-  {
-    "marca": "LENOVO",
-    "modelo": "THINKPAD X1 CARBON GEN 13",
-    "procesadorNombre": "ULTRA 7 255U",
-    "gpu": "Integrada",
-    "ram": 32,
-    "disco": 1024,
-    "tipo": "SSD",
-    "usos": [
-      "Oficina"
-    ],
-    "precio": 10799900,
-    "tienda": "Falabella",
-    "url": "https://www.falabella.com.co/falabella-co/product/148887303/PORTATIL-LENOVO-THINKPAD-X1-CARBON-GEN-13-ULTRA-7-255U-RAM-32GB-DDR5-SSD-1TB-M.2-WIN11-PRO/148887304",
     "porConfirmar": false
   }
 ];
