@@ -695,3 +695,14 @@ td.rojo {
 @media (prefers-color-scheme: dark) {
   .glosario-titulo { color: #2ce0b8; }
 }
+
+/* Fondo difuminado de la portada */
+.portada {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(14, 116, 128, 0.22), transparent 48%),
+    radial-gradient(circle at 85% 75%, rgba(20, 70, 140, 0.22), transparent 50%),
+    radial-gradient(circle at 80% 10%, rgba(12, 90, 110, 0.14), transparent 42%),
+    #02060c;
+}
+
+.portada-caja p strong { font-size: 0.95rem; }
