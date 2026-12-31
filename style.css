@@ -682,3 +682,16 @@ td.rojo {
   .pasos li { padding: 10px; gap: 4px; }
   .portada-caja button { margin-top: 12px; padding: 14px; }
 }
+
+.glosario-titulo {
+  margin: 0;
+  color: #149678;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  .glosario-titulo { color: #2ce0b8; }
+}
